@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&amp;family=Caveat:wght@600&amp;display=swap">
 <style>
 body{margin:0}
 html{scroll-behavior:smooth}
@@ -82,6 +82,7 @@ a{color:#1F3A5F}a:hover{color:#0F223B}
 <a href="#atolyeler" style="text-decoration: none">Atölyeler</a>
 <a href="#kule" style="text-decoration: none">Konuşan Kule</a>
 <a href="#etkinlikler" style="text-decoration: none">Etkinlikler</a>
+<a href="#ani-defteri" style="text-decoration: none">Anı Defteri</a>
 <a href="#gun" style="text-decoration: none">Bir Günümüz</a>
 <a href="#menu" style="text-decoration: none">Menü</a>
 <a href="#sss" style="text-decoration: none">SSS</a>
@@ -657,44 +658,120 @@ a{color:#1F3A5F}a:hover{color:#0F223B}
 </section>
 
 <!-- DAHA ÖNCE NELER YAPTIK -->
-<section id="deneyim" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 0; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
-<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 46rem">
-<span style="color: #2F6F62; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px">Daha Önce Neler Yaptık?</span>
+<!-- MASAL'IN ANI DEFTERİ -->
+<style>
+.ad-rings{display:flex;gap:20px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.ad-ring{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;cursor:pointer;font:inherit;color:#1B2B3A;font-weight:700;font-size:14px;line-height:1.2;width:96px;padding:0;position:relative}
+.ad-ring-img{width:86px;height:86px;border-radius:50%;padding:3px;background:conic-gradient(#E8735F,#FFD27A,#2F6F62,#E8735F);box-sizing:border-box;transition:transform .2s}
+.ad-ring-img img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #F3F7F6;box-sizing:border-box}
+.ad-ring.seen .ad-ring-img{background:#C5D3CF}
+.ad-ring:hover .ad-ring-img{transform:scale(1.06)}
+.ad-ring:focus-visible{outline:none}.ad-ring:focus-visible .ad-ring-img{box-shadow:0 0 0 4px #FFD27A}
+.ad-new{position:absolute;top:66px;left:50%;transform:translateX(-50%);background:#E8735F;color:#FFFFFF;font-size:11px;letter-spacing:.06em;padding:2px 8px;border-radius:999px;border:2px solid #F3F7F6}
+.ad-feat{background:#FFFFFF;border-radius:32px;padding:clamp(20px,4vw,40px);display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;box-shadow:0 12px 32px #0F2F2814}
+.ad-wall{flex:1 1 520px;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 18px;padding:8px}
+.ad-pol{position:relative;background:#FFFFFF;padding:10px 10px 12px;border:0;border-radius:6px;box-shadow:0 10px 24px #0F2F2833;cursor:pointer;transform:rotate(var(--r,0deg));transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;font:inherit;text-align:center}
+.ad-pol:hover,.ad-pol:focus-visible{transform:rotate(0) scale(1.05);z-index:2;box-shadow:0 18px 36px #0F2F2840;outline:none}
+.ad-pol:focus-visible{box-shadow:0 0 0 4px #FFD27A,0 18px 36px #0F2F2840}
+.ad-pol img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:2px}
+.ad-cap{display:block;font-family:'Caveat',cursive;font-weight:600;font-size:22px;color:#1B2B3A;margin-top:6px;line-height:1.1}
+.ad-tape{position:absolute;top:-10px;left:50%;width:70px;height:22px;transform:translateX(-50%) rotate(-3deg);background:#FFD27AB3;border-radius:2px}
+.ad-play{position:absolute;top:calc(50% - 22px);left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#FFFFFFE6;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px #0005}
+.ad-info{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.ad-prog{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ad-prog li{display:flex;gap:12px;align-items:baseline}
+.ad-prog b{flex:0 0 auto;font-size:13px;color:#24584D;background:#E3F2EC;padding:3px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+.ad-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border:0;border-radius:999px;background:#E8735F;color:#FFFFFF;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.ad-btn:hover{background:#D4604C}.ad-btn:focus-visible{outline:3px solid #FFD27A;outline-offset:2px}
+@media (max-width:600px){.ad-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.ad-cap{font-size:19px}}
+
+.st{position:fixed;inset:0;z-index:120;background:#0B1F1BF2;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.st.show{opacity:1;pointer-events:auto}
+.st-box{position:relative;width:min(440px,100vw);height:min(782px,100vh);height:min(782px,100dvh);background:#000000;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px #0008}
+@media (max-width:500px){.st-box{border-radius:0;width:100vw;height:100vh;height:100dvh}}
+.st-bg,.st-fg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.st-bg{object-fit:cover;filter:blur(26px) brightness(.6);transform:scale(1.2)}
+.st-fg{object-fit:contain}
+.st-bars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:3}
+.st-bar{flex:1;height:3px;background:#FFFFFF59;border-radius:2px;overflow:hidden}
+.st-bar i{display:block;height:100%;width:0;background:#FFFFFF}
+.st-head{position:absolute;top:22px;left:12px;right:12px;display:flex;align-items:center;gap:10px;z-index:4;color:#FFFFFF}
+.st-head img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #FFFFFF}
+.st-title{flex:1 1 auto;display:flex;flex-direction:column;line-height:1.2;text-shadow:0 1px 4px #0008}
+.st-title b{font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px}
+.st-title small{font-size:13px;opacity:.9}
+.st-ic{width:44px;height:44px;border-radius:50%;border:0;background:#00000059;color:#FFFFFF;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.st-ic:focus-visible{outline:3px solid #FFD27A}
+.st-cap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:60px 20px 26px;background:linear-gradient(180deg,#0000,#000000B3);color:#FFFFFF;font-family:'Fredoka',sans-serif;font-weight:600;font-size:21px;line-height:1.3;text-align:center}
+.st-tap{position:absolute;top:80px;bottom:90px;z-index:2;border:0;background:none;cursor:pointer;padding:0}
+.st-tap:focus-visible{outline:3px solid #FFD27A;outline-offset:-6px}
+.st-prev{left:0;width:35%}.st-next{right:0;width:65%}
+@media (prefers-reduced-motion: reduce){.ad-pol,.ad-ring-img,.st{transition:none}}
+</style>
+
+<section id="ani-defteri" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 0; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 48rem">
+<span style="color: #2F6F62; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px">Masal'ın Anı Defteri</span>
 <h2 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: clamp(32px, 4vw, 44px); line-height: 1.15">Çocuklarla sahnede, atölyede, birlikte</h2>
-<p style="margin: 0; color: #3D4F5C; font-size: 18px">Masal'ı kurmadan önce de çocuklarla bir aradaydık. Bornova'da, Altındağ STK Yerleşkesi Yıldız Kenter Sahnesi'nde Bornova Belediyesi iş birliğiyle çocuklar için etkinlikler düzenledik.</p>
+<p style="margin: 0; color: #3D4F5C; font-size: 18px">Etkinliklerimizi Bornova Belediyesi iş birliğiyle, Altındağ STK Yerleşkesi'nde düzenliyoruz. Bir anıya dokunun, hikâye gibi izleyin.</p>
 </div>
+
+<div class="ad-rings" role="list" aria-label="Etkinlik hikâyeleri">
+<button type="button" class="ad-ring" role="listitem" data-story="yy27"><span class="ad-ring-img"><img src="assets/img/yeniyil-2027/02.jpg" alt=""></span><span class="ad-new">YENİ</span><span>Yeni Yıl 2027</span></button>
+<button type="button" class="ad-ring" role="listitem" data-story="yilbasi"><span class="ad-ring-img"><img src="assets/img/yilbasi-1.jpg" alt=""></span><span>Yılbaşı</span></button>
+<button type="button" class="ad-ring" role="listitem" data-story="nisan"><span class="ad-ring-img"><img src="assets/img/23nisan-poster.jpg" alt=""></span><span>23 Nisan</span></button>
+</div>
+
+<div class="ad-feat">
+<div class="ad-wall">
+<button type="button" class="ad-pol" style="--r: -3deg" data-story="yy27" data-i="0"><span class="ad-tape" aria-hidden="true"></span><img src="assets/img/yeniyil-2027/02.jpg" alt="Ekibimiz 2027 balonlarının önünde" loading="lazy"><span class="ad-cap">2027'ye merhaba!</span></button>
+<button type="button" class="ad-pol" style="--r: 2deg" data-story="yy27" data-i="3"><img src="assets/img/yeniyil-2027/05.jpg" alt="Yüzü boyanmış çocuklar kurabiye süslüyor" loading="lazy"><span class="ad-cap">Yüz boyama</span></button>
+<button type="button" class="ad-pol" style="--r: -1.5deg" data-story="yy27" data-i="8"><span class="ad-tape" aria-hidden="true"></span><img src="assets/img/yeniyil-2027/06.jpg" alt="Rengârenk süslenmiş bir kurabiye adam" loading="lazy"><span class="ad-cap">Kurabiye atölyesi</span></button>
+<button type="button" class="ad-pol" style="--r: 2.5deg" data-story="yy27" data-i="5"><img src="assets/img/yeniyil-2027/03.jpg" alt="Bir çocuk süslediği kurabiyeyi tadıyor" loading="lazy"><span class="ad-cap">Önce süsle, sonra tat</span></button>
+<button type="button" class="ad-pol" style="--r: -2deg" data-story="yy27" data-i="10"><span class="ad-tape" aria-hidden="true"></span><img src="assets/img/yeniyil-2027/sahne-poster.jpg" alt="Çocuklar sahnede oyun oynuyor" loading="lazy"><span class="ad-play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="#1B2B3A" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span><span class="ad-cap">Müzik durunca donma!</span></button>
+<button type="button" class="ad-pol" style="--r: 1.5deg" data-story="yy27" data-i="6"><img src="assets/img/yeniyil-2027/09.jpg" alt="Bir çocuk kurabiyesini dikkatle süslüyor" loading="lazy"><span class="ad-cap">Dikkatle, sabırla</span></button>
+</div>
+
+<div class="ad-info">
+<span style="align-self: flex-start; background: #FFF3E3; color: #8E3721; font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 999px">Bornova Belediyesi iş birliğiyle</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.15">Yeni Yıl 2027 Şenliği</h3>
+<span style="color: #3D4F5C; font-weight: 600">5 Aralık 2026 · Altındağ STK Yerleşkesi</span>
+</div>
+<p style="margin: 0; color: #3D4F5C">Bütün gün süren atölyelerin ardından Yıldız Kenter Sahnesi'nde mevsimler, hayvanlar ve “müzik durunca donma” oyunlarıyla oynadık, dans ettik.</p>
+<ol class="ad-prog" aria-label="Atölye programı">
+<li><b>11:00</b><span>Tanışma etkinliği ve yüz boyama</span></li>
+<li><b>12:00</b><span>Mutlu yıllar kartı · Geri dönüşümlü hediye paketleme</span></li>
+<li><b>13:40</b><span>Figür boyama</span></li>
+<li><b>15:00</b><span>Kitap ayracı tasarlama · Kurabiye atölyesi</span></li>
+<li><b>15:50</b><span>Ren geyiği · Çelenk ve yılbaşı ağacı atölyesi</span></li>
+</ol>
+<button type="button" class="ad-btn" data-story="yy27"><svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>Hikâyeyi izle</button>
+</div>
+</div>
+
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<div style="background: #FFFFFF; border-radius: 20px; padding: 14px 22px; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 34px; color: #2F6F62; line-height: 1">3</span><span style="font-weight: 700; font-size: 15px">etkinlik</span></div>
-<div style="background: #FFFFFF; border-radius: 20px; padding: 14px 22px; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 34px; color: #2F6F62; line-height: 1">2</span><span style="font-weight: 700; font-size: 15px">yılbaşı etkinliği</span></div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 14px 22px; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 34px; color: #2F6F62; line-height: 1">4</span><span style="font-weight: 700; font-size: 15px">etkinlik</span></div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 14px 22px; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 34px; color: #2F6F62; line-height: 1">3</span><span style="font-weight: 700; font-size: 15px">yılbaşı etkinliği</span></div>
 <div style="background: #FFFFFF; border-radius: 20px; padding: 14px 22px; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 34px; color: #2F6F62; line-height: 1">1</span><span style="font-weight: 700; font-size: 15px">23 Nisan kutlaması</span></div>
 </div>
-</div>
-<figure style="flex: 0 1 340px; min-width: 0; margin: 0 auto; position: relative">
-<img src="assets/img/sahne-ekip.jpg" alt="Ekibimiz 23 Nisan etkinliğinde Yıldız Kenter Sahnesi'nin önünde" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 28px; display: block">
-<figcaption style="position: absolute; top: 14px; left: 14px; background: #FFFFFF; color: #1B2B3A; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 16px; padding: 6px 14px; border-radius: 999px; box-shadow: 0 4px 12px #0F2F2826">Yıldız Kenter Sahnesi</figcaption>
-</figure>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
-<figure style="margin: 0; position: relative">
-<img src="assets/img/atolye-1.jpg" alt="Etkinlikte çocuklarla birlikte yere serili kâğıda resim yapılıyor" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 28px; display: block">
-<figcaption style="position: absolute; top: 14px; left: 14px; background: #FFFFFF; color: #1B2B3A; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 16px; padding: 6px 14px; border-radius: 999px; box-shadow: 0 4px 12px #0F2F2826">Resim atölyesi</figcaption>
-</figure>
-<figure style="margin: 0; position: relative">
-<img src="assets/img/yilbasi-1.jpg" alt="Yılbaşı etkinliğinde çocuklar ve eğitmenler kâğıt ağaçları süslüyor" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 28px; display: block">
-<figcaption style="position: absolute; top: 14px; left: 14px; background: #FFFFFF; color: #1B2B3A; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 16px; padding: 6px 14px; border-radius: 999px; box-shadow: 0 4px 12px #0F2F2826">Yılbaşı etkinliği</figcaption>
-</figure>
-<figure style="margin: 0; position: relative">
-<video src="assets/video/23nisan.mp4" poster="assets/img/23nisan-poster.jpg" controls muted playsinline preload="none" aria-label="23 Nisan kutlamasından video" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 28px; display: block; background: #1B2B3A"></video>
-<figcaption style="position: absolute; top: 14px; left: 14px; background: #FFFFFF; color: #1B2B3A; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 16px; padding: 6px 14px; border-radius: 999px; box-shadow: 0 4px 12px #0F2F2826">23 Nisan kutlaması</figcaption>
-</figure>
-<figure style="margin: 0; position: relative">
-<img src="assets/img/yilbasi-2.jpg" alt="Yılbaşı atölyesinde çocuklar ve eğitmenimiz" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 30% 50%; border-radius: 28px; display: block">
-<figcaption style="position: absolute; top: 14px; left: 14px; background: #FFFFFF; color: #1B2B3A; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 16px; padding: 6px 14px; border-radius: 999px; box-shadow: 0 4px 12px #0F2F2826">Yılbaşı atölyesi</figcaption>
-</figure>
-</div>
 </section>
+
+<div class="st" id="st" role="dialog" aria-modal="true" aria-label="Etkinlik hikâyesi" aria-hidden="true">
+<div class="st-box" id="st-box">
+<div id="st-media"></div>
+<div class="st-bars" id="st-bars" aria-hidden="true"></div>
+<div class="st-head">
+<img src="assets/img/logo-isaret.png" alt="" style="background: #FFFFFF; object-fit: contain">
+<span class="st-title"><b id="st-name"></b><small id="st-date"></small></span>
+<button type="button" class="st-ic" id="st-pause" aria-label="Duraklat">❚❚</button>
+<button type="button" class="st-ic" id="st-close" aria-label="Kapat">×</button>
+</div>
+<button type="button" class="st-tap st-prev" id="st-prev" aria-label="Önceki"></button>
+<button type="button" class="st-tap st-next" id="st-next" aria-label="Sonraki"></button>
+<div class="st-cap" id="st-cap" aria-live="polite"></div>
+</div>
+</div>
 
 <!-- ETKİNLİKLER -->
 <section id="etkinlikler" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 36px">
@@ -1183,5 +1260,129 @@ a{color:#1F3A5F}a:hover{color:#0F223B}
   });
 })();
 </script>
+<script>
+(function () {
+  var Y = 'assets/img/yeniyil-2027/';
+  var STORIES = {
+    yy27: { name: 'Yeni Yıl 2027', date: '5 Aralık 2026', items: [
+      { src: Y + '02.jpg', cap: '2027’ye merhaba!' },
+      { src: Y + '04.jpg', cap: 'Atölye salonumuz doldu' },
+      { src: Y + '00.jpg', cap: 'Kurabiyeler süsleniyor' },
+      { src: Y + '05.jpg', cap: 'Yüz boyama ve kurabiye bir arada' },
+      { src: Y + '07.jpg', cap: 'Herkes kendi kurabiye adamını yapıyor' },
+      { src: Y + '03.jpg', cap: 'Önce süsle, sonra tadına bak' },
+      { src: Y + '09.jpg', cap: 'Dikkatle, sabırla' },
+      { src: Y + '11.jpg', cap: 'Son dokunuşlar' },
+      { src: Y + '06.jpg', cap: 'Rengârenk bir kurabiye adam' },
+      { src: Y + '08.jpg', cap: 'İkiz kurabiyeler' },
+      { video: 'assets/video/yeniyil-2027-sahne.mp4', poster: Y + 'sahne-poster.jpg', cap: 'Sahnede donma oyunu: müzik durunca dur!' },
+      { src: Y + '10.jpg', cap: 'Mutlu yıllar!' },
+      { src: Y + '01.jpg', cap: 'Yıldız Kenter Sahnesi’nin önünde' }
+    ] },
+    yilbasi: { name: 'Yılbaşı', date: 'Önceki yıllardan', items: [
+      { src: 'assets/img/yilbasi-1.jpg', cap: 'Kâğıt ağaçları birlikte süsledik' },
+      { src: 'assets/img/yilbasi-2.jpg', cap: 'Yılbaşı atölyesi' },
+      { src: 'assets/img/atolye-1.jpg', cap: 'Resim atölyesi' }
+    ] },
+    nisan: { name: '23 Nisan', date: 'Yıldız Kenter Sahnesi', items: [
+      { video: 'assets/video/23nisan.mp4', poster: 'assets/img/23nisan-poster.jpg', cap: '23 Nisan kutlaması' },
+      { src: 'assets/img/sahne-ekip.jpg', cap: 'Sahnenin önünde ekibimiz' }
+    ] }
+  };
+  var DUR = 5000;
+  var st = document.getElementById('st'), media = document.getElementById('st-media'), bars = document.getElementById('st-bars');
+  var capEl = document.getElementById('st-cap'), pauseBtn = document.getElementById('st-pause');
+  var cur = null, idx = 0, t0 = 0, elapsed = 0, raf = 0, paused = false, vid = null, opener = null;
+
+  function seen(k) { try { var s = JSON.parse(localStorage.getItem('masal-seen') || '[]'); if (s.indexOf(k) < 0) s.push(k); localStorage.setItem('masal-seen', JSON.stringify(s)); } catch (e) {} mark(); }
+  function mark() { var s = []; try { s = JSON.parse(localStorage.getItem('masal-seen') || '[]'); } catch (e) {} document.querySelectorAll('.ad-ring').forEach(function (r) { r.classList.toggle('seen', s.indexOf(r.dataset.story) >= 0); }); }
+
+  function setBar(p) { var b = bars.children[idx]; if (b) b.firstChild.style.width = Math.min(100, p * 100) + '%'; }
+  function tick() {
+    if (!paused) {
+      if (vid) { if (vid.duration) setBar(vid.currentTime / vid.duration); }
+      else { var e = elapsed + (performance.now() - t0); setBar(e / DUR); if (e >= DUR) { next(); return; } }
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  function show(i) {
+    cancelAnimationFrame(raf);
+    if (vid) { vid.pause(); vid = null; }
+    idx = i; elapsed = 0; t0 = performance.now();
+    Array.prototype.forEach.call(bars.children, function (b, j) { b.firstChild.style.width = j < i ? '100%' : '0%'; });
+    var it = cur.items[i];
+    media.innerHTML = '';
+    var bg = document.createElement('img'); bg.className = 'st-bg'; bg.alt = ''; bg.src = it.poster || it.src; media.appendChild(bg);
+    if (it.video) {
+      vid = document.createElement('video'); vid.className = 'st-fg'; vid.src = it.video; vid.poster = it.poster;
+      vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.muted = false; vid.preload = 'auto';
+      vid.addEventListener('ended', next);
+      media.appendChild(vid);
+      var p = vid.play(); if (p && p.catch) p.catch(function () { vid.muted = true; vid.play().catch(function () {}); });
+      if (paused) vid.pause();
+    } else {
+      var im = document.createElement('img'); im.className = 'st-fg'; im.alt = it.cap; im.src = it.src; media.appendChild(im);
+      if (cur.items[i + 1] && cur.items[i + 1].src) { var pre = new Image(); pre.src = cur.items[i + 1].src; }
+    }
+    capEl.textContent = it.cap;
+    raf = requestAnimationFrame(tick);
+  }
+  function next() { if (idx < cur.items.length - 1) show(idx + 1); else close(); }
+  function prev() { show(Math.max(0, idx - 1)); }
+  function setPause(v) {
+    if (!paused && v) elapsed += performance.now() - t0;
+    if (paused && !v) t0 = performance.now();
+    paused = v; pauseBtn.textContent = v ? '▶' : '❚❚'; pauseBtn.setAttribute('aria-label', v ? 'Devam et' : 'Duraklat');
+    if (vid) { if (v) vid.pause(); else vid.play().catch(function () {}); }
+  }
+  function open(key, i, from) {
+    cur = STORIES[key]; if (!cur) return;
+    opener = from || null;
+    document.getElementById('st-name').textContent = cur.name;
+    document.getElementById('st-date').textContent = cur.date;
+    bars.innerHTML = cur.items.map(function () { return '<span class="st-bar"><i></i></span>'; }).join('');
+    paused = false; setPause(false);
+    st.classList.add('show'); st.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    show(i || 0); seen(key);
+    document.getElementById('st-close').focus();
+  }
+  function close() {
+    cancelAnimationFrame(raf);
+    if (vid) { vid.pause(); vid = null; }
+    media.innerHTML = '';
+    st.classList.remove('show'); st.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    if (opener) opener.focus();
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-story]');
+    if (b) { open(b.dataset.story, +(b.dataset.i || 0), b); }
+  });
+  document.getElementById('st-close').addEventListener('click', close);
+  document.getElementById('st-next').addEventListener('click', next);
+  document.getElementById('st-prev').addEventListener('click', prev);
+  pauseBtn.addEventListener('click', function () { setPause(!paused); });
+  st.addEventListener('click', function (e) { if (e.target === st) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!st.classList.contains('show')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') next();
+    else if (e.key === 'ArrowLeft') prev();
+    else if (e.key === 'Tab') {
+      var f = st.querySelectorAll('button'); var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+  var ty = null;
+  st.addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
+  st.addEventListener('touchend', function (e) { if (ty !== null && e.changedTouches[0].clientY - ty > 90) close(); ty = null; });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && st.classList.contains('show') && !paused) setPause(true); });
+  mark();
+})();
+</script>
+
 </body>
 </html>
