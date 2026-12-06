@@ -126,6 +126,7 @@ svg{display:block}
 .selfie{flex:0 0 auto;width:34mm;height:34mm;border-radius:50%;border:.5mm dashed #1B2B3A99;background:#FFFEFB;display:flex;align-items:center;justify-content:center;text-align:center}
 .selfie span{font-family:'FredokaP';font-weight:600;font-size:10.5pt;color:#1B2B3A55;line-height:1.1}
 .fld{display:flex;align-items:flex-end;gap:2mm}
+.frow{display:flex;gap:5mm}.frow .fld{flex:1;min-width:0}
 .fld b{font-size:8.6pt;font-weight:800;white-space:nowrap;color:#4A5D6B}
 .fld i{flex:1;border-bottom:.35mm solid #1B2B3A66;height:6.5mm}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2.6mm}
@@ -243,7 +244,7 @@ def page_cover():
 <div class="top">Masal Çocuk Atölye Evi</div>
 <div class="logo-badge"><div class="in"><img src="logo.jpg" alt=""></div></div>
 <div class="ttl"><span class="y">ATÖLYE</span><span>PASAPORTU</span></div>
-<p class="sub">Her atölyeden bir çıkartma.<br>Hepsi dolunca: <b>Masal Ustası!</b></p>
+<p class="sub">Her dönem yeni bir pasaport!<br>Her atölyeden bir çıkartma; hepsi dolunca<br><b>Masal Ustası</b> ve bir hediye</p>
 <div class="rowc">{circles}</div>
 <div class="addr">Bornova · Evka 3 · İzmir</div>
 </div></section>'''
@@ -256,7 +257,7 @@ def page_welcome():
 <div class="who">
 <div class="fields">
 <div class="fld"><b>Adım</b><i></i></div>
-<div class="fld"><b>Yaşım</b><i></i></div>
+<div class="frow"><div class="fld"><b>Yaşım</b><i></i></div><div class="fld"><b>Dönem</b><i></i></div></div>
 <div class="fld"><b>Pasaportu aldığım gün</b><i></i></div>
 </div>
 <div class="selfie"><span>Kendini çiz!</span></div>
@@ -269,7 +270,7 @@ def page_welcome():
 <li><span class="n">3</span><span class="ic"><svg viewBox="0 0 120 120"><use href="#i-ayr"/></svg></span><div><b>Pasaportuna yapıştır</b><span>Doğru sayfadaki boş daireye yapıştır, tarihi yaz.</span></div></li>
 </ol>
 </div>
-<div class="goal"><svg viewBox="0 0 120 120"><use href="#i-medal"/></svg><div><b>8 haftalık atölye çıkartmasını topla,<br>Masal Ustası ol!</b><span>Belgeni ve altın rozetini atölyede sana veririz.</span></div></div>
+<div class="goal"><svg viewBox="0 0 120 120"><use href="#i-medal"/></svg><div><b>Dönemin tüm çıkartmalarını topla,<br>Masal Ustası ol!</b><span>Belgeni, altın rozetini ve hediyeni sana veririz.</span></div></div>
 <p class="fine">Çıkartmalar bir karne değil, bir anı koleksiyonudur: katıldığın her atölye için verilir. Acele yok, kendi hızında topla. Şenlik günlerinde sürpriz çıkartmalar da var!</p>
 </div></div></section>'''
 
@@ -322,8 +323,8 @@ def page_cert():
 <div class="fr1"></div><div class="fr2"></div>
 <div class="ct"><div class="eb">Masal Çocuk Atölye Evi</div><h2>MASAL<br>USTASI</h2><div class="bl">BELGESİ</div></div>
 <div class="medal">{ring_slot(54, 'medal', 'ROZET BURAYA', wm=.3)}</div>
-<div class="tx"><p>Masal Kaşifi</p><div class="nm"></div><p>8 haftalık atölyenin hepsine katılarak<br><b class="f">Masal Ustası</b> oldu. Tebrikler!</p>
-<p style="margin-top:3mm;font-size:8pt;color:#4A5D6B">Tarih: ____ / ____ / ________</p></div>
+<div class="tx"><p>Masal Kaşifi</p><div class="nm"></div><p>Bu dönemin tüm atölye çıkartmalarını tamamlayarak<br><b class="f">Masal Ustası</b> oldu. Tebrikler!</p>
+<p style="margin-top:3mm;font-size:8pt;color:#4A5D6B">Dönem: ______________ &nbsp;&nbsp;&nbsp; Tarih: ____ / ____ / ________</p></div>
 <div class="sg"><div>Masal Çocuk Atölye Evi</div><div>Kaşe / imza</div></div>
 </div></section>'''
 
