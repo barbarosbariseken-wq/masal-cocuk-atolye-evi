@@ -28,3 +28,22 @@
   --gece-1:#0A1426;--gece-2:#122443;--gece-3:#1A3560;
 }
 html,body{background:var(--zemin)}
+/* tema düğmesi (üst menü) */
+.tema-dugme{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--cizgi-2);background:var(--yuzey);color:var(--yazi);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.tema-dugme:hover{border-color:var(--vurgu-y);transform:rotate(-12deg)}
+.tema-dugme:focus-visible{outline:3px solid var(--odak);outline-offset:2px}
+.tema-dugme .ic-gunes{display:none}
+:root[data-tema="koyu"] .tema-dugme .ic-ay{display:none}
+:root[data-tema="koyu"] .tema-dugme .ic-gunes{display:block}
+@media (prefers-reduced-motion:reduce){.tema-dugme{transition:none}.tema-dugme:hover{transform:none}}
+/* karanlık temada ince ayarlar: değişkene bağlanamayan süs ve çizim öğeleri */
+:root[data-tema="koyu"] .ig::before{background:radial-gradient(circle,#EAF1F414 1.3px,transparent 1.6px) 0 0/18px 18px}
+:root[data-tema="koyu"] .ig::after{background:#FFD27A2E}
+:root[data-tema="koyu"] .pp-ring circle{fill:#FFFFFF12;stroke:#EAF1F4;stroke-opacity:.5}
+:root[data-tema="koyu"] .pp-ring use{opacity:.45}
+/* OTOMATİK:BAŞLA — araclar/tema_donustur.py üretir; elle değiştirmeyin */
+:root{--bd-1b2b3a:#1B2B3A;--bd-1f3a5f:#1F3A5F;--bd-2f6f62:#2F6F62;--bd-7a4f00:#7A4F00;--bd-b8c9c4:#B8C9C4;--bd-dce6e3:#DCE6E3;--bd-f3f7f6:#F3F7F6;--bg-c5d3cf:#C5D3CF;--bg-c9d3d0:#C9D3D0;--bg-ccdcf1:#CCDCF1;--bg-cfe6de:#CFE6DE;--bg-ddf0e9:#DDF0E9;--bg-e3f2ec:#E3F2EC;--bg-e4e8e7:#E4E8E7;--bg-e5f2ee:#E5F2EE;--bg-e6eef8:#E6EEF8;--bg-e9f2ef:#E9F2EF;--bg-f1f3f2:#F1F3F2;--bg-f3cdd6:#F3CDD6;--bg-f3f7f6:#F3F7F6;--bg-fbe1d8:#FBE1D8;--bg-ffdfa3:#FFDFA3;--bg-fff1c9:#FFF1C9;--bg-fff3da:#FFF3DA;--bg-fff3e3:#FFF3E3;--bg-fff7e8:#FFF7E8;--bg-ffffff:#FFFFFF;--fg-0f223b:#0F223B;--fg-1b2b3a:#1B2B3A;--fg-1f3a5f:#1F3A5F;--fg-24544a:#24544A;--fg-24584d:#24584D;--fg-2d3f4c:#2D3F4C;--fg-2f6f62:#2F6F62;--fg-3d4f5c:#3D4F5C;--fg-4a5d6b:#4A5D6B;--fg-5a4300:#5A4300;--fg-5c6b75:#5C6B75;--fg-6b7b86:#6B7B86;--fg-7a2a3d:#7A2A3D;--fg-7a4f00:#7A4F00;--fg-7a5a00:#7A5A00;--fg-8a5a00:#8A5A00;--fg-8a979f:#8A979F;--fg-8c2f45:#8C2F45;--fg-8e3721:#8E3721;--fg-9a3b24:#9A3B24;--fg-a12a2a:#A12A2A;--fg-b4492e:#B4492E;--fg-b4532f:#B4532F;--fg-c94a2e:#C94A2E}
+:root[data-tema="koyu"]{--bd-1b2b3a:#C9D6DE;--bd-1f3a5f:#5E86BD;--bd-2f6f62:#5CB8A3;--bd-7a4f00:#C99A3E;--bd-b8c9c4:#35495A;--bd-dce6e3:#2A3F4E;--bd-f3f7f6:#0E1923;--bg-c5d3cf:#35495A;--bg-c9d3d0:#2A3F4E;--bg-ccdcf1:#22374F;--bg-cfe6de:#1F3C37;--bg-ddf0e9:#1F3C37;--bg-e3f2ec:#1A302D;--bg-e4e8e7:#1F2F3A;--bg-e5f2ee:#1A302D;--bg-e6eef8:#1B2D42;--bg-e9f2ef:#1A302D;--bg-f1f3f2:#1B2A35;--bg-f3cdd6:#4A2A34;--bg-f3f7f6:#0E1923;--bg-fbe1d8:#3D2A27;--bg-ffdfa3:#4A3B1B;--bg-fff1c9:#3A2F19;--bg-fff3da:#3A2F19;--bg-fff3e3:#2B2A22;--bg-fff7e8:#2B2A22;--bg-ffffff:#16242F;--fg-0f223b:#EAF1F4;--fg-1b2b3a:#EAF1F4;--fg-1f3a5f:#A9C6EE;--fg-24544a:#8EDCC8;--fg-24584d:#8EDCC8;--fg-2d3f4c:#C9D6DE;--fg-2f6f62:#7FD1BC;--fg-3d4f5c:#C9D6DE;--fg-4a5d6b:#A9BBC7;--fg-5a4300:#F2C46E;--fg-5c6b75:#A9BBC7;--fg-6b7b86:#8497A4;--fg-7a2a3d:#F4A9BA;--fg-7a4f00:#F2C46E;--fg-7a5a00:#F2C46E;--fg-8a5a00:#F2C46E;--fg-8a979f:#6A7C89;--fg-8c2f45:#F4A9BA;--fg-8e3721:#FF9F88;--fg-9a3b24:#FF9F88;--fg-a12a2a:#FF9A9A;--fg-b4492e:#FF9F88;--fg-b4532f:#FF9F88;--fg-c94a2e:#FF9F88}
+/* sabit açık yüzey: bu sınıfı verdiğiniz kutu ve içindekiler koyu temada da aydınlık renklerle kalır */
+:root[data-tema="koyu"] .tema-sabit{--bd-1b2b3a:#1B2B3A;--bd-1f3a5f:#1F3A5F;--bd-2f6f62:#2F6F62;--bd-7a4f00:#7A4F00;--bd-b8c9c4:#B8C9C4;--bd-dce6e3:#DCE6E3;--bd-f3f7f6:#F3F7F6;--bg-c5d3cf:#C5D3CF;--bg-c9d3d0:#C9D3D0;--bg-ccdcf1:#CCDCF1;--bg-cfe6de:#CFE6DE;--bg-ddf0e9:#DDF0E9;--bg-e3f2ec:#E3F2EC;--bg-e4e8e7:#E4E8E7;--bg-e5f2ee:#E5F2EE;--bg-e6eef8:#E6EEF8;--bg-e9f2ef:#E9F2EF;--bg-f1f3f2:#F1F3F2;--bg-f3cdd6:#F3CDD6;--bg-f3f7f6:#F3F7F6;--bg-fbe1d8:#FBE1D8;--bg-ffdfa3:#FFDFA3;--bg-fff1c9:#FFF1C9;--bg-fff3da:#FFF3DA;--bg-fff3e3:#FFF3E3;--bg-fff7e8:#FFF7E8;--bg-ffffff:#FFFFFF;--fg-0f223b:#0F223B;--fg-1b2b3a:#1B2B3A;--fg-1f3a5f:#1F3A5F;--fg-24544a:#24544A;--fg-24584d:#24584D;--fg-2d3f4c:#2D3F4C;--fg-2f6f62:#2F6F62;--fg-3d4f5c:#3D4F5C;--fg-4a5d6b:#4A5D6B;--fg-5a4300:#5A4300;--fg-5c6b75:#5C6B75;--fg-6b7b86:#6B7B86;--fg-7a2a3d:#7A2A3D;--fg-7a4f00:#7A4F00;--fg-7a5a00:#7A5A00;--fg-8a5a00:#8A5A00;--fg-8a979f:#8A979F;--fg-8c2f45:#8C2F45;--fg-8e3721:#8E3721;--fg-9a3b24:#9A3B24;--fg-a12a2a:#A12A2A;--fg-b4492e:#B4492E;--fg-b4532f:#B4532F;--fg-c94a2e:#C94A2E}
+/* OTOMATİK:BİTİŞ */

@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <title>Online Randevu · Masal Çocuk Atölye Evi</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2F6F62">
+<script src="assets/js/tema.js"></script>
+<link rel="stylesheet" href="assets/css/tema.css">
 <meta name="description" content="Masal Çocuk Atölye Evi'nden ön görüşme, bireysel terapi veya ebeveyn görüşmesi için randevu alın.">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&amp;display=swap">
 <style>
-body{margin:0;background:#F3F7F6;color:#1B2B3A;font-family:'Nunito Sans',system-ui,sans-serif;font-size:17px;line-height:1.6}
-a{color:#1F3A5F}a:hover{color:#0F223B}
+body{margin:0;background:var(--bg-f3f7f6);color:var(--fg-1b2b3a);font-family:'Nunito Sans',system-ui,sans-serif;font-size:17px;line-height:1.6}
+a{color:var(--fg-1f3a5f)}a:hover{color:var(--fg-0f223b)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 .f{font-family:'Fredoka',sans-serif;font-weight:600}
@@ -19,66 +23,66 @@ a{color:#1F3A5F}a:hover{color:#0F223B}
 h1{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(32px,5vw,44px);line-height:1.1}
 h2{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:24px}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.steps li{border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;background:#FFFFFF;color:#5C6B75}
+.steps li{border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;background:var(--bg-ffffff);color:var(--fg-5c6b75)}
 .steps li.cur{background:#2F6F62;color:#FFFFFF}
-.steps li.done{background:#CFE6DE;color:#24584D}
+.steps li.done{background:var(--bg-cfe6de);color:var(--fg-24584d)}
 .steps .n{font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px}
 .steps .l{font-size:14px;font-weight:700}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.card{text-align:left;border-radius:20px;padding:20px;font:inherit;color:#1B2B3A;display:flex;flex-direction:column;gap:4px;cursor:pointer;min-height:44px;border:2px solid #DCE6E3;background:#FFFFFF}
-.card[aria-pressed="true"]{border-color:#2F6F62;background:#DDF0E9;box-shadow:0 0 0 3px #2F6F6233}
+.card{text-align:left;border-radius:20px;padding:20px;font:inherit;color:var(--fg-1b2b3a);display:flex;flex-direction:column;gap:4px;cursor:pointer;min-height:44px;border:2px solid var(--bd-dce6e3);background:var(--bg-ffffff)}
+.card[aria-pressed="true"]{border-color:var(--bd-2f6f62);background:var(--bg-ddf0e9);box-shadow:0 0 0 3px #2F6F6233}
 .card .t{font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px}
-.card .d{font-size:15px;color:#3D4F5C}
-.card .p{font-size:14px;font-weight:700;color:#24584D}
-.badge{align-self:flex-start;margin-top:4px;font-size:13px;font-weight:700;color:#24584D;background:#CFE6DE;padding:2px 10px;border-radius:999px}
+.card .d{font-size:15px;color:var(--fg-3d4f5c)}
+.card .p{font-size:14px;font-weight:700;color:var(--fg-24584d)}
+.badge{align-self:flex-start;margin-top:4px;font-size:13px;font-weight:700;color:var(--fg-24584d);background:var(--bg-cfe6de);padding:2px 10px;border-radius:999px}
 .btn{min-height:52px;padding:0 28px;border-radius:999px;border:0;font:inherit;font-weight:700;font-size:17px;background:#2F6F62;color:#FFFFFF;cursor:pointer}
-.btn:disabled{background:#C9D3D0;color:#4A5D6B;cursor:not-allowed}
-.btn-o{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid #2F6F62;background:#FFFFFF;color:#2F6F62;font:inherit;font-weight:700;cursor:pointer}
-.nav{min-height:44px;padding:0 16px;border-radius:999px;font:inherit;font-weight:700;font-size:15px;border:2px solid #2F6F62;background:#FFFFFF;color:#2F6F62;cursor:pointer}
-.nav:disabled{border-color:#DCE6E3;color:#8A979F;cursor:not-allowed}
-.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:#3D4F5C}
+.btn:disabled{background:var(--bg-c9d3d0);color:var(--fg-4a5d6b);cursor:not-allowed}
+.btn-o{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--bd-2f6f62);background:var(--bg-ffffff);color:var(--fg-2f6f62);font:inherit;font-weight:700;cursor:pointer}
+.nav{min-height:44px;padding:0 16px;border-radius:999px;font:inherit;font-weight:700;font-size:15px;border:2px solid var(--bd-2f6f62);background:var(--bg-ffffff);color:var(--fg-2f6f62);cursor:pointer}
+.nav:disabled{border-color:var(--bd-dce6e3);color:var(--fg-8a979f);cursor:not-allowed}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--fg-3d4f5c)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .sw{width:14px;height:14px;border-radius:4px;display:inline-block}
-.tablebox{overflow-x:auto;background:#FFFFFF;border-radius:24px;padding:16px}
+.tablebox{overflow-x:auto;background:var(--bg-ffffff);border-radius:24px;padding:16px}
 .grid{min-width:760px;display:grid;grid-template-columns:120px repeat(6,minmax(0,1fr));gap:8px}
-.dh{border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;background:#E3F2EC}
-.dh.off{background:#F1F3F2;color:#6B7B86}
+.dh{border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;background:var(--bg-e3f2ec)}
+.dh.off{background:var(--bg-f1f3f2);color:var(--fg-6b7b86)}
 .dh .w{font-size:13px;font-weight:700}.dh .d{font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;line-height:1.1}
 .hl{font-weight:700;font-size:15px;display:flex;align-items:center;padding:0 4px}
-.cell{min-height:52px;border-radius:12px;font:inherit;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #2F6F62;background:#E3F2EC;color:#24584D;cursor:pointer}
+.cell{min-height:52px;border-radius:12px;font:inherit;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--bd-2f6f62);background:var(--bg-e3f2ec);color:var(--fg-24584d);cursor:pointer}
 .cell[aria-pressed="true"]{background:#2F6F62;color:#FFFFFF}
-.cell:disabled{border:0;background:#E4E8E7;color:#6B7B86;cursor:not-allowed}
-.cell.full:disabled{background:#FBE1D8;color:#9A3B24}
-.cell.pend:disabled{background:#FFF1C9;color:#7A5A00}
+.cell:disabled{border:0;background:var(--bg-e4e8e7);color:var(--fg-6b7b86);cursor:not-allowed}
+.cell.full:disabled{background:var(--bg-fbe1d8);color:var(--fg-9a3b24)}
+.cell.pend:disabled{background:var(--bg-fff1c9);color:var(--fg-7a5a00)}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-weight:700;font-size:15px}
-.field input,.field select,.field textarea{min-height:48px;border:1px solid #B8C9C4;border-radius:12px;padding:0 14px;font:inherit;background:#FFFFFF}
+.field input,.field select,.field textarea{min-height:48px;border:1px solid var(--bd-b8c9c4);border-radius:12px;padding:0 14px;font:inherit;background:var(--bg-ffffff)}
 .field textarea{padding:12px 14px;resize:vertical}
-.err{color:#A12A2A;font-size:14px;font-weight:700}
+.err{color:var(--fg-a12a2a);font-size:14px;font-weight:700}
 .summary{background:#1F3A5F;color:#FFFFFF;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px}
 .summary .k{font-size:13px;color:#C7D4E4}
 .summary .v{font-weight:700}
-.iban{background:#FFF3DA;border-radius:18px;padding:18px 22px;max-width:36rem;display:flex;flex-direction:column;gap:6px;text-align:left}
+.iban{background:var(--bg-fff3da);border-radius:18px;padding:18px 22px;max-width:36rem;display:flex;flex-direction:column;gap:6px;text-align:left}
 .mono{font-family:ui-monospace,Menlo,monospace;font-size:16px;font-weight:700;letter-spacing:.02em}
-.copy{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #2F6F62;font:inherit;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;color:#2F6F62}
+.copy{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--bd-2f6f62);font:inherit;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:var(--bg-ffffff);color:var(--fg-2f6f62)}
 .copy.ok{background:#2F6F62;color:#FFFFFF}
 </style>
 </head>
 <body>
-<header style="background:#FFFFFF;border-bottom:1px solid #DCE6E3">
+<header style="background:var(--bg-ffffff);border-bottom:1px solid var(--bd-dce6e3)">
 <div class="wrap" style="padding-top:16px;padding-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
-<a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#1B2B3A">
+<a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--fg-1b2b3a)">
 <img src="assets/img/logo-isaret.png" alt="" width="76" height="51" style="display: block; flex: 0 0 auto">
-<span style="display:flex;flex-direction:column;line-height:1.1"><span class="f" style="font-size:22px">Masal</span><span style="font-size:13px;color:#4A5D6B">Çocuk Atölye Evi</span></span>
+<span style="display:flex;flex-direction:column;line-height:1.1"><span class="f" style="font-size:22px">Masal</span><span style="font-size:13px;color:var(--fg-4a5d6b)">Çocuk Atölye Evi</span></span>
 </a>
-<a href="index.html" style="font-weight:700;font-size:16px;min-height:44px;display:inline-flex;align-items:center">← Ana sayfaya dön</a>
+<span style="display:inline-flex;align-items:center;gap:16px"><a href="index.html" style="font-weight:700;font-size:16px;min-height:44px;display:inline-flex;align-items:center">← Ana sayfaya dön</a><button type="button" class="tema-dugme" data-tema-dugme aria-pressed="false" aria-label="Karanlık temaya geç" title="Karanlık temaya geç"><svg class="ic-ay" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="ic-gunes" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button></span>
 </div>
 </header>
 
 <main class="wrap" style="padding-top:48px;padding-bottom:96px;display:flex;flex-direction:column;gap:32px">
 <div style="display:flex;flex-direction:column;gap:8px">
 <h1>Online Randevu</h1>
-<p style="margin:0;color:#3D4F5C">Seans saatlerimiz hafta içi ve cumartesi 13:00–19:00 arası. Programdan boş bir saate tıklayın, randevunuzu oluşturun.</p>
+<p style="margin:0;color:var(--fg-3d4f5c)">Seans saatlerimiz hafta içi ve cumartesi 13:00–19:00 arası. Programdan boş bir saate tıklayın, randevunuzu oluşturun.</p>
 </div>
 
 <ol class="steps" aria-label="Adımlar" id="steps"></ol>
@@ -106,23 +110,23 @@ h2{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:24px}
 </div>
 </div>
 <div class="legend">
-<span><i class="sw" style="border:2px solid #2F6F62;background:#E3F2EC"></i>Müsait</span>
+<span><i class="sw" style="border:2px solid var(--bd-2f6f62);background:var(--bg-e3f2ec)"></i>Müsait</span>
 <span><i class="sw" style="background:#2F6F62"></i>Seçili</span>
-<span><i class="sw" style="background:#FFF1C9"></i>Onay bekliyor</span>
-<span><i class="sw" style="background:#FBE1D8"></i>Dolu</span>
-<span><i class="sw" style="background:#E4E8E7"></i>Geçmiş / Tatil</span>
+<span><i class="sw" style="background:var(--bg-fff1c9)"></i>Onay bekliyor</span>
+<span><i class="sw" style="background:var(--bg-fbe1d8)"></i>Dolu</span>
+<span><i class="sw" style="background:var(--bg-e4e8e7)"></i>Geçmiş / Tatil</span>
 </div>
 <div class="tablebox"><div class="grid" id="grid"></div></div>
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
 <button type="button" class="btn-o" id="back2">← Geri</button>
-<span id="picked" style="font-weight:700;color:#24584D"></span>
+<span id="picked" style="font-weight:700;color:var(--fg-24584d)"></span>
 <button type="button" class="btn" id="next2" disabled>Bu saati rezerve et →</button>
 </div>
 </section>
 
 <!-- ADIM 3 -->
 <section id="s3" hidden style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
-<form id="form" novalidate style="flex:2 1 380px;min-width:0;background:#FFFFFF;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<form id="form" novalidate style="flex:2 1 380px;min-width:0;background:var(--bg-ffffff);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px">
 <h2>Bilgileriniz</h2>
 <div class="field"><label for="r-veli">Adınız Soyadınız</label><input id="r-veli" type="text" autocomplete="name" required></div>
 <div style="display:flex;flex-wrap:wrap;gap:16px">
@@ -134,7 +138,7 @@ h2{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:24px}
 <div class="field" style="flex:1 1 100px"><label for="r-yas">Yaşı</label><select id="r-yas"><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option></select></div>
 </div>
 <div class="field"><label for="r-not">Eklemek istedikleriniz (isteğe bağlı)</label><textarea id="r-not" rows="3"></textarea></div>
-<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#3D4F5C"><input id="r-kvkk" type="checkbox" style="width:20px;height:20px;margin-top:2px;flex:0 0 auto">Bilgilerimin randevu için işlenmesini ve benimle iletişime geçilmesini onaylıyorum.</label>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--fg-3d4f5c)"><input id="r-kvkk" type="checkbox" style="width:20px;height:20px;margin-top:2px;flex:0 0 auto">Bilgilerimin randevu için işlenmesini ve benimle iletişime geçilmesini onaylıyorum.</label>
 <span class="err" id="err" hidden></span>
 </form>
 <aside class="summary" style="flex:1 1 260px;min-width:0">
@@ -150,24 +154,24 @@ h2{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:24px}
 </section>
 
 <!-- ADIM 4 -->
-<section id="s4" hidden style="background:#FFFFFF;border-radius:28px;padding:40px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px">
-<svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#2F6F62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 12.5l3 3 5-6"></path></svg>
+<section id="s4" hidden style="background:var(--bg-ffffff);border-radius:28px;padding:40px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px">
+<svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--fg-2f6f62)"><circle cx="12" cy="12" r="10"></circle><path d="M8 12.5l3 3 5-6"></path></svg>
 <h2 style="font-size:30px">Randevu talebiniz hazır</h2>
 <p style="margin:0;font-size:19px;font-weight:700" id="done-what"></p>
-<p style="margin:0;font-size:19px;font-weight:700;color:#24584D" id="done-when"></p>
-<p style="margin:0;color:#3D4F5C;max-width:36rem">Açılan WhatsApp penceresinde mesajı göndererek talebinizi bize iletin. Randevunuzu onaylayıp size en kısa sürede dönüş yapacağız. WhatsApp açılmadıysa <a href="#" id="wa-again">buraya tıklayın</a>.</p>
-<p style="margin:0;color:#3D4F5C;max-width:36rem" id="done-note"></p>
+<p style="margin:0;font-size:19px;font-weight:700;color:var(--fg-24584d)" id="done-when"></p>
+<p style="margin:0;color:var(--fg-3d4f5c);max-width:36rem">Açılan WhatsApp penceresinde mesajı göndererek talebinizi bize iletin. Randevunuzu onaylayıp size en kısa sürede dönüş yapacağız. WhatsApp açılmadıysa <a href="#" id="wa-again">buraya tıklayın</a>.</p>
+<p style="margin:0;color:var(--fg-3d4f5c);max-width:36rem" id="done-note"></p>
 <div class="iban" id="iban-box" hidden>
 <span style="font-weight:700">Ödeme bilgileri</span>
-<span style="font-size:15px;color:#2D3F4C">Alıcı: Gülşah Göçen</span>
-<span style="font-size:15px;color:#2D3F4C">Tutar: <strong id="iban-price"></strong></span>
+<span style="font-size:15px;color:var(--fg-2d3f4c)">Alıcı: Gülşah Göçen</span>
+<span style="font-size:15px;color:var(--fg-2d3f4c)">Tutar: <strong id="iban-price"></strong></span>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
 <span class="mono">TR06 0006 4000 0013 4890 2785 68</span>
 <button type="button" class="copy" id="copy" aria-label="IBAN numarasını kopyala"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 012-2h10"></path></svg><span id="copy-label">Kopyala</span></button>
 </div>
-<span style="font-size:15px;color:#2D3F4C">Havale/EFT dekontunu seanstan önce <a href="https://wa.me/905533412912">WhatsApp</a> üzerinden iletin. Dekontunuz ulaştıktan sonra online görüşme bağlantısı cep telefonunuza gönderilecek.</span>
+<span style="font-size:15px;color:var(--fg-2d3f4c)">Havale/EFT dekontunu seanstan önce <a href="https://wa.me/905533412912">WhatsApp</a> üzerinden iletin. Dekontunuz ulaştıktan sonra online görüşme bağlantısı cep telefonunuza gönderilecek.</span>
 </div>
-<p style="margin:0;color:#3D4F5C;max-width:36rem">Randevunuzu değiştirmek veya iptal etmek için bize <a href="https://wa.me/905533412912">WhatsApp</a> ya da <a href="tel:+905533412912">telefonla</a> ulaşabilirsiniz.</p>
+<p style="margin:0;color:var(--fg-3d4f5c);max-width:36rem">Randevunuzu değiştirmek veya iptal etmek için bize <a href="https://wa.me/905533412912">WhatsApp</a> ya da <a href="tel:+905533412912">telefonla</a> ulaşabilirsiniz.</p>
 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding-top:8px">
 <button type="button" class="btn-o" id="reset">Yeni randevu</button>
 <a href="index.html" style="min-height:48px;padding:0 24px;border-radius:999px;background:#2F6F62;color:#FFFFFF;text-decoration:none;font-weight:700;display:inline-flex;align-items:center">Ana sayfaya dön</a>
@@ -245,7 +249,7 @@ h2{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:24px}
     for (var i = 0; i < 6; i++) { var d = new Date(m0); d.setDate(m0.getDate() + i); days.push(d); }
     var a = days[0], b = days[5];
     $('weekLabel').textContent = a.getDate() + (a.getMonth() !== b.getMonth() ? ' ' + MONTHS[a.getMonth()] : '') + '–' + b.getDate() + ' ' + MONTHS[b.getMonth()];
-    var html = '<div class="hl" style="font-size:14px;color:#4A5D6B">Saat</div>';
+    var html = '<div class="hl" style="font-size:14px;color:var(--fg-4a5d6b)">Saat</div>';
     days.forEach(function (d) {
       var off = isHoliday(d) || new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) <= now;
       html += '<div class="dh' + (off ? ' off' : '') + '"><span class="w">' + DSHORT[d.getDay()] + '</span><span class="d">' + d.getDate() + '</span></div>';
