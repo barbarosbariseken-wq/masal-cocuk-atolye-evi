@@ -1150,13 +1150,18 @@ background:radial-gradient(circle at 50% 33%,#ffffff6e 0 28%,transparent 29%),ra
 
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 24px">Her hafta</h3>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
+<div id="hafta-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
 <div style="background: #FFFFFF; border-radius: 18px; padding: 16px 18px; border-top: 6px solid #2F6F62; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 700; color: #4A5D6B">Pazartesi</span><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.25">3D Figür Boyama</span></div>
 <div style="background: #FFFFFF; border-radius: 18px; padding: 16px 18px; border-top: 6px solid #1F3A5F; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 700; color: #4A5D6B">Salı</span><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.25">Sulu Boya Atölyesi</span></div>
 <div style="background: #FFFFFF; border-radius: 18px; padding: 16px 18px; border-top: 6px solid #FFC24D; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 700; color: #4A5D6B">Çarşamba</span><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.25">Sağlıklı Atıştırmalık Günü</span></div>
 <div style="background: #FFFFFF; border-radius: 18px; padding: 16px 18px; border-top: 6px solid #E8795A; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 700; color: #4A5D6B">Perşembe</span><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.25">Kozalak Boyama / Uçurtma Yapımı</span></div>
 <div style="background: #FFFFFF; border-radius: 18px; padding: 16px 18px; border-top: 6px solid #7A2A3D; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 700; color: #4A5D6B">Cuma</span><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.25">Masal Saati</span></div>
 <div style="background: #FFFFFF; border-radius: 18px; padding: 16px 18px; border-top: 6px solid #24584D; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 700; color: #4A5D6B">Cumartesi</span><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.25">Açık Hava Spor Buluşması</span></div>
+</div>
+<div class="cal-box" id="cal-box" hidden>
+<button type="button" class="cal-btn" id="cal-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg>Haftalık programı takvime ekle</button>
+<label class="cal-chk"><input type="checkbox" id="cal-hat"> Önceki akşam hatırlat</label>
+<p class="cal-note" id="cal-note" aria-live="polite"></p>
 </div>
 </div>
 
@@ -1271,6 +1276,106 @@ background:radial-gradient(circle at 50% 33%,#ffffff6e 0 28%,transparent 29%),ra
 </div>
 <p style="margin: 0; color: #4A5D6B; font-size: 15px">Program değişikliklerini WhatsApp ve <a href="https://www.instagram.com/masalcocukatolye/" target="_blank" rel="noopener">Instagram</a> üzerinden duyuruyoruz.</p>
 </section>
+<style>
+.cal-box[hidden]{display:none}
+.cal-box{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:#fff;border-radius:18px;padding:14px 18px;border:2px dashed #2F6F6266}
+.cal-btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:10px 20px 10px 16px;border:0;border-radius:999px;background:#2F6F62;color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer;transition:background .2s,transform .15s}
+.cal-btn:hover{background:#24584D;transform:translateY(-2px)}
+.cal-btn:focus-visible,.cal-chk input:focus-visible{outline:3px solid #1F3A5F;outline-offset:3px}
+.cal-chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:15px;color:#2D3F4C;cursor:pointer}
+.cal-chk input{width:20px;height:20px;accent-color:#2F6F62}
+.cal-note{margin:0;flex:1 1 280px;font-size:14px;color:#4A5D6B}
+@media (prefers-reduced-motion:reduce){.cal-btn{transition:none}.cal-btn:hover{transform:none}}
+</style>
+<script>
+/* Masal'ın açılış tarihi kesinleşince aşağıdaki iki değişkeni YYYY-AA-GG biçiminde yazın; "Takvime ekle" düğmesi o zaman görünür.
+   Örnek:  window.MASAL_ACILIS = "2027-01-11";   window.MASAL_BITIS = "2027-06-18";  (bitiş isteğe bağlıdır; yazılmazsa 40 hafta eklenir) */
+window.MASAL_ACILIS = window.MASAL_ACILIS || null;
+window.MASAL_BITIS = window.MASAL_BITIS || null;
+</script>
+<script>
+(function () {
+  var box = document.getElementById('cal-box'), grid = document.getElementById('hafta-grid');
+  if (!box || !grid) return;
+  var re = /^(\d{4})-(\d{2})-(\d{2})$/;
+  var parse = function (v) {
+    var m = typeof v === 'string' && re.exec(v.trim());
+    if (!m) return null;
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3] ? d : null;
+  };
+  var start = parse(window.MASAL_ACILIS), end = parse(window.MASAL_BITIS);
+  if (!start || (window.MASAL_BITIS && !end)) return;                  // tarih yok ya da geçersiz: özellik gizli kalır
+  var now = new Date(), today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  if (end && (end < start || end < today)) return;                     // dönem bitmişse gösterme
+  var DAY = { 'Pazartesi': ['MO', 1], 'Salı': ['TU', 2], 'Çarşamba': ['WE', 3], 'Perşembe': ['TH', 4], 'Cuma': ['FR', 5] };
+  var AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  var DAY_MS = 86400000, pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var ymd = function (d) { return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()); };
+  var esc = function (t) { return String(t).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); };
+  var enc = typeof TextEncoder === 'function' ? new TextEncoder() : null;
+  var bytes = function (ch) { return enc ? enc.encode(ch).length : unescape(encodeURIComponent(ch)).length; };
+  var fold = function (line) {                                          // RFC 5545: satır en çok 75 sekizli, devam satırları boşlukla başlar
+    var out = [], cur = '', n = 0, lim = 75;
+    Array.from(line).forEach(function (ch) {
+      var b = bytes(ch);
+      if (n + b > lim) { out.push(cur); cur = ' '; n = 1; lim = 75; }
+      cur += ch; n += b;
+    });
+    out.push(cur);
+    return out.join('\r\n');
+  };
+  var items = function () {
+    var list = [];
+    [].forEach.call(grid.children, function (c) {
+      var sp = c.querySelectorAll('span');
+      if (sp.length < 2) return;
+      var d = DAY[sp[0].textContent.trim()];
+      if (!d) return;                                                   // Cumartesi buluşmaları düzenli değil: dosyaya girmez
+      var first = new Date(start.getTime() + ((d[1] - start.getUTCDay() + 7) % 7) * DAY_MS);
+      if (end && first > end) return;
+      list.push({ by: d[0], first: first, title: sp[1].textContent.trim() });
+    });
+    return list;
+  };
+  var list = items();
+  if (!list.length) return;
+  var site = (location.origin !== 'null' ? location.origin : '') + location.pathname + '#etkinlikler';
+  var LOC = "Masal Çocuk Atölye Evi, 127/12. Sokak No:4, Evka 3, 35050 Bornova, İzmir";
+  var build = function (alarm) {
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Masal Cocuk Atolye Evi//Haftalik Program//TR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + esc('Masal Çocuk Atölye Evi')];
+    list.forEach(function (it) {
+      L.push('BEGIN:VEVENT',
+        'UID:masal-hafta-' + it.by + '@masalcocukatolye',
+        'DTSTAMP:' + stamp,
+        'DTSTART;VALUE=DATE:' + ymd(it.first),
+        'DTEND;VALUE=DATE:' + ymd(new Date(it.first.getTime() + DAY_MS)),
+        'RRULE:FREQ=WEEKLY;BYDAY=' + it.by + (end ? ';UNTIL=' + ymd(end) : ';COUNT=40'),
+        'SUMMARY:' + esc('Masal · ' + it.title),
+        'DESCRIPTION:' + esc('Günün atölyesi: ' + it.title + '. Program değişiklikleri WhatsApp ve Instagram üzerinden duyurulur. ' + site),
+        'LOCATION:' + esc(LOC),
+        'URL:' + site,
+        'TRANSP:TRANSPARENT', 'STATUS:CONFIRMED');
+      if (alarm) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc('Yarın Masal\'da: ' + it.title), 'TRIGGER:-PT4H', 'END:VALARM');
+      L.push('END:VEVENT');
+    });
+    L.push('END:VCALENDAR');
+    return L.map(fold).join('\r\n') + '\r\n';
+  };
+  var f = start;
+  document.getElementById('cal-note').textContent = 'Pazartesi–Cuma günlük atölyeleri ' + f.getUTCDate() + ' ' + AYLAR[f.getUTCMonth()] + ' ' + f.getUTCFullYear() + ' tarihinden itibaren takviminize ekler. Takvimde “boş” görünürler; sizi meşgul göstermez. Cumartesi buluşmaları ve özel günler için duyurularımıza bakın.';
+  document.getElementById('cal-btn').addEventListener('click', function () {
+    var blob = new Blob([build(document.getElementById('cal-hat').checked)], { type: 'text/calendar;charset=utf-8' });
+    var url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = 'masal-haftalik-program.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    document.getElementById('cal-note').textContent = 'Dosya indirildi: açıp takvim uygulamanıza ekleyin.';
+  });
+  box.hidden = false;
+})();
+</script>
 
 <!-- SADECE MASAL'DA -->
 <section id="farkimiz" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-direction: column; gap: 32px">
@@ -1596,6 +1701,44 @@ background:radial-gradient(circle at 50% 33%,#ffffff6e 0 28%,transparent 29%),ra
 </section>
 
 <!-- BİR GÜNÜMÜZ -->
+<style>
+/* ---- Masal'a İlk Gün Seti ---- */
+.ig,.ig *,.ig *::before,.ig *::after{box-sizing:border-box}
+.ig{position:relative;display:flex;flex-direction:column;gap:26px;background:#FFF3E3;color:#1B2B3A;border-radius:32px;padding:42px 42px 36px;overflow:hidden;isolation:isolate;box-shadow:0 18px 40px #0F1F3366;scroll-margin-top:90px}
+.ig::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#1B2B3A14 1.3px,transparent 1.6px) 0 0/18px 18px}
+.ig::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:#FFD27A80;z-index:-1}
+.ig-head{display:flex;flex-direction:column;gap:12px;max-width:44rem;min-width:0}
+.ig-eye{align-self:flex-start;display:inline-block;background:#FFD27A;color:#1B2B3A;border-radius:999px;padding:5px 13px;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.ig-h{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(30px,4.4vw,44px);line-height:1.05;color:#1F3A5F}
+.ig-h span{color:#C94A2E}
+.ig-p{margin:0;font-size:17px;color:#2D3F4C;max-width:40rem}
+.ig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ig-kit{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:24px;padding:22px 22px 24px;box-shadow:0 8px 22px #1F3A5F1f;min-width:0}
+.ig-pics{display:flex;align-items:center;justify-content:center;border-radius:18px;background:#EAF1F8;padding:18px 10px 16px;text-decoration:none}
+.ig-pics span.row{display:flex;align-items:flex-start;justify-content:center;gap:0;width:100%;max-width:480px}
+.ig-pics img{display:block;flex:0 0 auto;width:var(--w,36%);height:auto;border-radius:8px;border:3px solid #fff;background:#fff;box-shadow:0 8px 16px #1F3A5F40;transform:rotate(var(--r,0deg));transition:transform .2s}
+.ig-pics img + img{margin-left:-14px}
+.ig-pics:hover img,.ig-pics:focus-visible img{transform:rotate(0) translateY(-5px)}
+.ig-eb{font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#2F6F62}
+.ig-t{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(22px,2.4vw,26px);line-height:1.12;color:#1F3A5F}
+.ig-d{margin:0;font-size:16px;color:#2D3F4C}
+.ig-dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.ig-btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:10px 22px 10px 18px;border-radius:999px;background:#1F3A5F;color:#fff;font-weight:800;font-size:16px;text-decoration:none;transition:transform .15s,background .2s}
+.ig-btn:hover{background:#2C5286;color:#fff;transform:translateY(-2px)}
+.ig-btn.alt{background:transparent;color:#1F3A5F;box-shadow:inset 0 0 0 2px #1F3A5F}
+.ig-btn.alt:hover{background:#1F3A5F14;color:#1F3A5F}
+.ig-btn:focus-visible,.ig-pics:focus-visible,.ig-note a:focus-visible,.ig-tip a:focus-visible{outline:3px solid #1F3A5F;outline-offset:3px}
+.ig-tip{margin:0;font-size:14px;color:#4A5D6B}
+.ig-note{margin:0;font-size:15px;color:#2D3F4C;max-width:46rem}
+.ig-note a,.ig-tip a{color:#1F3A5F;font-weight:700}
+.ig-steps{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.ig-steps li{display:inline-flex;align-items:center;gap:9px;background:#fff;border-radius:999px;padding:6px 15px 6px 7px;font-weight:700;font-size:15px;box-shadow:0 2px 8px #1F3A5F14}
+.ig-steps b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#FFD27A;color:#1B2B3A;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px}
+@media (min-width:860px){.ig-pics{min-height:clamp(230px,23vw,300px)}}
+@media (prefers-reduced-motion:reduce){.ig-pics img,.ig-btn{transition:none}.ig-pics:hover img,.ig-pics:focus-visible img,.ig-btn:hover{transform:none}}
+@media (max-width:859px){.ig{padding:34px 26px 30px}.ig-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:559px){.ig{border-radius:26px;padding:26px 16px 24px;gap:20px}.ig-p{font-size:16px}.ig-steps li{font-size:14px}.ig-kit{padding:16px 16px 20px;border-radius:20px}.ig-btn{flex:1 1 100%;justify-content:center}.ig-pics img + img{margin-left:-10px}}
+</style>
 <section id="gun" style="background: #1F3A5F; color: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 40rem">
@@ -1609,6 +1752,33 @@ background:radial-gradient(circle at 50% 33%,#ffffff6e 0 28%,transparent 29%),ra
 <li style="border-top: 3px solid #FFD27A; padding-top: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; color: #FFD27A">Öğleden sonra</span><span style="font-family: 'Fredoka', sans-serif; font-size: 22px; font-weight: 600">Grup oyunları</span><span style="color: #D6E0EC; font-size: 16px">Paylaşma, iş birliği, hareket ve sağlıklı atıştırmalıklar</span></li>
 <li style="border-top: 3px solid #FFD27A; padding-top: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; color: #FFD27A">17:00–18:00</span><span style="font-family: 'Fredoka', sans-serif; font-size: 22px; font-weight: 600">Veda</span><span style="color: #D6E0EC; font-size: 16px">Veliler çocuklarını teslim alıyor</span></li>
 </ol>
+<div class="ig" id="ilk-gun">
+<div class="ig-head">
+<span class="ig-eye">Yeni · İlk gün için</span>
+<h3 class="ig-h">Masal'a <span>İlk Gün</span> Seti</h3>
+<p class="ig-p">Yeni bir yere başlarken ne olacağını bilmek çocukları rahatlatır. Çocuğunuzla birkaç gün önceden birlikte okuyabileceğiniz resimli bir hikâye ve günün akışını gösteren program kartları hazırladık. PDF olarak indirip evde yazdırabilirsiniz.</p>
+<ol class="ig-steps"><li><b>1</b>Birlikte okuyun</li><li><b>2</b>Günü kartlarla dizin</li><li><b>3</b>ŞİMDİ okunu taşıyın</li></ol>
+</div>
+<div class="ig-grid">
+<article class="ig-kit" aria-labelledby="ig-t1">
+<a class="ig-pics" href="assets/ilk-gun/masal-da-ilk-gunum.pdf" target="_blank" rel="noopener" aria-label="Hikâyeyi sayfa sayfa aç (PDF)"><span class="row"><img src="assets/ilk-gun/hikaye-kapak.webp" width="520" height="737" loading="lazy" decoding="async" alt="Masal'da İlk Günüm hikâyesinin kapağı: sarı zemin üzerinde bir ev resmi" style="--r:-5deg;--w:38%"><img src="assets/ilk-gun/hikaye-ic.webp" width="520" height="737" loading="lazy" decoding="async" alt="Hikâyeden bir sayfa: Heyecanlanırsam ne yaparım? Pembe zeminde bir balon resmi ve kısa bir metin" style="--r:4deg;--w:38%"></span></a>
+<span class="ig-eb">Çocukla birlikte okuyun</span>
+<h4 class="ig-t" id="ig-t1">Masal'da İlk Günüm</h4>
+<p class="ig-d">8 sayfalık resimli bir hikâye. Masal'a gelmeden önce günün nasıl geçeceğini anlatır: kahvaltı, günün atölyesi, yemek, mola, oyun ve eve dönüş. Heyecanlanınca ne yapılabileceğini de gösterir.</p>
+<div class="ig-dl"><a class="ig-btn" href="assets/ilk-gun/masal-da-ilk-gunum-ev-yazicisi.pdf" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Hikâyeyi indir</a><a class="ig-btn alt" href="assets/ilk-gun/masal-da-ilk-gunum.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5"/></svg>Sayfa sayfa oku</a></div>
+<p class="ig-tip">Evde basmak için: A4 yatay ve çift taraflı (kısa kenardan çevirin) yazdırıp ortadan katlayın.</p>
+</article>
+<article class="ig-kit" aria-labelledby="ig-t2">
+<a class="ig-pics" href="assets/ilk-gun/masal-da-gunum-program-kartlari.pdf" target="_blank" rel="noopener" aria-label="Program şeridini ve kartlarını aç (PDF)"><span class="row"><img src="assets/ilk-gun/program-serit.webp" width="640" height="452" loading="lazy" decoding="async" alt="Masal'da Günüm program şeridi: altı boş kutu, aralarında oklar ve her birinin altında Bitti işareti" style="--r:-4deg;--w:58%"><img src="assets/ilk-gun/program-kartlar.webp" width="520" height="736" loading="lazy" decoding="async" alt="Kesilebilir program kartları: geliş, kahvaltı, atölye, öğle yemeği, sakin mola ve oyun gibi renkli resimli kartlar" style="--r:4deg;--w:34%"></span></a>
+<span class="ig-eb">Günü birlikte planlayın</span>
+<h4 class="ig-t" id="ig-t2">Masal'da Günüm: şerit ve kartlar</h4>
+<p class="ig-d">Günün akışını gösteren bir şerit ve 18 kesilebilir resimli kart; kendi kartınızı çizmeniz için 2 boş kart da var. Sabah kartları sırayla dizin, ŞİMDİ okunu adım adım taşıyın.</p>
+<div class="ig-dl"><a class="ig-btn" href="assets/ilk-gun/masal-da-gunum-program-kartlari.pdf" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Kartları indir</a></div>
+<p class="ig-tip">Şerit A4 yatay, kartlar A4 dikey sayfada. Kalın kâğıda basabilir ya da lamine edebilirsiniz.</p>
+</article>
+</div>
+<p class="ig-note">Hikâyeyi çocuğunuzun diline ve ilgisine göre uyarlayabilirsiniz. Sorularınız için <a href="https://wa.me/905533412912">WhatsApp'tan yazın</a>.</p>
+</div>
 </div>
 </section>
 
@@ -1754,6 +1924,15 @@ background:radial-gradient(circle at 50% 33%,#ffffff6e 0 28%,transparent 29%),ra
 </section>
 
 <!-- İLETİŞİM -->
+<style>
+.mp{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 0 34px}
+.mp-b{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;line-height:1.2;padding:8px 16px;border-radius:999px;border:2px solid #2F6F62;background:#fff;color:#24584D;font-weight:700;font-size:14px;text-decoration:none;transition:background .2s,color .2s}
+#iletisim span>svg:first-child{flex:none}
+.mp-b:hover{background:#2F6F62;color:#fff}
+.mp-b:focus-visible{outline:3px solid #1F3A5F;outline-offset:3px}
+@media (max-width:559px){.mp{margin-left:0}.mp-b{flex:1 1 auto;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.mp-b{transition:none}}
+</style>
 <section id="iletisim" style="background: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
@@ -1765,7 +1944,9 @@ background:radial-gradient(circle at 50% 33%,#ffffff6e 0 28%,transparent 29%),ra
 <span style="display: flex; gap: 12px; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F6F62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12c0 4.4-3.6 8-8 8a8 8 0 01-4-1l-4 1 1-4a8 8 0 1115-4z"></path></svg><a href="https://wa.me/905533412912" style="text-decoration: none">WhatsApp'tan yazın</a></span>
 <span style="display: flex; gap: 12px; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F6F62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="#2F6F62"></circle></svg><a href="https://www.instagram.com/masalcocukatolye/" target="_blank" rel="noopener" style="text-decoration: none">@masalcocukatolye</a></span>
 <span style="display: flex; gap: 12px; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F6F62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg><a href="mailto:masalcocukatolyevi@gmail.com" style="text-decoration: none">masalcocukatolyevi@gmail.com</a></span>
-<span style="display: flex; gap: 12px; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F6F62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>127/12. Sokak No:4, Evka 3, 35050 Bornova / İzmir</span>
+<span style="display: flex; gap: 12px; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F6F62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>127/12. Sokak No:4, Evka 3, 35050 Bornova / İzmir</span></span>
+<!-- Harita bağlantıları adres metniyle arama yapar. Tam konum için işletmenin harita pinini paylaşıp query değerini pin bağlantısıyla değiştirin. -->
+<span class="mp" role="group" aria-label="Adresi haritada aç"><a class="mp-b" href="https://www.google.com/maps/search/?api=1&amp;query=127%2F12.%20Sokak%20No%3A4%2C%20Evka%203%2C%2035050%20Bornova%2C%20%C4%B0zmir" target="_blank" rel="noopener">Google Haritalar</a><a class="mp-b" href="https://maps.apple.com/?q=127%2F12.%20Sokak%20No%3A4%2C%20Evka%203%2C%2035050%20Bornova%2C%20%C4%B0zmir" target="_blank" rel="noopener">Apple Haritalar</a><a class="mp-b" href="https://yandex.com.tr/harita/?text=127%2F12.%20Sokak%20No%3A4%2C%20Evka%203%2C%2035050%20Bornova%2C%20%C4%B0zmir" target="_blank" rel="noopener">Yandex Haritalar</a></span>
 <span style="display: flex; gap: 12px; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F6F62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span><strong>Gündüz atölyesi:</strong> Pazartesi–Cuma 09:00–18:00<br><strong>Birebir seanslar:</strong> Pazartesi–Cumartesi 13:00–19:00</span></span>
 </div>
 </div>

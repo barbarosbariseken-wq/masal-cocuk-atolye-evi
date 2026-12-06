@@ -1,0 +1,39 @@
+# Masal baskı dosyaları: kaynak
+
+Sitede indirilebilen PDF'ler bu klasördeki betiklerle üretildi. Üretilen `*.html` ve `*.pdf` dosyalarını depoya eklemeye gerek yok (`.gitignore` bunları dışarıda tutar); sitede kullanılanlar `assets/pasaport/` ve `assets/ilk-gun/` içinde.
+
+## 1. Atölye Pasaportu (`gen.py`)
+
+| Çıktı | Açıklama |
+| --- | --- |
+| `pasaport-sirali.pdf` | A5, 8 sayfa, okuma sırası (sitede `assets/pasaport/masal-atolye-pasaportu.pdf`) |
+| `pasaport-baski.pdf` | A4 yatay, 4 yüz; kısa kenardan çevirmeli çift taraflı baskı, ortadan katla ve zımbala (`masal-atolye-pasaportu-ev-yazicisi.pdf`) |
+| `cikartma.pdf` | A4 çıkartma sayfası: 8 haftalık (38 mm), 9 özel gün + 3 sürpriz (28 mm), Masal Ustası rozeti (50 mm), 3 ödül yıldızı (`masal-cikartma-sayfasi.pdf`) |
+
+- Atölye listesi, renkler ve etiketler `gen.py` içindeki `WEEK` ve `SPEC` listelerinde.
+
+## 2. Masal'a İlk Gün Seti (`ilk_gun.py`)
+
+| Çıktı | Açıklama |
+| --- | --- |
+| `ilkgun-hikaye.pdf` | "Masal'da İlk Günüm": A5, 8 sayfa resimli hikâye (kapak, 6 hikâye sayfası, "Büyükler için" arka kapak) (`assets/ilk-gun/masal-da-ilk-gunum.pdf`) |
+| `ilkgun-hikaye-baski.pdf` | Aynısının A4 yatay, kısa kenardan çevirmeli çift taraflı baskı düzeni (`masal-da-ilk-gunum-ev-yazicisi.pdf`) |
+| `ilkgun-program.pdf` | "Masal'da Günüm": 1. sayfa A4 yatay program şeridi, 2. sayfa A4 dikey 20 kart (7 gün akışı, 8 haftalık atölye, 3 özel, 2 boş) (`masal-da-gunum-program-kartlari.pdf`) |
+
+- Hikâye metinleri `ilk_gun.py` içindeki `STORY` listesinde, büyükler için notlar `story_back()` içinde. **Metinleri değiştirdikten sonra yeniden üretin ve `assets/ilk-gun/` altına kopyalayın.**
+- Program kartları `CARD_ROUTINE` ve `CARD_SPECIAL` listelerinden gelir; atölye kartları `gen.py`'deki `WEEK` ile aynıdır.
+- Önizleme görselleri (`assets/ilk-gun/*.webp`): PDF sayfalarından `pdftoppm -r 120` ile alınıp WebP'ye çevrildi.
+
+## Yeniden üretmek
+
+```bash
+cd baski-kaynak
+python3 gen.py                 # pasaport.html, cikartma.html, pasaport-baski.html
+python3 ilk_gun.py             # ilkgun-hikaye.html, ilkgun-hikaye-baski.html, ilkgun-program.html
+NODE_PATH=<playwright'in kurulu olduğu node_modules> node render.js           # hepsini PDF'e çevirir
+NODE_PATH=<...> node render.js ilkgun                                       # yalnızca İlk Gün dosyaları (ad öneki verilebilir)
+```
+
+- İkonlar: pasaport için `icons.svg.html` (sitedeki Atölyeler bölümüyle aynı çizimler), İlk Gün için `ilk_gun.py` içindeki `IG_SYMBOLS`.
+- Yazı tipleri `fonts/static/`: Fredoka ve Nunito Sans, SIL Open Font License 1.1 (Google Fonts değişken yazı tiplerinden `fontTools.varLib.instancer` ile üretilmiş statik ağırlıklar).
+- Marka logosu `logo.jpg`.
