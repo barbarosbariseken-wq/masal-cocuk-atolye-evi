@@ -82,9 +82,7 @@ a{color:#1F3A5F}a:hover{color:#0F223B}
 <a href="#ani-defteri" style="text-decoration: none">Anı Defteri</a>
 <a href="#etkinlikler" style="text-decoration: none">Etkinlikler</a>
 <a href="#hizmetler" style="text-decoration: none">Hizmetler</a>
-<a href="#kule" style="text-decoration: none">Konuşan Kule</a>
-<a href="#gun" style="text-decoration: none">Bir Günümüz</a>
-<a href="#menu" style="text-decoration: none">Menü</a>
+<a href="#ilk-gun" style="text-decoration: none">İlk Gün Seti</a>
 <a href="#sss" style="text-decoration: none">SSS</a>
 <a href="#iletisim" style="text-decoration: none">İletişim</a>
 <a href="randevu.html" style="text-decoration: none; background: #2F6F62; color: #FFFFFF; padding: 12px 22px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Online Randevu</a>
@@ -118,19 +116,151 @@ a{color:#1F3A5F}a:hover{color:#0F223B}
 <button type="button" class="tk-btn" id="tk-btn" aria-label="Kayan bandı durdur">❚❚</button>
 </div>
 
-<!-- HERO -->
+<!-- HERO · solda "Günün akışı" sayacı, sağda "Bu haftanın menüsü" -->
+<style>
+/* ---- Üst pano: günün akışı (sol) · bu haftanın menüsü (sağ) ---- */
+.hb,.hb *,.hb *::before,.hb *::after{box-sizing:border-box}
+.hb{max-width:1920px;margin:0 auto;padding:72px 24px 88px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px;align-items:start}
+.hb-main{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:48px;min-width:0}
+.hb-card{container-type:inline-size;container-name:hbc;position:relative;border-radius:28px;box-shadow:0 22px 48px #0B1F1B55;min-width:0;align-self:start;scroll-margin-top:24px}
+.hbi{display:flex;flex-direction:column;gap:14px;padding:20px 20px 18px}
+.hb-day{background:#1F3A5F;color:#fff;background-image:radial-gradient(circle,#ffffff14 1.2px,transparent 1.5px);background-size:16px 16px}
+.hb-menu{background:#FFF3E3;color:#1B2B3A;background-image:radial-gradient(circle,#1B2B3A10 1.2px,transparent 1.5px);background-size:16px 16px}
+/* günün akışı */
+.gk-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.gk-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gk-live{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#FFD27A;white-space:nowrap}
+.gk-dot{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:#E8735F;animation:gkp 1.8s ease-out infinite}
+@keyframes gkp{0%{box-shadow:0 0 0 0 #E8735FAA}70%{box-shadow:0 0 0 10px #E8735F00}100%{box-shadow:0 0 0 0 #E8735F00}}
+.gk-clock{display:flex;flex-direction:column;align-items:flex-end;line-height:1}
+.gk-clock b{font-family:'Fredoka',sans-serif;font-weight:600;font-size:26px;font-variant-numeric:tabular-nums;color:#fff}
+.gk-clock small{font-size:11px;font-weight:700;color:#B9CBE3;margin-top:3px;white-space:nowrap}
+.gk-now{display:flex;flex-direction:column;gap:6px;background:#ffffff14;border-radius:18px;padding:14px 16px;min-height:112px}
+.gk-tag{align-self:flex-start;background:#E8735F;color:#1B2B3A;border-radius:999px;padding:3px 11px;font-weight:800;font-size:12px;letter-spacing:.1em}
+.gk-step{font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px;line-height:1.15}
+.gk-sub{font-size:14.5px;color:#D6E0EC;line-height:1.4}
+.gk-sub a{color:#FFD27A;font-weight:700}
+.gk-cdl{display:block;font-weight:700;font-size:13px;color:#FFD27A;margin-bottom:8px}
+.gk-tiles{display:flex;align-items:center;gap:6px}
+.gk-t{flex:1 1 0;min-width:0;text-align:center;background:#0F2440;border-radius:12px;padding:8px 2px 6px;box-shadow:inset 0 -3px 0 #00000040}
+.gk-t[hidden],.gk-co[hidden],.gk-more[hidden]{display:none}
+.gk-t b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:30px;line-height:1;color:#FFD27A;font-variant-numeric:tabular-nums}
+.gk-t small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:#9DB3D1;margin-top:3px;text-transform:uppercase}
+.gk-co{font-family:'Fredoka',sans-serif;font-weight:600;font-size:24px;color:#FFD27A;opacity:.7;margin-top:-12px}
+.gk-more{display:none;min-height:44px;border:2px solid #ffffff66;border-radius:999px;background:transparent;color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:6px 16px}
+.gk-more:hover{background:#ffffff1f}
+.gk-rail{position:relative;min-width:0}
+.gk-rail::before{content:"";position:absolute;left:28px;top:28px;height:var(--tr,0px);width:3px;border-radius:2px;background:#ffffff26}
+.gk-fill{position:absolute;left:28px;top:28px;width:3px;height:0;border-radius:2px;background:#FFD27A;transition:height .6s ease}
+.gk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;position:relative}
+.gk-li{padding:2px 8px;border-radius:16px;transition:background .3s,opacity .3s}
+.gk-b{display:flex;gap:12px;align-items:flex-start;width:100%;margin:0;padding:6px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:12px}
+.gk-b::after{content:"+";margin-left:auto;flex:0 0 auto;align-self:center;font-weight:800;font-size:18px;line-height:1;color:#FFD27A;opacity:.75}
+.gk-li.open .gk-b::after{content:"\2013"}
+.gk-li.on .gk-b::after{display:none}
+.gk-b:focus-visible{outline:3px solid #FFD27A;outline-offset:2px}
+.gk-li .gk-tx em{display:none;margin-top:2px}
+.gk-li.open:not(.on) .gk-tx em{display:block}
+.gk-ic{position:relative;z-index:1;flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;padding:4px}
+.gk-ic svg{width:100%;height:100%;display:block}
+.gk-tx{display:flex;flex-direction:column;gap:1px;min-width:0}
+.gk-tm{font-weight:800;font-size:12px;letter-spacing:.06em;color:#FFD27A}
+.gk-tx b{font-family:'Fredoka',sans-serif;font-weight:600;font-size:16.5px;line-height:1.2}
+.gk-tx em{font-style:normal;font-size:13px;color:#C3D2E6;line-height:1.35}
+.gk-tx em b{font-family:inherit;font-weight:800;font-size:inherit;color:#fff}
+.gk-li.on{background:#ffffff22}
+.gk-li.on .gk-ic{box-shadow:0 0 0 3px #FFD27A,0 0 0 8px #FFD27A40;animation:gkr 2.2s ease-in-out infinite}
+@keyframes gkr{50%{box-shadow:0 0 0 3px #FFD27A,0 0 0 12px #FFD27A00}}
+.gk-li.done .gk-tx,.gk-li.done .gk-ic svg{opacity:.62}
+.gk-li.done .gk-ic::after{content:"✓";position:absolute;right:-5px;bottom:-5px;box-sizing:content-box;width:14px;height:14px;border-radius:50%;background:#5BAE8C;color:#fff;font-size:10px;font-weight:800;line-height:14px;text-align:center;border:2px solid #1F3A5F}
+/* bu haftanın menüsü */
+.mb-top{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap}
+.mb-eye{display:inline-block;background:#E8735F;color:#1B2B3A;border-radius:999px;padding:4px 12px;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.mb-nav{display:inline-flex;align-items:center;gap:2px}
+.mb-nv{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1F3A5F;font:inherit;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 2px 6px #1F3A5F26;padding:0}
+.mb-nv:disabled{opacity:.35;cursor:default}
+.mb-nv:not(:disabled):hover{background:#1F3A5F;color:#fff}
+.mb-wk{font-weight:800;font-size:13px;color:#4A5D6B;min-width:8.6em;text-align:center}
+.mb-h{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(22px,2vw,27px);line-height:1.12;color:#1F3A5F}
+.mb-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.mb-d{position:relative;min-height:50px;border:2px solid #2F6F62;border-radius:14px;background:#fff;color:#24584D;font:inherit;font-weight:800;font-size:13px;line-height:1.1;cursor:pointer;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.mb-d small{font-size:12px;font-weight:700;opacity:.85}
+.mb-d[aria-pressed="true"]{background:#2F6F62;color:#fff}
+.mb-d.bugun::after{content:"";position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:#E8735F}
+.mb-body{display:flex;flex-direction:column;gap:10px;min-height:250px}
+.mb-badge{align-self:flex-start;background:#FFDFA3;color:#5A4300;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.mb-meal{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:16px;padding:10px 12px;min-width:0}
+.mb-ic{flex:0 0 46px;width:46px;height:46px}
+.mb-ic svg{width:100%;height:100%;display:block}
+.mb-mt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mb-mt b{font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+.mb-mt span{font-size:14.5px;line-height:1.38;color:#2D3F4C}
+.mb-k b{color:#B4532F}.mb-o b{color:#24584D}.mb-i b{color:#7A4F00}
+.mb-note{margin:0;font-size:13px;color:#3D4F5C;line-height:1.45}
+.mb-det summary{display:inline-block;cursor:pointer;list-style:none;font-weight:700;font-size:13.5px;color:#1F3A5F;text-decoration:underline;text-underline-offset:3px;padding:9px 0 8px;min-height:36px;box-sizing:border-box}
+.mb-det summary::-webkit-details-marker{display:none}
+.mb-det summary:focus-visible{outline:3px solid #1F3A5F;outline-offset:2px;border-radius:4px}
+.mb-det p{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#4A5D6B}
+.mb-det a{color:#1F3A5F;font-weight:700}
+.mb-nv:focus-visible,.mb-d:focus-visible,.mb-det a:focus-visible{outline:3px solid #1F3A5F;outline-offset:2px}
+.gk-more:focus-visible,.gk-sub a:focus-visible{outline:3px solid #FFD27A;outline-offset:3px}
+/* geniş kart (iki sütunlu iç düzen) */
+@container hbc (min-width:540px){
+.hb-day .hbi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px 26px;padding:24px 26px 22px;align-items:start}
+.hb-menu .hbi{padding:24px 26px 22px}
+.hb-menu .mb-body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-height:0}
+.hb-menu .mb-badge{grid-column:1/-1}
+.hb-menu .mb-meal{flex-direction:column;gap:8px;height:100%}
+}
+/* yerleşim */
+.hb{max-width:2240px}
+.hb-text{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hb-photo{flex:1 1 420px;max-width:640px;min-width:0;display:flex;flex-direction:column;gap:14px;margin-inline:auto}
+@media (min-width:1200px){
+.hb{grid-template-columns:clamp(260px,19vw,340px) minmax(0,1fr) clamp(270px,20vw,360px);gap:28px;padding:72px 28px 88px}
+.hb-main{grid-column:2;grid-row:1;align-self:center;gap:32px}
+.hb-text{flex-basis:340px}
+.hb-photo{flex-basis:320px}
+.hb-text .hb-h1{font-size:clamp(34px,3.4vw,60px)!important}
+.hb-text .hb-lead{font-size:18px!important}
+.hb-day{grid-column:1;grid-row:1}
+.hb-menu{grid-column:3;grid-row:1}
+}
+@media (min-width:1200px) and (max-width:1365px){.hb-photo{max-width:540px}}
+@media (min-width:1760px){.hb{gap:32px;padding-inline:32px}.hb-main{gap:48px}.hb-text{flex-basis:420px}.hb-photo{flex-basis:400px}.hb-text .hb-lead{font-size:20px!important}}
+@media (max-width:719px){
+.hb{grid-template-columns:minmax(0,1fr);padding:40px 18px 56px;gap:22px}
+.hb-main{display:contents}
+.hb-text{order:1}.hb-day{order:2}.hb-menu{order:3}.hb-photo{order:4}
+.hb-text .hb-lead{font-size:18px!important}
+.gk-more{display:inline-flex;align-items:center;justify-content:center}
+.hb-day:not(.open) .gk-rail{display:none}
+.hb-day:not(.open) .hbi{gap:12px}
+.mb-body{min-height:0}
+}
+@container hbc (min-width:540px){
+.gk-more{display:none!important}
+.hb-day:not(.open) .gk-rail{display:block!important}
+.gk-li:not(.on) .gk-tx em{display:block!important}
+.gk-b::after{display:none!important}
+.gk-b{cursor:default}
+}
+@media (prefers-reduced-motion:reduce){.gk-dot,.gk-li.on .gk-ic{animation:none}.gk-fill,.gk-li{transition:none}}
+</style>
 <section id="top" style="background: #2F6F62; color: #FFFFFF; overflow: hidden">
-<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
-<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="h-kah" viewBox="0 0 120 120"><g stroke="#1B2B3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="50" cy="95" rx="42" ry="14" fill="#fff"/><ellipse cx="50" cy="94" rx="30" ry="9" fill="none" opacity=".28"/><rect x="26" y="48" width="48" height="42" rx="15" fill="#DDA063"/><rect x="33" y="55" width="34" height="28" rx="10" fill="#F6D9A8" stroke="none"/><circle cx="50" cy="69" r="8.5" fill="#E86F4F" stroke="none"/><circle cx="46" cy="65.5" r="2.2" fill="#fff" stroke="none" opacity=".75"/><path d="M86 44h22l-3 50H89z" fill="#fff"/><path d="M87.5 63h19l-2.2 29H90z" fill="#CCDCF1" stroke="none"/><path d="M99 26L94 62" stroke="#E86F4F" stroke-width="5" fill="none"/><polygon points="20.00,19.00 22.22,24.94 28.56,25.22 23.59,29.17 25.29,35.28 20.00,31.78 14.71,35.28 16.41,29.17 11.44,25.22 17.78,24.94" fill="#FFD27A" stroke-width="2.4"/></g></symbol><symbol id="h-atl" viewBox="0 0 120 120"><g stroke="#1B2B3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M24 98L66 46" stroke="#1B2B3A" stroke-width="18" fill="none"/><path d="M24 98L66 46" stroke="#DDA063" stroke-width="12" fill="none"/><path d="M66 46L78 31" stroke="#1B2B3A" stroke-width="20" fill="none"/><path d="M66 46L78 31" stroke="#C9D3DC" stroke-width="14" fill="none"/><path d="M78 31L92 14" stroke="#1B2B3A" stroke-width="18" fill="none"/><path d="M78 31L92 14" stroke="#E86F4F" stroke-width="12" fill="none"/><circle cx="90" cy="88" r="12" fill="#4F8FD6"/><circle cx="62" cy="102" r="9" fill="#FFD27A"/><circle cx="106" cy="62" r="8" fill="#5BAE8C"/></g></symbol><symbol id="h-yem" viewBox="0 0 120 120"><g stroke="#1B2B3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="60" cy="62" r="36" fill="#fff"/><circle cx="60" cy="62" r="26" fill="none" opacity=".28"/><circle cx="50" cy="58" r="10" fill="#5BAE8C"/><circle cx="70" cy="56" r="9" fill="#F5922F"/><circle cx="59" cy="73" r="8" fill="#E86F4F"/><g fill="#fff" stroke="none" opacity=".75"><circle cx="47" cy="55" r="2"/><circle cx="67" cy="53" r="2"/><circle cx="56" cy="70" r="2"/></g><path d="M8 22v22a6 6 0 0 0 12 0V22M14 22v20M14 50v56" fill="none" stroke-width="3.4"/><path d="M116 36c0 9-4 15-8 15s-8-6-8-15 4-14 8-14 8 5 8 14zM108 51v55" fill="#CCDCF1"/></g></symbol><symbol id="h-oyun" viewBox="0 0 120 120"><g stroke="#1B2B3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><clipPath id="h-cp-oyun"><circle cx="46" cy="62" r="34"/></clipPath><g clip-path="url(#h-cp-oyun)" stroke="none"><rect x="8" y="24" width="22" height="76" fill="#E86F4F"/><rect x="30" y="24" width="22" height="76" fill="#FFD27A"/><rect x="52" y="24" width="22" height="76" fill="#4F8FD6"/><rect x="74" y="24" width="14" height="76" fill="#fff"/></g><circle cx="46" cy="62" r="34" fill="none"/><path d="M24 42c5-8 12-12 20-13" stroke="#fff" stroke-width="4" opacity=".65" fill="none"/><rect x="82" y="80" width="30" height="30" rx="5" fill="#5BAE8C"/><polygon points="97.00,86.00 99.35,91.76 105.56,92.22 100.80,96.24 102.29,102.28 97.00,99.00 91.71,102.28 93.20,96.24 88.44,92.22 94.65,91.76" fill="#fff" stroke="none"/><rect x="87" y="48" width="26" height="26" rx="5" fill="#F3A6C0" transform="rotate(8 100 61)"/><circle cx="100" cy="61" r="5.5" fill="#fff" stroke="none"/></g></symbol><symbol id="h-cark" viewBox="0 0 120 120"><g stroke="#1B2B3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M60 66L60.0 24.0A42 42 0 0 1 96.4 45.0Z" fill="#E86F4F"/><path d="M60 66L96.4 45.0A42 42 0 0 1 96.4 87.0Z" fill="#FFD27A"/><path d="M60 66L96.4 87.0A42 42 0 0 1 60.0 108.0Z" fill="#5BAE8C"/><path d="M60 66L60.0 108.0A42 42 0 0 1 23.6 87.0Z" fill="#4F8FD6"/><path d="M60 66L23.6 87.0A42 42 0 0 1 23.6 45.0Z" fill="#F3A6C0"/><path d="M60 66L23.6 45.0A42 42 0 0 1 60.0 24.0Z" fill="#F5922F"/><circle cx="74.5" cy="40.9" r="2.8" fill="#fff" stroke="none" opacity=".85"/><circle cx="89.0" cy="66.0" r="2.8" fill="#fff" stroke="none" opacity=".85"/><circle cx="74.5" cy="91.1" r="2.8" fill="#fff" stroke="none" opacity=".85"/><circle cx="45.5" cy="91.1" r="2.8" fill="#fff" stroke="none" opacity=".85"/><circle cx="31.0" cy="66.0" r="2.8" fill="#fff" stroke="none" opacity=".85"/><circle cx="45.5" cy="40.9" r="2.8" fill="#fff" stroke="none" opacity=".85"/><circle cx="60" cy="66" r="9" fill="#fff"/><polygon points="49,8 71,8 60,29" fill="#1B2B3A"/></g></symbol><symbol id="h-elma" viewBox="0 0 120 120"><g stroke="#1B2B3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M60 38c-9-11-33-9-37 13-4 24 13 52 28 52 5 0 6-3 9-3s4 3 9 3c15 0 32-28 28-52-4-22-28-24-37-13z" fill="#E86F4F"/><path d="M60 38c0-11 4-19 12-24" fill="none" stroke-width="4"/><path d="M67 26c8-11 23-9 27-3-8 9-19 9-27 3z" fill="#5BAE8C"/><path d="M34 60q4-11 13-13" stroke="#fff" stroke-width="4" opacity=".7" fill="none"/></g></symbol></defs></svg>
+<div class="hb">
+<div class="hb-main">
+<div class="hb-text">
 <span style="align-self: flex-start; background: #FFD27A; color: #1B2B3A; font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 999px">3–6 yaş tam gün program · 3–18 yaş bireysel terapi</span>
-<h1 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: clamp(40px, 6vw, 64px); line-height: 1.05">Her çocuğun kendi masalı var.</h1>
-<p style="margin: 0; font-size: 20px; max-width: 34rem; color: #E6F1EE">İlkokula başlamamış 3–6 yaş çocuklar için oyun ve atölyelerle dolu tam gün program. 3–18 yaş için birebir seanslar: küçüklerle oyun terapisi, ergenlerle yaşlarına uygun görüşmeler. Özel gereksinimli olan ya da olmayan her çocuğa güvenli, sıcak bir ev.</p>
+<h1 class="hb-h1" style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: clamp(40px, 6vw, 64px); line-height: 1.05">Her çocuğun kendi masalı var.</h1>
+<p class="hb-lead" style="margin: 0; font-size: 20px; max-width: 34rem; color: #E6F1EE">İlkokula başlamamış 3–6 yaş çocuklar için oyun ve atölyelerle dolu tam gün program. 3–18 yaş için birebir seanslar: küçüklerle oyun terapisi, ergenlerle yaşlarına uygun görüşmeler. Özel gereksinimli olan ya da olmayan her çocuğa güvenli, sıcak bir ev.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="randevu.html" style="background: #FFD27A; color: #1B2B3A; text-decoration: none; font-weight: 700; padding: 14px 28px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Ücretsiz ön görüşme randevusu al</a>
 <a href="#hizmetler" style="border: 2px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 12px 26px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Neler yapıyoruz?</a>
 </div>
 </div>
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="hb-photo">
 <div class="fan" id="fan" aria-label="Evimizden kareler">
 <figure class="fan-card pos-left" data-i="1" tabindex="0" role="button" aria-label="Bahçemiz fotoğrafını büyüt"><img src="assets/img/bahce-1.jpg" alt="Masal bahçesi: oyun evi, çocuk masası ve salıncak"><figcaption class="fan-chip">Bahçemiz</figcaption></figure>
 <figure class="fan-card pos-right" data-i="2" tabindex="0" role="button" aria-label="Seans odamız fotoğrafını büyüt"><img src="assets/img/seans-odasi.jpg" alt="Seans odası: koltuklar, oyun masası ve kitaplık" style="object-position: center 60%"><figcaption class="fan-chip">Seans Odamız</figcaption></figure>
@@ -142,6 +272,51 @@ a{color:#1F3A5F}a:hover{color:#0F223B}
 <button type="button" class="fan-thumb" data-i="2"><img src="assets/img/seans-odasi.jpg" alt=""><span>Seans Odamız</span></button>
 </div>
 </div>
+</div>
+<aside class="hb-card hb-day" id="gun-akisi" aria-label="Masal'da günün akışı"><div class="hbi">
+<div class="gk-col">
+<div class="gk-top">
+<span class="gk-live"><i class="gk-dot" aria-hidden="true"></i>Masal'da bir gün</span>
+<span class="gk-clock" aria-hidden="true"><b id="gk-saat">09:00</b><small id="gk-gun">İzmir saati</small></span>
+</div>
+<div class="gk-now" aria-live="polite" aria-atomic="true">
+<span class="gk-tag" id="gk-tag">BUGÜN</span>
+<strong class="gk-step" id="gk-step">Kahvaltı ve günaydın</strong>
+<span class="gk-sub" id="gk-sub">Güne aynı sofrada, hep birlikte başlıyoruz.</span>
+</div>
+<div class="gk-cd" id="gk-cd" role="timer" aria-label="">
+<span class="gk-cdl" id="gk-cdl">Kahvaltıya kalan</span>
+<div class="gk-tiles" aria-hidden="true">
+<div class="gk-t" id="gk-tg" hidden><b id="gk-d">0</b><small>gün</small></div><span class="gk-co" id="gk-cg" hidden>:</span>
+<div class="gk-t"><b id="gk-h">00</b><small>sa</small></div><span class="gk-co">:</span>
+<div class="gk-t"><b id="gk-m">00</b><small>dk</small></div><span class="gk-co">:</span>
+<div class="gk-t"><b id="gk-s">00</b><small>sn</small></div>
+</div>
+</div>
+<button type="button" class="gk-more" id="gk-more" aria-expanded="false" aria-controls="gk-rail">Günün tamamını göster</button>
+</div>
+<div class="gk-rail" id="gk-rail"><span class="gk-fill" id="gk-fill" aria-hidden="true"></span>
+<ol class="gk-list" id="gk-list">
+<li class="gk-li"><button type="button" class="gk-b" aria-expanded="false"><span class="gk-ic"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#h-kah"/></svg></span><span class="gk-tx"><span class="gk-tm">09:00</span><b>Kahvaltı ve günaydın</b><em>Güne aynı sofrada, hep birlikte başlıyoruz.</em></span></button></li>
+<li class="gk-li"><button type="button" class="gk-b" aria-expanded="false"><span class="gk-ic"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#h-atl"/></svg></span><span class="gk-tx"><span class="gk-tm">Öğleden önce</span><b>Öğrenme ve keşif</b><em>Günler, saatler, temel kavramlar ve günün atölyesi<span id="gk-atl"></span>.</em></span></button></li>
+<li class="gk-li"><button type="button" class="gk-b" aria-expanded="false"><span class="gk-ic"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#h-yem"/></svg></span><span class="gk-tx"><span class="gk-tm">12:00</span><b>Öğle yemeği ve sakin mola</b><em>Sıcak bir öğle yemeği, ardından sakin bir mola.</em></span></button></li>
+<li class="gk-li"><button type="button" class="gk-b" aria-expanded="false"><span class="gk-ic"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#h-oyun"/></svg></span><span class="gk-tx"><span class="gk-tm">Öğleden sonra</span><b>Grup oyunları ve spor</b><em>Paylaşmayı, sıra beklemeyi ve takım olmayı oynayarak öğreniyoruz. İkindi atıştırmalığı 15:30'da.</em></span></button></li>
+<li class="gk-li"><button type="button" class="gk-b" aria-expanded="false"><span class="gk-ic"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#h-cark"/></svg></span><span class="gk-tx"><span class="gk-tm">17:00–18:00</span><b>Veda</b><em>Sürpriz çarkını çevirip eve dönme vakti.</em></span></button></li>
+</ol>
+</div>
+</div></aside>
+<aside class="hb-card hb-menu" id="menu" aria-labelledby="mb-h"><div class="hbi">
+<div class="mb-top">
+<span class="mb-eye" id="mb-eye">Bu haftanın menüsü</span>
+<span class="mb-nav"><button type="button" class="mb-nv" id="mb-prev" aria-label="Önceki haftanın menüsü">&#8249;</button><span class="mb-wk" id="mb-wk"></span><button type="button" class="mb-nv" id="mb-next" aria-label="Sonraki haftanın menüsü">&#8250;</button></span>
+</div>
+<h2 class="mb-h" id="mb-h">Kahvaltı ve öğle yemeği bizden</h2>
+<div class="mb-days" id="mb-days" role="group" aria-label="Günü seçin"></div>
+<div class="mb-body" id="mb-body" aria-live="polite"></div>
+<p class="mb-note">Her gün taze ve ev yapımı; şeker ve tuz sınırlı, paketli gıda yok.</p>
+<details class="mb-det"><summary>Alerji ve diğer notlar</summary><p>Menü her hafta güncellenir. Gıda alerjisi olan çocuklarımız için kişiye özel menü hazırlıyoruz; lütfen kayıt sırasında bildirin (<a href="#sss">sık sorulanlar</a>). Menüde mevsime göre küçük değişiklikler olabilir. Yarım gün programında ikindi atıştırmalığı verilir.</p></details>
+</div></aside>
+
 </div>
 </section>
 
@@ -239,7 +414,7 @@ a{color:#1F3A5F}a:hover{color:#0F223B}
 <h2 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: clamp(32px, 4vw, 44px); line-height: 1.15">Çocuğunuzla kimler ilgilenecek?</h2>
 <p style="margin: 0; color: #3D4F5C; font-size: 18px; max-width: 46rem">Psikologlarımızdan biri birebir seanslardayken diğeri her zaman gündüz atölyesindeki çocuklarımızla birlikte. Böylece çocuklarınız gün boyu uzman gözetiminde.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px">
 <article style="background: #FFFFFF; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column">
 <div style="height: 320px; background: #CFE6DE; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box">
 <img src="assets/img/gulsah.jpg" alt="Psk. Gülşah Göçen" style="height: 280px; width: auto; max-width: 100%; object-fit: contain; border-radius: 20px; display: block">
@@ -764,7 +939,7 @@ background:radial-gradient(circle at 50% 33%,#ffffff6e 0 28%,transparent 29%),ra
 <article id="at-cel" class="at th-peach" data-cat="yap" data-yeni="1" style="--rot:-3deg"><span class="at-conf" aria-hidden="true"></span><div class="at-in"><button type="button" class="at-front photo" aria-expanded="false" aria-controls="at-b-cel"><img class="at-img" src="assets/img/atolyeler/cel.webp" alt="Türk bayraklı kalbin çevresine kâğıt çiçeklerle yapılmış çelenk" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="at-tags"><span class="at-day">Yeni Yıl 2027</span><span class="at-new">YENİ</span></span><span class="at-t">Çelenk Yapımı</span><span class="at-s">Kapıya asılacak bir yeni yıl</span><span class="at-flip" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg></span></button><div class="at-back" id="at-b-cel" aria-hidden="true"><svg class="at-mini" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-cel"/></svg><span class="at-cat">Yap &amp; Süsle</span><h3 class="at-bt">Çelenk Yapımı</h3><p class="at-bd">Yeni Yıl şenliğinde çocuklar kendi çelenklerini hazırlayıp süsledi. Yılbaşı hazırlığı biraz da böyle başlar.</p><ul class="at-chips"><li>Yaratıcılık</li><li>Yılbaşı</li></ul><div class="at-act"><button type="button" class="at-watch" data-story="yy27" data-i="11"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Anısını izle</button><button type="button" class="at-turn" title="Geri çevir"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg><span>Geri çevir</span></button></div></div></div></article>
 <article id="at-ren" class="at" data-cat="yap" data-yeni="1" style="--acc:#7A4F00;--acc2:#FFF1D0"><span class="at-conf" aria-hidden="true"></span><div class="at-in"><button type="button" class="at-front photo" aria-expanded="false" aria-controls="at-b-ren"><img class="at-img" src="assets/img/yeniyil-2027/ren-geyigi.jpg" alt="Ren geyiği şeklinde süslenmiş kâğıt hediye çantası" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="at-tags"><span class="at-day">Yeni Yıl 2027</span><span class="at-new">YENİ</span></span><span class="at-t">Ren Geyiği Çantası</span><span class="at-s">Boynuzları kendi ellerinden</span><span class="at-flip" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg></span></button><div class="at-back" id="at-b-ren" aria-hidden="true"><svg class="at-mini" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-ren"/></svg><span class="at-cat">Yap &amp; Süsle</span><h3 class="at-bt">Ren Geyiği Çantası</h3><p class="at-bd">Kâğıt çantalar çocukların elinde ren geyiğine dönüştü: boynuzlar, yıldızlı gözler ve renkli fiyonklar. Hediyeler de içinde eve gitti.</p><ul class="at-chips"><li>Kesme-yapıştırma</li><li>Hayal gücü</li></ul><div class="at-act"><button type="button" class="at-watch" data-story="yy27" data-i="16"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Anısını izle</button><button type="button" class="at-turn" title="Geri çevir"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg><span>Geri çevir</span></button></div></div></div></article>
 <article id="at-sahne" class="at tall" data-cat="hareket" data-yeni="1" style="--acc:#24584D;--acc2:#E3F2EC"><span class="at-conf" aria-hidden="true"></span><div class="at-in"><button type="button" class="at-front photo" aria-expanded="false" aria-controls="at-b-sahne"><img class="at-img" src="assets/img/yeniyil-2027/sahne-poster.jpg" alt="Çocuklar sahnede hava durumlarını canlandırıyor" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="at-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="at-tags"><span class="at-day">Yeni Yıl 2027</span><span class="at-new">YENİ</span></span><span class="at-t">Sahne ve Oyun</span><span class="at-s">Sahne bizim!</span><span class="at-flip" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg></span></button><div class="at-back" id="at-b-sahne" aria-hidden="true"><svg class="at-mini" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-sahne"/></svg><span class="at-cat">Hareket &amp; Sahne</span><h3 class="at-bt">Sahne ve Oyun</h3><p class="at-bd">Yıldız Kenter Sahnesi'nde mevsimleri ve hayvanları canlandırdık, hava durumlarını oynadık ve müzik durunca dondu kaldık!</p><ul class="at-chips"><li>Hareket</li><li>Rol yapma</li></ul><div class="at-act"><button type="button" class="at-watch" data-story="yy27" data-i="18"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Videoyu izle</button><button type="button" class="at-turn" title="Geri çevir"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg><span>Geri çevir</span></button></div></div></div></article>
-<article id="at-atis" class="at th-sun" data-cat="mutfak" data-gun="3" style="--rot:4deg"><span class="at-conf" aria-hidden="true"></span><div class="at-in"><button type="button" class="at-front photo" aria-expanded="false" aria-controls="at-b-atis"><img class="at-img" src="assets/img/atolyeler/atis.webp" alt="Bir kasede kakaolu, hindistan cevizli atıştırmalık toplar" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="at-tags"><span class="at-day">Çarşamba</span></span><span class="at-t">Sağlıklı Atıştırmalık Günü</span><span class="at-s">Hurma topları ve daha fazlası</span><span class="at-flip" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg></span></button><div class="at-back" id="at-b-atis" aria-hidden="true"><svg class="at-mini" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-atis"/></svg><span class="at-cat">Mutfak</span><h3 class="at-bt">Sağlıklı Atıştırmalık Günü</h3><p class="at-bd">Haftada bir gün paketli gıdalar yerine kendi ellerimizle hazırladığımız kakaolu, muzlu, vişneli hurma toplarını ve benzeri atıştırmalıkları birlikte yiyoruz.</p><ul class="at-chips"><li>Sağlıklı beslenme</li><li>Birlikte yeme</li></ul><div class="at-act"><a class="at-watch alt" href="#menu">Aylık menü</a><button type="button" class="at-turn" title="Geri çevir"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg><span>Geri çevir</span></button></div></div></div></article>
+<article id="at-atis" class="at th-sun" data-cat="mutfak" data-gun="3" style="--rot:4deg"><span class="at-conf" aria-hidden="true"></span><div class="at-in"><button type="button" class="at-front photo" aria-expanded="false" aria-controls="at-b-atis"><img class="at-img" src="assets/img/atolyeler/atis.webp" alt="Bir kasede kakaolu, hindistan cevizli atıştırmalık toplar" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="at-tags"><span class="at-day">Çarşamba</span></span><span class="at-t">Sağlıklı Atıştırmalık Günü</span><span class="at-s">Hurma topları ve daha fazlası</span><span class="at-flip" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg></span></button><div class="at-back" id="at-b-atis" aria-hidden="true"><svg class="at-mini" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-atis"/></svg><span class="at-cat">Mutfak</span><h3 class="at-bt">Sağlıklı Atıştırmalık Günü</h3><p class="at-bd">Haftada bir gün paketli gıdalar yerine kendi ellerimizle hazırladığımız kakaolu, muzlu, vişneli hurma toplarını ve benzeri atıştırmalıkları birlikte yiyoruz.</p><ul class="at-chips"><li>Sağlıklı beslenme</li><li>Birlikte yeme</li></ul><div class="at-act"><a class="at-watch alt" href="#menu">Bu haftanın menüsü</a><button type="button" class="at-turn" title="Geri çevir"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg><span>Geri çevir</span></button></div></div></div></article>
 <article id="at-spor" class="at th-sky" data-cat="hareket" data-gun="6" data-not="bazı cumartesiler" style="--rot:-4deg"><span class="at-conf" aria-hidden="true"></span><div class="at-in"><button type="button" class="at-front photo" aria-expanded="false" aria-controls="at-b-spor"><img class="at-img" src="assets/img/atolyeler/spor.webp" alt="Parkta çimenin üstünde top oynayan çocuklar" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="at-tags"><span class="at-day">Cumartesi</span></span><span class="at-t">Açık Hava Spor Buluşması</span><span class="at-s">Parkta takım oyunları</span><span class="at-flip" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg></span></button><div class="at-back" id="at-b-spor" aria-hidden="true"><svg class="at-mini" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-spor"/></svg><span class="at-cat">Hareket &amp; Sahne</span><h3 class="at-bt">Açık Hava Spor Buluşması</h3><p class="at-bd">Bazı cumartesiler bahçe ve parklarda takım oyunları ve yarışmalar düzenliyoruz. Veliler dilerse katılıyor, dilerse kenardan izliyor.</p><ul class="at-chips"><li>Takım ruhu</li><li>Hareket</li></ul><div class="at-act"><a class="at-watch alt" href="#etkinlikler">Etkinlik takvimi</a><button type="button" class="at-turn" title="Geri çevir"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg><span>Geri çevir</span></button></div></div></div></article>
 <article id="at-masal" class="at th-navy" data-cat="masal" data-gun="5" style="--rot:5deg"><span class="at-conf" aria-hidden="true"></span><div class="at-in"><button type="button" class="at-front photo" aria-expanded="false" aria-controls="at-b-masal"><img class="at-img" src="assets/img/atolyeler/masal.webp" alt="Koltukta birlikte kitap okuyan üç çocuğun çizimi" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="at-tags"><span class="at-day">Cuma</span></span><span class="at-t">Masal Saati</span><span class="at-s">Bir masal, bin hayal</span><span class="at-flip" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg></span></button><div class="at-back" id="at-b-masal" aria-hidden="true"><svg class="at-mini" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-masal"/></svg><span class="at-cat">Masal &amp; Film</span><h3 class="at-bt">Masal Saati</h3><p class="at-bd">Haftayı birlikte bir masal dinleyerek kapatıyoruz. Hikâye bittikten sonra sohbet ve hayaller başlıyor.</p><ul class="at-chips"><li>Dinleme</li><li>Hayal gücü</li></ul><div class="at-act"><a class="at-watch alt" href="#etkinlikler">Haftalık takvim</a><button type="button" class="at-turn" title="Geri çevir"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg><span>Geri çevir</span></button></div></div></div></article>
 <article id="at-film" class="at th-coral" data-cat="masal" style="--rot:-4deg"><span class="at-conf" aria-hidden="true"></span><div class="at-in"><button type="button" class="at-front photo" aria-expanded="false" aria-controls="at-b-film"><img class="at-img" src="assets/img/atolyeler/film.webp" alt="Karton arabalarda oturup perdeden film izleyen çocuklar" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="at-tags"><span class="at-day">Belirli günler</span></span><span class="at-t">Film Gecesi</span><span class="at-s">Işıklar kısılıyor, film başlıyor</span><span class="at-flip" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg></span></button><div class="at-back" id="at-b-film" aria-hidden="true"><svg class="at-mini" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-film"/></svg><span class="at-cat">Masal &amp; Film</span><h3 class="at-bt">Film Gecesi</h3><p class="at-bd">Belirli günlerde ışıkları kısıp hep birlikte yaşlarına uygun bir film izliyoruz. Yanında patlamış mısır ya da kendi hazırladığımız atıştırmalıklar oluyor.</p><ul class="at-chips"><li>Birlikte izleme</li><li>Sohbet</li></ul><div class="at-act"><a class="at-watch alt" href="#etkinlikler">Etkinlik takvimi</a><button type="button" class="at-turn" title="Geri çevir"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg><span>Geri çevir</span></button></div></div></div></article>
@@ -1157,7 +1332,7 @@ background:radial-gradient(circle at 50% 33%,#ffffff6e 0 28%,transparent 29%),ra
 
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 24px">Bu ayın öne çıkanları</h3>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
 <article style="background: #FFFFFF; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column">
 <div style="background: #FFF3DA; height: 170px; display: flex; align-items: center; justify-content: center; position: relative">
 <svg width="150" height="125" viewBox="0 0 120 100" role="img" aria-label="Balonlar">
@@ -1370,7 +1545,7 @@ window.MASAL_BITIS = window.MASAL_BITIS || null;
 <!-- SADECE MASAL'DA -->
 <section id="farkimiz" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-direction: column; gap: 32px">
 <style>
-#farkimiz .fk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+#farkimiz .fk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
 #farkimiz .fk-card{border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
 #farkimiz .fk-no{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
 #farkimiz h3{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:25px;line-height:1.2}
@@ -1647,50 +1822,7 @@ window.MASAL_BITIS = window.MASAL_BITIS || null;
 </div>
 </section>
 
-<!-- KONUŞAN KULE -->
-<section id="kule" style="background: #FFF7E8">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<span style="align-self: flex-start; background: #E8795A; color: #FFFFFF; font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 999px">Yakında · Masal'ın ilk oyunu</span>
-<h2 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: clamp(36px, 5vw, 52px); line-height: 1.08">Konuşan Kule</h2>
-<p style="margin: 0; font-size: 20px; color: #2D3F4C">Çekilen her blokta ailenizle birlikte yapacağınız küçük bir görev var. Kule yükseldikçe sohbet derinleşiyor, kahkahalar çoğalıyor.</p>
-<p style="margin: 0; color: #3D4F5C">Psikoloğumuzun hazırladığı görevlerle, ebeveyn ve çocuk arasındaki iletişimi oyunla güçlendirmek için tasarladık. Blokları kendi 3D yazıcımızda üretiyoruz. Kutuyu eve götürüyor, çocuğunuzla birlikte oynuyorsunuz; görevleri siz okuyorsunuz.</p>
-<a href="https://wa.me/905533412912" style="align-self: flex-start; background: #2F6F62; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 14px 26px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Çıkınca bana haber verin</a>
-</div>
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; align-items: center">
-<svg viewBox="0 0 420 470" style="width: 100%; max-width: 420px; height: auto; display: block" role="img" aria-label="Görev yazılı bloklardan oluşan oyun kulesi; bir blok çekilmiş"><ellipse cx="190.0" cy="448" rx="170" ry="14" fill="#0F2F2814"></ellipse><rect x="40" y="430" width="300" height="14" rx="7" fill="#C9A06B"></rect><rect x="70.0" y="403" width="77.3" height="26" rx="3" fill="#2F6F62"></rect><rect x="98.7" y="414.0" width="20" height="4" rx="2" fill="#FFFFFF" opacity=".85"></rect><rect x="151.3" y="403" width="77.3" height="26" rx="3" fill="#EBCB9E"></rect><rect x="232.7" y="403" width="77.3" height="26" rx="3" fill="#DDB37F"></rect><rect x="70" y="375" width="240" height="26" rx="3" fill="#EBCB9E"></rect><path d="M90 382 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M136 382 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M182 382 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M228 382 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M274 382 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><rect x="70.0" y="347" width="77.3" height="26" rx="3" fill="#DDB37F"></rect><rect x="151.3" y="347" width="77.3" height="26" rx="3" fill="#2F6F62"></rect><rect x="180.0" y="358.0" width="20" height="4" rx="2" fill="#FFFFFF" opacity=".85"></rect><rect x="232.7" y="347" width="77.3" height="26" rx="3" fill="#DDB37F"></rect><rect x="70" y="319" width="240" height="26" rx="3" fill="#DDB37F"></rect><path d="M90 326 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M136 326 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M182 326 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M228 326 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M274 326 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><rect x="70.0" y="291" width="77.3" height="26" rx="3" fill="#DDB37F"></rect><rect x="151.3" y="291" width="77.3" height="26" rx="3" fill="#EBCB9E"></rect><rect x="232.7" y="291" width="77.3" height="26" rx="3" fill="#2F6F62"></rect><rect x="261.3" y="302.0" width="20" height="4" rx="2" fill="#FFFFFF" opacity=".85"></rect><rect x="165" y="263" width="240" height="26" rx="3" fill="#E8795A"></rect><rect x="255" y="270" width="130" height="5" rx="2.5" fill="#FFFFFF" opacity=".9"></rect><rect x="255" y="278" width="90" height="4" rx="2" fill="#FFFFFF" opacity=".7"></rect><rect x="70.0" y="235" width="77.3" height="26" rx="3" fill="#F2A93B"></rect><rect x="98.7" y="246.0" width="20" height="4" rx="2" fill="#FFFFFF" opacity=".85"></rect><rect x="151.3" y="235" width="77.3" height="26" rx="3" fill="#EBCB9E"></rect><rect x="232.7" y="235" width="77.3" height="26" rx="3" fill="#DDB37F"></rect><rect x="70" y="207" width="240" height="26" rx="3" fill="#DDB37F"></rect><path d="M90 214 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M136 214 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M182 214 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M228 214 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M274 214 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><rect x="70.0" y="179" width="77.3" height="26" rx="3" fill="#DDB37F"></rect><rect x="151.3" y="179" width="77.3" height="26" rx="3" fill="#F2A93B"></rect><rect x="180.0" y="190.0" width="20" height="4" rx="2" fill="#FFFFFF" opacity=".85"></rect><rect x="232.7" y="179" width="77.3" height="26" rx="3" fill="#DDB37F"></rect><rect x="70" y="151" width="240" height="26" rx="3" fill="#EBCB9E"></rect><path d="M90 158 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M136 158 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M182 158 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M228 158 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M274 158 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><rect x="70.0" y="123" width="77.3" height="26" rx="3" fill="#DDB37F"></rect><rect x="232.7" y="123" width="77.3" height="26" rx="3" fill="#2F6F62"></rect><rect x="261.3" y="134.0" width="20" height="4" rx="2" fill="#FFFFFF" opacity=".85"></rect><rect x="70" y="95" width="240" height="26" rx="3" fill="#DDB37F"></rect><path d="M90 102 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M136 102 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M182 102 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M228 102 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><path d="M274 102 q12 3 24 0" fill="none" stroke="#B88D5A" stroke-width="1.2" opacity=".5"></path><rect x="70.0" y="67" width="77.3" height="26" rx="3" fill="#F2A93B"></rect><rect x="98.7" y="78.0" width="20" height="4" rx="2" fill="#FFFFFF" opacity=".85"></rect><rect x="151.3" y="67" width="77.3" height="26" rx="3" fill="#EBCB9E"></rect><rect x="232.7" y="67" width="77.3" height="26" rx="3" fill="#DDB37F"></rect><path d="M36 58 L39.6 66.4 L48 70 L39.6 73.6 L36 82 L32.4 73.6 L24 70 L32.4 66.4 Z" fill="#F2A93B"></path><path d="M392 31 L394.7 37.3 L401 40 L394.7 42.7 L392 49 L389.3 42.7 L383 40 L389.3 37.3 Z" fill="#2F6F62"></path><path d="M380 243 L382.1 247.9 L387 250 L382.1 252.1 L380 257 L377.9 252.1 L373 250 L377.9 247.9 Z" fill="#E8795A"></path><path d="M28 293 L30.1 297.9 L35 300 L30.1 302.1 L28 307 L25.9 302.1 L21 300 L25.9 297.9 Z" fill="#1F3A5F"></path></svg>
-<div style="align-self: flex-end; margin-top: -36px; max-width: 260px; background: #FFFFFF; border-radius: 20px; padding: 14px 16px; box-shadow: 0 12px 28px #0F2F2826; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; font-weight: 700; color: #B4492E; letter-spacing: 0.06em; text-transform: uppercase">Sevgi bloğu</span>
-<span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.25">“Bugün seni en çok ne mutlu etti? Birbirinize anlatın.”</span>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 32px">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<h3 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 26px">Nasıl oynanır?</h3>
-<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
-<li style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; background: #2F6F62; color: #FFFFFF; font-family: 'Fredoka', sans-serif; font-weight: 600; display: flex; align-items: center; justify-content: center">1</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">Kuleyi kurun</span><span style="color: #3D4F5C; font-size: 16px">Blokları üçerli katlar halinde, her katı bir öncekine çapraz dizerek kuleyi yükseltin.</span></span></li>
-<li style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; background: #2F6F62; color: #FFFFFF; font-family: 'Fredoka', sans-serif; font-weight: 600; display: flex; align-items: center; justify-content: center">2</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">Sırayla bir blok çekin</span><span style="color: #3D4F5C; font-size: 16px">Kuleyi devirmeden, tek elle bir blok çıkarın.</span></span></li>
-<li style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; background: #2F6F62; color: #FFFFFF; font-family: 'Fredoka', sans-serif; font-weight: 600; display: flex; align-items: center; justify-content: center">3</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">Görevi birlikte yapın</span><span style="color: #3D4F5C; font-size: 16px">Veli bloğun üzerindeki görevi okur; görevi birlikte yaparsınız.</span></span></li>
-<li style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; background: #2F6F62; color: #FFFFFF; font-family: 'Fredoka', sans-serif; font-weight: 600; display: flex; align-items: center; justify-content: center">4</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">Bloğu en üste koyun</span><span style="color: #3D4F5C; font-size: 16px">Kule yükseldikçe heyecan artar. Kule yıkılınca kazanan herkes: sarılma zamanı!</span></span></li>
-</ol>
-</div>
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<h3 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 26px">Renkler ne anlatıyor?</h3>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
-<div style="background: #E3F2EC; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; align-items: center; gap: 10px; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 19px"><span style="width: 22px; height: 14px; border-radius: 4px; background: #2F6F62; flex: 0 0 auto"></span>Konuşalım</span><span style="font-size: 15px; color: #2D3F4C">“Okulda bugün en çok neye güldün?”</span></div>
-<div style="background: #FFF0D2; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; align-items: center; gap: 10px; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 19px"><span style="width: 22px; height: 14px; border-radius: 4px; background: #F2A93B; flex: 0 0 auto"></span>Hareket edelim</span><span style="font-size: 15px; color: #2D3F4C">“Birlikte 5 kez zıplayın, sonra bir hayvan taklidi yapın.”</span></div>
-<div style="background: #FCE3DA; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; align-items: center; gap: 10px; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 19px"><span style="width: 22px; height: 14px; border-radius: 4px; background: #E8795A; flex: 0 0 auto"></span>Sevgi</span><span style="font-size: 15px; color: #2D3F4C">“Birbirinize sevdiğiniz bir özelliği söyleyin.”</span></div>
-<div style="background: #E1E9F4; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; align-items: center; gap: 10px; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 19px"><span style="width: 22px; height: 14px; border-radius: 4px; background: #1F3A5F; flex: 0 0 auto"></span>Hayal edelim</span><span style="font-size: 15px; color: #2D3F4C">“Bir gün süper gücün olsa ne yapardın?”</span></div>
-</div>
-<p style="margin: 0; font-size: 15px; color: #4A5D6B">Ahşap renkli bloklar düz bloklardır; çekmesi serbest, görevi yoktur.</p>
-</div>
-</div>
-</div>
-</section>
-
-<!-- BİR GÜNÜMÜZ -->
+<!-- MASAL'A İLK GÜN SETİ (günün akışı artık üstteki sayaçta) -->
 <style>
 /* ---- Masal'a İlk Gün Seti ---- */
 .ig,.ig *,.ig *::before,.ig *::after{box-sizing:border-box}
@@ -1730,22 +1862,11 @@ window.MASAL_BITIS = window.MASAL_BITIS || null;
 @media (max-width:559px){.ig{border-radius:26px;padding:26px 16px 24px;gap:20px}.ig-p{font-size:16px}.ig-steps li{font-size:14px}.ig-kit{padding:16px 16px 20px;border-radius:20px}.ig-btn{flex:1 1 100%;justify-content:center}.ig-pics img + img{margin-left:-10px}}
 </style>
 <section id="gun" style="background: #1F3A5F; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 40rem">
-<span style="color: #FFD27A; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px">Bir Günümüz</span>
-<h2 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: clamp(32px, 4vw, 44px); line-height: 1.15">Öngörülebilir bir gün, güvende hisseden çocuklar</h2>
-</div>
-<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
-<li style="border-top: 3px solid #FFD27A; padding-top: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; color: #FFD27A">09:00</span><span style="font-family: 'Fredoka', sans-serif; font-size: 22px; font-weight: 600">Kahvaltı ve günaydın</span><span style="color: #D6E0EC; font-size: 16px">Güne birlikte kahvaltıyla başlıyoruz</span></li>
-<li style="border-top: 3px solid #FFD27A; padding-top: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; color: #FFD27A">Öğleden önce</span><span style="font-family: 'Fredoka', sans-serif; font-size: 22px; font-weight: 600">Öğrenme ve keşif</span><span style="color: #D6E0EC; font-size: 16px">Günler, saatler ve temel kavramlar; günün atölyesi</span></li>
-<li style="border-top: 3px solid #FFD27A; padding-top: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; color: #FFD27A">Öğle</span><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 22px">Öğle yemeği</span><span style="color: #D6E0EC; font-size: 16px">Ardından sakin bir dinlenme molası</span></li>
-<li style="border-top: 3px solid #FFD27A; padding-top: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; color: #FFD27A">Öğleden sonra</span><span style="font-family: 'Fredoka', sans-serif; font-size: 22px; font-weight: 600">Grup oyunları</span><span style="color: #D6E0EC; font-size: 16px">Paylaşma, iş birliği, hareket ve sağlıklı atıştırmalıklar</span></li>
-<li style="border-top: 3px solid #FFD27A; padding-top: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; color: #FFD27A">17:00–18:00</span><span style="font-family: 'Fredoka', sans-serif; font-size: 22px; font-weight: 600">Veda</span><span style="color: #D6E0EC; font-size: 16px">Veliler çocuklarını teslim alıyor</span></li>
-</ol>
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 40px">
 <div class="ig" id="ilk-gun">
 <div class="ig-head">
 <span class="ig-eye">Yeni · İlk gün için</span>
-<h3 class="ig-h">Masal'a <span>İlk Gün</span> Seti</h3>
+<h2 class="ig-h">Masal'a <span>İlk Gün</span> Seti</h2>
 <p class="ig-p">Yeni bir yere başlarken ne olacağını bilmek çocukları rahatlatır. Çocuğunuzla birkaç gün önceden birlikte okuyabileceğiniz resimli bir hikâye ve günün akışını gösteren program kartları hazırladık. PDF olarak indirip evde yazdırabilirsiniz.</p>
 <ol class="ig-steps"><li><b>1</b>Birlikte okuyun</li><li><b>2</b>Günü kartlarla dizin</li><li><b>3</b>ŞİMDİ okunu taşıyın</li></ol>
 </div>
@@ -1772,110 +1893,13 @@ window.MASAL_BITIS = window.MASAL_BITIS || null;
 </div>
 </section>
 
-<!-- AYLIK MENÜ -->
-<style>
-.mn-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.mn-tabs::-webkit-scrollbar{display:none}
-.mn-tab{flex:0 0 auto;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #2F6F62;background:#FFFFFF;color:#2F6F62;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
-.mn-tab[aria-selected="true"]{background:#2F6F62;color:#FFFFFF}
-.mn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.mn-day{background:#FFFFFF;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:14px;border:2px solid transparent}
-.mn-day.today{border-color:#E8735F}
-.mn-day h3{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.mn-day h3 small{font-family:'Nunito Sans',sans-serif;font-size:14px;font-weight:700;color:#5A6B78}
-.mn-meal{display:flex;flex-direction:column;gap:2px}
-.mn-meal b{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-.mn-meal span{color:#2D3F4C;font-size:15px;line-height:1.45}
-.mn-k b{color:#B4532F}.mn-o b{color:#24584D}.mn-i b{color:#7A4F00}
-.mn-badge{align-self:flex-start;background:#FFDFA3;color:#5A4300;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
-</style>
-<section id="menu" style="background: #FFF3E3">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 44rem">
-<span style="color: #B4532F; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px">Aylık Menü</span>
-<h2 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: clamp(32px, 4vw, 44px); line-height: 1.15">Kahvaltı ve öğle yemeği bizden</h2>
-<p style="margin: 0; color: #3D4F5C">Tam gün programımızda kahvaltıyı, öğle yemeğini ve ikindi atıştırmalığını her gün taze, ev yapımı olarak hazırlıyoruz. Şeker ve tuzu sınırlı tutuyor, paketli gıda kullanmıyoruz. Her ayın menüsünü ay başında burada ve WhatsApp grubumuzda paylaşıyoruz.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<strong id="mn-ay" style="font-family: 'Fredoka', sans-serif; font-size: 24px; font-weight: 600"></strong>
-<div class="mn-tabs" role="tablist" aria-label="Menü haftaları" id="mn-tabs"></div>
-</div>
-<div class="mn-grid" id="mn-grid" role="tabpanel" aria-live="polite"></div>
-<p style="margin: 0; color: #4A5D6B; font-size: 15px">Gıda alerjisi olan çocuklarımız için kişiye özel menü hazırlıyoruz; lütfen kayıt sırasında bildirin. Menüde mevsime göre küçük değişiklikler olabilir. Yarım gün programında ikindi atıştırmalığı verilir.</p>
-</div>
-</section>
-<script>
-(function () {
-  // Menüyü güncellemek için yalnızca bu bölümü değiştirin. k: kahvaltı, o: öğle yemeği, i: ikindi atıştırmalığı
-  var AY = 'Kasım 2026 menüsü';
-  var HAFTALAR = [
-    { bas: '2026-11-09', gunler: [
-      { k: 'Haşlanmış yumurta, beyaz peynir, domates, salatalık, zeytin, tam buğday ekmeği, süt', o: 'Mercimek çorbası, fırında tavuk ve sebze, bulgur pilavı, yoğurt', i: 'Mevsim meyvesi' },
-      { k: 'Sebzeli omlet, kaşar peyniri, salatalık, tam buğday ekmeği, ıhlamur', o: 'Domates çorbası, ev yapımı köfte, fırın patates, mevsim salatası', i: 'Ev yapımı havuçlu kek, süt' },
-      { k: 'Yulaf lapası (muz, tarçın), ceviz, süt', o: 'Yayla çorbası, zeytinyağlı taze fasulye, peynirli börek', i: 'Hurma topları', ozel: true },
-      { k: 'Menemen, beyaz peynir, tam buğday ekmeği, süt', o: 'Sebze çorbası, etli nohut, pirinç pilavı, cacık', i: 'Elma dilimleri, tahin' },
-      { k: 'Peynirli tost, domates, zeytin, süt', o: 'Tarhana çorbası, fırında balık köfte, sebzeli makarna', i: 'Yoğurt ve mevsim meyvesi' } ] },
-    { bas: '2026-11-16', gunler: [
-      { k: 'Haşlanmış yumurta, labne, pekmez ve tahin, salatalık, tam buğday ekmeği', o: 'Ezogelin çorbası, tavuk sote, bulgur pilavı, ayran', i: 'Mandalina' },
-      { k: 'Patatesli omlet, beyaz peynir, domates, ıhlamur', o: 'Brokoli çorbası, etli kuru fasulye, pirinç pilavı, yoğurt', i: 'Ev yapımı elmalı kurabiye, süt' },
-      { k: 'Yulaf lapası (elma, tarçın), fındık, süt', o: 'Mercimek çorbası, zeytinyağlı pırasa, peynirli pide', i: 'Kakaolu hurma topları', ozel: true },
-      { k: 'Haşlanmış yumurta, kaşar peyniri, salatalık, zeytin, süt', o: 'Domates çorbası, fırında köfte ve sebze, bulgur pilavı', i: 'Muz ve yoğurt' },
-      { k: 'Kaşarlı gözleme, domates, süt', o: 'Yayla çorbası, tavuklu sebzeli makarna, mevsim salatası', i: 'Mevsim meyvesi' } ] },
-    { bas: '2026-11-23', gunler: [
-      { k: 'Menemen, beyaz peynir, tam buğday ekmeği, süt', o: 'Şehriye çorbası, fırında tavuk baget, sebzeli pirinç pilavı, yoğurt', i: 'Armut' },
-      { k: 'Haşlanmış yumurta, labne, domates, salatalık, ıhlamur', o: 'Sebze çorbası, ev yapımı mantı, yoğurt', i: 'Ev yapımı muzlu kek, süt' },
-      { k: 'Yulaf lapası (muz, kakao), ceviz, süt', o: 'Mercimek çorbası, zeytinyağlı ıspanak, bulgur pilavı, yoğurt', i: 'Vişneli hurma topları', ozel: true },
-      { k: 'Peynirli omlet, salatalık, zeytin, tam buğday ekmeği, süt', o: 'Tarhana çorbası, etli patates yemeği, pirinç pilavı, cacık', i: 'Elma dilimleri, fıstık ezmesi' },
-      { k: 'Peynirli tost, domates, süt', o: 'Domates çorbası, fırında balık, fırın patates, mevsim salatası', i: 'Yoğurt ve mevsim meyvesi' } ] },
-    { bas: '2026-11-30', gunler: [
-      { k: 'Haşlanmış yumurta, beyaz peynir, domates, salatalık, zeytin, süt', o: 'Ezogelin çorbası, tavuk sote, bulgur pilavı, ayran', i: 'Mandalina' },
-      { k: 'Sebzeli omlet, kaşar peyniri, tam buğday ekmeği, ıhlamur', o: 'Yayla çorbası, karnıyarık (kıymalı), pirinç pilavı', i: 'Ev yapımı havuçlu kek, süt' },
-      { k: 'Yulaf lapası (elma, tarçın), fındık, süt', o: 'Mercimek çorbası, zeytinyağlı taze fasulye, peynirli börek', i: 'Muzlu hurma topları', ozel: true },
-      { k: 'Menemen, labne, tam buğday ekmeği, süt', o: 'Sebze çorbası, ev yapımı köfte, fırın patates, cacık', i: 'Muz ve yoğurt' },
-      { k: 'Kaşarlı gözleme, domates, süt', o: 'Brokoli çorbası, tavuklu sebzeli makarna, mevsim salatası', i: 'Mevsim meyvesi' } ] }
-  ];
-  window.MASAL_MENU = { ay: AY, haftalar: HAFTALAR };
-  var GUN = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma'];
-  var AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-  var tabs = document.getElementById('mn-tabs'), grid = document.getElementById('mn-grid');
-  document.getElementById('mn-ay').textContent = AY;
-  var tarih = function (s, ek) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2] + ek); };
-  var fmt = function (d) { return d.getDate() + ' ' + AYLAR[d.getMonth()]; };
-  var bugun = new Date(); bugun.setHours(0, 0, 0, 0);
-  var esc = function (t) { var e = document.createElement('span'); e.textContent = t; return e.innerHTML; };
-  var goster = function (h) {
-    [].forEach.call(tabs.children, function (b, j) { b.setAttribute('aria-selected', j === h ? 'true' : 'false'); });
-    grid.innerHTML = HAFTALAR[h].gunler.map(function (g, j) {
-      var d = tarih(HAFTALAR[h].bas, j);
-      return '<article class="mn-day' + (d.getTime() === bugun.getTime() ? ' today' : '') + '">' +
-        '<h3>' + GUN[j] + ' <small>' + fmt(d) + '</small></h3>' +
-        (g.ozel ? '<span class="mn-badge">Sağlıklı atıştırmalık günü</span>' : '') +
-        '<div class="mn-meal mn-k"><b>Kahvaltı · 09:00</b><span>' + esc(g.k) + '</span></div>' +
-        '<div class="mn-meal mn-o"><b>Öğle yemeği · 12:00</b><span>' + esc(g.o) + '</span></div>' +
-        '<div class="mn-meal mn-i"><b>İkindi · 15:30</b><span>' + esc(g.i) + '</span></div></article>';
-    }).join('');
-  };
-  var sec = 0;
-  HAFTALAR.forEach(function (w, h) {
-    var a = tarih(w.bas, 0), b = tarih(w.bas, 4);
-    if (bugun >= a && bugun <= tarih(w.bas, 6)) sec = h;
-    var btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'mn-tab'; btn.setAttribute('role', 'tab');
-    btn.textContent = a.getMonth() === b.getMonth() ? a.getDate() + '–' + fmt(b) : fmt(a) + ' – ' + fmt(b);
-    btn.addEventListener('click', function () { goster(h); });
-    tabs.appendChild(btn);
-  });
-  goster(sec);
-})();
-</script>
-
 <!-- MASAL'A ÖZEL -->
 <section id="ozel" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 0; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 40rem">
 <span style="color: #2F6F62; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px">Masal'a Özel</span>
 <h2 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: clamp(32px, 4vw, 44px); line-height: 1.15">Sağlıklı atıştırmalıklar, açık hava ve sinema günleri</h2>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px">
 <article style="background: #FFDFA3; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
 <span style="align-self: flex-start; background: #FFFFFF; color: #7A4F00; font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 999px">Haftada bir gün · Ücretsiz</span>
 <h3 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 26px">Ev yapımı sağlıklı atıştırmalıklar</h3>
@@ -2065,7 +2089,212 @@ window.MASAL_BITIS = window.MASAL_BITIS || null;
 </script>
 <script>
 (function () {
-  // KAYAN BANT: atölye programı ve etkinlik tarihleri burada; menü, Aylık Menü bölümünden otomatik gelir.
+  /* ===================================================================================
+     BU HAFTANIN MENÜSÜ: her hafta bu listeye yeni bir kayıt ekleyin (en yenisi sona).
+       bas   : haftanın PAZARTESİ günü, YYYY-AA-GG
+       gunler: Pazartesi'den Cuma'ya 5 gün; k = kahvaltı (09:00), o = öğle yemeği (12:00), i = ikindi (15:30)
+       ozel  : true yazılırsa o güne "Sağlıklı atıştırmalık günü" etiketi eklenir
+     Hangi hafta görüneceği kendiliğinden seçilir: hafta içi bu hafta, hafta sonu gelecek hafta.
+     O hafta listede yoksa en son paylaşılan menü "Son paylaşılan menü" etiketiyle gösterilir.
+     =================================================================================== */
+  var HAFTALAR = [
+    { bas: '2026-11-09', gunler: [
+      { k: 'Haşlanmış yumurta, beyaz peynir, domates, salatalık, zeytin, tam buğday ekmeği, süt', o: 'Mercimek çorbası, fırında tavuk ve sebze, bulgur pilavı, yoğurt', i: 'Mevsim meyvesi' },
+      { k: 'Sebzeli omlet, kaşar peyniri, salatalık, tam buğday ekmeği, ıhlamur', o: 'Domates çorbası, ev yapımı köfte, fırın patates, mevsim salatası', i: 'Ev yapımı havuçlu kek, süt' },
+      { k: 'Yulaf lapası (muz, tarçın), ceviz, süt', o: 'Yayla çorbası, zeytinyağlı taze fasulye, peynirli börek', i: 'Hurma topları', ozel: true },
+      { k: 'Menemen, beyaz peynir, tam buğday ekmeği, süt', o: 'Sebze çorbası, etli nohut, pirinç pilavı, cacık', i: 'Elma dilimleri, tahin' },
+      { k: 'Peynirli tost, domates, zeytin, süt', o: 'Tarhana çorbası, fırında balık köfte, sebzeli makarna', i: 'Yoğurt ve mevsim meyvesi' } ] },
+    { bas: '2026-11-16', gunler: [
+      { k: 'Haşlanmış yumurta, labne, pekmez ve tahin, salatalık, tam buğday ekmeği', o: 'Ezogelin çorbası, tavuk sote, bulgur pilavı, ayran', i: 'Mandalina' },
+      { k: 'Patatesli omlet, beyaz peynir, domates, ıhlamur', o: 'Brokoli çorbası, etli kuru fasulye, pirinç pilavı, yoğurt', i: 'Ev yapımı elmalı kurabiye, süt' },
+      { k: 'Yulaf lapası (elma, tarçın), fındık, süt', o: 'Mercimek çorbası, zeytinyağlı pırasa, peynirli pide', i: 'Kakaolu hurma topları', ozel: true },
+      { k: 'Haşlanmış yumurta, kaşar peyniri, salatalık, zeytin, süt', o: 'Domates çorbası, fırında köfte ve sebze, bulgur pilavı', i: 'Muz ve yoğurt' },
+      { k: 'Kaşarlı gözleme, domates, süt', o: 'Yayla çorbası, tavuklu sebzeli makarna, mevsim salatası', i: 'Mevsim meyvesi' } ] },
+    { bas: '2026-11-23', gunler: [
+      { k: 'Menemen, beyaz peynir, tam buğday ekmeği, süt', o: 'Şehriye çorbası, fırında tavuk baget, sebzeli pirinç pilavı, yoğurt', i: 'Armut' },
+      { k: 'Haşlanmış yumurta, labne, domates, salatalık, ıhlamur', o: 'Sebze çorbası, ev yapımı mantı, yoğurt', i: 'Ev yapımı muzlu kek, süt' },
+      { k: 'Yulaf lapası (muz, kakao), ceviz, süt', o: 'Mercimek çorbası, zeytinyağlı ıspanak, bulgur pilavı, yoğurt', i: 'Vişneli hurma topları', ozel: true },
+      { k: 'Peynirli omlet, salatalık, zeytin, tam buğday ekmeği, süt', o: 'Tarhana çorbası, etli patates yemeği, pirinç pilavı, cacık', i: 'Elma dilimleri, fıstık ezmesi' },
+      { k: 'Peynirli tost, domates, süt', o: 'Domates çorbası, fırında balık, fırın patates, mevsim salatası', i: 'Yoğurt ve mevsim meyvesi' } ] },
+    { bas: '2026-11-30', gunler: [
+      { k: 'Haşlanmış yumurta, beyaz peynir, domates, salatalık, zeytin, süt', o: 'Ezogelin çorbası, tavuk sote, bulgur pilavı, ayran', i: 'Mandalina' },
+      { k: 'Sebzeli omlet, kaşar peyniri, tam buğday ekmeği, ıhlamur', o: 'Yayla çorbası, karnıyarık (kıymalı), pirinç pilavı', i: 'Ev yapımı havuçlu kek, süt' },
+      { k: 'Yulaf lapası (elma, tarçın), fındık, süt', o: 'Mercimek çorbası, zeytinyağlı taze fasulye, peynirli börek', i: 'Muzlu hurma topları', ozel: true },
+      { k: 'Menemen, labne, tam buğday ekmeği, süt', o: 'Sebze çorbası, ev yapımı köfte, fırın patates, cacık', i: 'Muz ve yoğurt' },
+      { k: 'Kaşarlı gözleme, domates, süt', o: 'Brokoli çorbası, tavuklu sebzeli makarna, mevsim salatası', i: 'Mevsim meyvesi' } ] }
+  ];
+  window.MASAL_MENU = { haftalar: HAFTALAR };
+
+  var AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  var GUNK = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum'];
+  var GUNU = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma'];
+  var GUNLER = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+  var GUNKISA = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+  var DAY = 864e5, IST = 3 * 36e5;                       // Türkiye UTC+3 (yaz saati uygulaması yok)
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var ist = function () { return new Date(Date.now() + IST); };          // UTC alanları = İzmir duvar saati
+  var utcGun = function (d) { return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); };
+  var tarih = function (s, ek) { var p = s.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2] + (ek || 0)); };
+  var fmt = function (ms) { var d = new Date(ms); return d.getUTCDate() + ' ' + AYLAR[d.getUTCMonth()]; };
+  var esc = function (t) { var e = document.createElement('span'); e.textContent = t; return e.innerHTML; };
+  var $ = function (id) { return document.getElementById(id); };
+  var parse = function (v) {
+    var m = typeof v === 'string' && /^(\d{4})-(\d{2})-(\d{2})$/.exec(v.trim());
+    if (!m) return null;
+    var ms = Date.UTC(+m[1], +m[2] - 1, +m[3]), d = new Date(ms);
+    return d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3] ? ms : null;
+  };
+  var set = function (el, t) { if (el && el.textContent !== t) el.textContent = t; };
+
+  /* ---------------- Bu haftanın menüsü ---------------- */
+  var days = $('mb-days'), body = $('mb-body');
+  if (days && body) {
+    HAFTALAR.sort(function (a, b) { return tarih(a.bas) - tarih(b.bas); });
+    var n0 = ist(), bugun = utcGun(n0), dow0 = n0.getUTCDay();
+    var hedef = dow0 === 0 ? bugun + DAY : dow0 === 6 ? bugun + 2 * DAY : bugun - (dow0 - 1) * DAY;   // gösterilmesi gereken haftanın pazartesisi
+    var wk = -1, onceki = -1;
+    HAFTALAR.forEach(function (w, i) { var b = tarih(w.bas); if (b === hedef) wk = i; if (b < hedef) onceki = i; });
+    var hedefVar = wk >= 0;
+    if (!hedefVar) wk = onceki >= 0 ? onceki : 0;
+    var sel = dow0 >= 1 && dow0 <= 5 ? dow0 - 1 : 0;
+    var MEALS = [['k', 'Kahvaltı', '09:00', 'kah'], ['o', 'Öğle yemeği', '12:00', 'yem'], ['i', 'İkindi', '15:30', 'elma']];
+    var prev = $('mb-prev'), next = $('mb-next');
+    var etiket = function (bas) {
+      if (bas === hedef) return dow0 === 0 || dow0 === 6 ? 'Önümüzdeki haftanın menüsü' : 'Bu haftanın menüsü';
+      if (bas < hedef) return !hedefVar && bas === tarih(HAFTALAR[onceki].bas) ? 'Son paylaşılan menü' : 'Önceki haftanın menüsü';
+      return 'Sonraki haftanın menüsü';
+    };
+    var gunDoldur = function () {
+      var w = HAFTALAR[wk], bas = tarih(w.bas);
+      set($('mb-eye'), etiket(bas));
+      set($('mb-wk'), fmt(bas) + ' – ' + fmt(bas + 4 * DAY));
+      prev.disabled = wk === 0; next.disabled = wk === HAFTALAR.length - 1;
+      days.innerHTML = GUNK.map(function (g, j) {
+        var t = bas + j * DAY;
+        return '<button type="button" class="mb-d' + (t === bugun ? ' bugun' : '') + '" data-j="' + j + '" aria-pressed="' + (j === sel) + '" aria-label="' + GUNU[j] + ' ' + fmt(t) + (t === bugun ? ', bugün' : '') + '">' + g + '<small>' + new Date(t).getUTCDate() + '</small></button>';
+      }).join('');
+      menuDoldur();
+    };
+    var menuDoldur = function () {
+      var g = HAFTALAR[wk].gunler[sel];
+      body.innerHTML = (g.ozel ? '<span class="mb-badge">Sağlıklı atıştırmalık günü</span>' : '') + MEALS.map(function (m) {
+        return '<div class="mb-meal mb-' + m[0] + '"><span class="mb-ic"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#h-' + m[3] + '"/></svg></span><div class="mb-mt"><b>' + m[1] + ' · ' + m[2] + '</b><span>' + esc(g[m[0]]) + '</span></div></div>';
+      }).join('');
+    };
+    days.addEventListener('click', function (e) {
+      var b = e.target.closest('.mb-d'); if (!b) return;
+      sel = +b.dataset.j;
+      [].forEach.call(days.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      menuDoldur();
+    });
+    prev.addEventListener('click', function () { if (wk > 0) { wk--; gunDoldur(); } });
+    next.addEventListener('click', function () { if (wk < HAFTALAR.length - 1) { wk++; gunDoldur(); } });
+    gunDoldur();
+  }
+
+  /* ---------------- Günün akışı (canlı sayaç) ---------------- */
+  var card = $('gun-akisi'), list = $('gk-list');
+  if (!card || !list) return;
+  // Akış, sitedeki saatlerden: kahvaltı 09:00, öğle yemeği 12:00, ikindi 15:30, veda 17:00-18:00.
+  // 10:00 ve 13:30 sınırları yaklaşıktır; yalnızca ŞİMDİ işaretinin ne zaman bir sonraki adıma kaydığını belirler, ekranda gösterilmez.
+  var ADIM = [[540, 600], [600, 720], [720, 810], [810, 1020], [1020, 1080]];                         // dakika (gece yarısından)
+  var AD = ['Kahvaltı ve günaydın', 'Öğrenme ve keşif', 'Öğle yemeği ve sakin mola', 'Grup oyunları ve spor', 'Veda'];
+  var ALT = ['Güne aynı sofrada, hep birlikte başlıyoruz.', 'Günler, saatler, temel kavramlar ve günün atölyesi.', 'Sıcak bir öğle yemeği, ardından sakin bir mola.', 'Paylaşmayı, sıra beklemeyi ve takım olmayı oynayarak öğreniyoruz.', 'Sürpriz çarkını çevirip eve dönme vakti.'];
+  var HEDEF = [[540, 'Kahvaltıya kalan'], [720, 'Öğle yemeğine kalan'], [930, 'İkindi atıştırmalığına kalan'], [1020, 'Vedaya kalan'], [1080, 'Günün bitişine kalan']];
+  var items = [].slice.call(list.children), rail = $('gk-rail'), fill = $('gk-fill'), cd = $('gk-cd');
+  var ACILIS = parse(window.MASAL_ACILIS);                 // tanımlıysa ve gelecekteyse sayaç açılışa geri sayar
+  var atolye = '', lastKey = -1, lastState = '', frac = 0, idxNow = -2;
+  var gunAtolye = function () {
+    var g = document.getElementById('hafta-grid'); if (!g) return;
+    var dow = ist().getUTCDay(), ad = GUNLER[dow];
+    [].forEach.call(g.children, function (c) {
+      var sp = c.querySelectorAll('span');
+      if (sp.length > 1 && sp[0].textContent.trim() === ad && dow >= 1 && dow <= 5) atolye = sp[1].textContent.trim();
+    });
+    var el = $('gk-atl'); if (el && atolye) el.innerHTML = ': <b>' + esc(atolye) + '</b>';
+  };
+  var okunus = function (ms) {
+    var r = Math.floor(ms / 1000), d = Math.floor(r / 86400), h = Math.floor(r % 86400 / 3600), m = Math.floor(r % 3600 / 60), p = [];
+    if (d) p.push(d + ' gün'); if (h) p.push(h + ' saat'); p.push(m + ' dakika'); return p.join(' ');
+  };
+  var sonraki = function (bugunMs) { for (var k = 1; k <= 7; k++) { var t = bugunMs + k * DAY, w = new Date(t).getUTCDay(); if (w >= 1 && w <= 5) return t + 540 * 6e4; } };
+  var layout = function () {
+    if (!rail.offsetHeight) return;
+    var c = function (i) { return items[i].offsetTop + 28; };
+    rail.style.setProperty('--tr', (c(items.length - 1) - c(0)) + 'px');
+    var h = 0;
+    if (idxNow === 99) h = c(items.length - 1) - c(0);
+    else if (idxNow >= 0) h = idxNow >= items.length - 1 ? c(items.length - 1) - c(0) : (c(idxNow) - c(0)) + frac * (c(idxNow + 1) - c(idxNow));
+    fill.style.height = Math.max(0, h) + 'px';
+  };
+  var tick = function () {
+    var n = ist(), nowMs = n.getTime(), dow = n.getUTCDay(), bugunMs = utcGun(n), dk = (nowMs - bugunMs) / 6e4, hafta = dow >= 1 && dow <= 5;
+    var state, idx = -1, tag, step, sub, label, target, html = false;
+    if (ACILIS !== null && bugunMs < ACILIS) {
+      state = 'acilis'; tag = 'AÇILIŞ'; step = 'Kapılarımız açılıyor'; sub = fmt(ACILIS) + ' ' + new Date(ACILIS).getUTCFullYear() + ' tarihinde ilk günümüz!'; label = 'Açılışa kalan'; target = ACILIS + 540 * 6e4;
+    } else if (hafta && dk < 540) {
+      state = 'once'; tag = 'BUGÜN'; step = "09:00'da başlıyoruz"; sub = ALT[0]; label = HEDEF[0][1]; target = bugunMs + 540 * 6e4;
+    } else if (hafta && dk < 1080) {
+      state = 'gun'; idx = 0; while (idx < ADIM.length - 1 && dk >= ADIM[idx][1]) idx++;
+      frac = Math.min(1, Math.max(0, (dk - ADIM[idx][0]) / (ADIM[idx][1] - ADIM[idx][0])));
+      tag = 'ŞİMDİ'; step = AD[idx]; sub = idx === 1 && atolye ? ALT[1].replace(/\.$/, '') + ': ' + atolye + '.' : ALT[idx];
+      var h = HEDEF.filter(function (x) { return x[0] > dk; })[0]; label = h[1]; target = bugunMs + h[0] * 6e4;
+    } else if (hafta) {
+      state = 'sonra'; tag = 'GÜN BİTTİ'; step = 'Bugünlük bu kadar'; sub = (dow === 5 ? 'Pazartesi' : 'Yarın') + " 09:00'da kahvaltıyla görüşürüz."; label = dow === 5 ? 'Pazartesi kahvaltısına kalan' : 'Yarın kahvaltıya kalan'; target = sonraki(bugunMs);
+    } else if (dow === 6) {
+      state = 'cmt'; tag = 'CUMARTESİ'; step = 'Cumartesi buluşmaları'; sub = 'Bazı cumartesiler açık hava buluşması yapıyoruz: <a href="#etkinlikler">etkinlik takvimi</a>.'; html = true; label = 'Pazartesi kahvaltısına kalan'; target = sonraki(bugunMs);
+    } else {
+      state = 'paz'; tag = 'PAZAR'; step = 'Bugün kapalıyız'; sub = 'Yarın görüşmek üzere!'; label = 'Yarın kahvaltıya kalan'; target = sonraki(bugunMs);
+    }
+    set($('gk-saat'), pad(n.getUTCHours()) + ':' + pad(n.getUTCMinutes()));
+    set($('gk-gun'), GUNKISA[dow] + ' · İzmir saati');
+    if (state !== lastState || state === 'gun') {
+      set($('gk-tag'), tag); set($('gk-step'), step); set($('gk-cdl'), label);
+      var se = $('gk-sub'); if (html) { if (state !== lastState) se.innerHTML = sub; } else set(se, sub);
+    }
+    var done = state === 'sonra' ? 99 : idx;
+    items.forEach(function (li, i) {
+      var on = state === 'gun' && i === idx, dn = state === 'sonra' || (state === 'gun' && i < idx);
+      if (li.classList.contains('on') !== on) li.classList.toggle('on', on);
+      var bt = li.firstElementChild, ex = String(on || li.classList.contains('open'));
+      if (bt.getAttribute('aria-expanded') !== ex) bt.setAttribute('aria-expanded', ex);
+      if (li.classList.contains('done') !== dn) li.classList.toggle('done', dn);
+    });
+    var cur = state === 'sonra' ? 99 : (state === 'gun' ? idx : -1);
+    if (state !== lastState || cur !== idxNow || state === 'gun') { idxNow = cur; layout(); }
+    lastState = state;
+    var rem = Math.max(0, target - nowMs), r = Math.floor(rem / 1000), d = Math.floor(r / 86400);
+    var tg = $('gk-tg'), cg = $('gk-cg'); tg.hidden = cg.hidden = d === 0;
+    set($('gk-d'), String(d)); set($('gk-h'), pad(Math.floor(r % 86400 / 3600))); set($('gk-m'), pad(Math.floor(r % 3600 / 60))); set($('gk-s'), pad(r % 60));
+    var key = Math.floor(rem / 6e4);
+    if (key !== lastKey) { lastKey = key; cd.setAttribute('aria-label', label + ': ' + okunus(rem)); }
+  };
+  var timer = null;
+  var basla = function () { if (!timer) { tick(); timer = setInterval(tick, 1000); } };
+  var dur = function () { clearInterval(timer); timer = null; };
+  document.addEventListener('visibilitychange', function () { if (document.hidden) dur(); else basla(); });
+  list.addEventListener('click', function (e) {
+    var bt = e.target.closest('.gk-b'); if (!bt) return;
+    var li = bt.parentNode, o = li.classList.toggle('open');
+    bt.setAttribute('aria-expanded', String(o || li.classList.contains('on')));
+    layout();
+  });
+  var more = $('gk-more');
+  more.addEventListener('click', function () {
+    var open = card.classList.toggle('open');
+    more.setAttribute('aria-expanded', String(open)); more.textContent = open ? 'Günün akışını gizle' : 'Günün tamamını göster';
+    layout(); tick();
+  });
+  window.addEventListener('resize', layout);
+  gunAtolye();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  window.addEventListener('load', layout);
+  basla();
+})();
+</script>
+<script>
+(function () {
+  // KAYAN BANT: atölye programı ve etkinlik tarihleri burada; menü, üstteki "Bu haftanın menüsü" kartının verisinden (window.MASAL_MENU) otomatik gelir.
   var ATOLYE = { 1: '3D figür boyama', 2: 'Sulu boya atölyesi', 3: 'Sağlıklı atıştırmalık günü', 4: 'Kozalak boyama ya da uçurtma yapımı', 5: 'Masal saati', 6: 'Açık hava spor buluşması' };
   var ETKINLIK = [
     { t: '2026-11-07', ad: 'Açılış ve Tanışma Günü', not: '11:00–15:00' },
@@ -2097,7 +2326,7 @@ window.MASAL_BITIS = window.MASAL_BITIS || null;
     if (i >= 0 && i < 5) { var g = w.gunler[i]; bulundu = true;
       add('KAHVALTI', g.k, '#menu'); add('ÖĞLE YEMEĞİ', g.o, '#menu'); add('İKİNDİ', g.i, '#menu'); }
   });
-  if (!bulundu && M) add('MENÜ', M.ay + ' sitemizde', '#menu');
+  if (!bulundu && M) add('MENÜ', 'Bu haftanın menüsü sitemizde', '#menu');
   var sonraki = ETKINLIK.filter(function (e) { return tarih(e.t) > d0; });
   var spor = sonraki.filter(function (e) { return e.spor; })[0];
   if (spor && !bugunEtk.some(function (e) { return e.spor; })) add('SPOR', fmt(tarih(spor.t)) + ' ' + GUNLER[tarih(spor.t).getDay()] + ' · ' + spor.ad, '#etkinlikler');
