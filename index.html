@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Masal Çocuk Atölye Evi</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/css/tema.css">
 <meta name="description" content="Masal Çocuk Atölye Evi — Bornova Evka 3'te 3–6 yaş tam gün program, 3–18 yaş bireysel terapi ve oyun terapisi, atölyeler ve ebeveyn desteği.">
 <meta property="og:title" content="Masal Çocuk Atölye Evi">
 <meta property="og:description" content="Oyunla iyileşen, birlikte büyüyen çocuklar. Bornova, İzmir.">
@@ -75,12 +76,13 @@ a{color:#1F3A5F}a:hover{color:#0F223B}
 </span>
 </a>
 <nav aria-label="Ana menü" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; font-weight: 600; font-size: 16px">
-<a href="#hakkimizda" style="text-decoration: none">Hakkımızda</a>
+<a href="#farkimiz" style="text-decoration: none">Farkımız</a>
+<a href="#etkinlikler" style="text-decoration: none">Etkinlikler</a>
 <a href="#tanitim" style="text-decoration: none">Tanıtım Filmi</a>
+<a href="#hakkimizda" style="text-decoration: none">Hakkımızda</a>
 <a href="#ekip" style="text-decoration: none">Ekibimiz</a>
 <a href="#atolyeler" style="text-decoration: none">Atölyeler</a>
 <a href="#ani-defteri" style="text-decoration: none">Anı Defteri</a>
-<a href="#etkinlikler" style="text-decoration: none">Etkinlikler</a>
 <a href="#hizmetler" style="text-decoration: none">Hizmetler</a>
 <a href="#ilk-gun" style="text-decoration: none">İlk Gün Seti</a>
 <a href="#sss" style="text-decoration: none">SSS</a>
@@ -246,6 +248,19 @@ a{color:#1F3A5F}a:hover{color:#0F223B}
 .gk-b{cursor:default}
 }
 @media (prefers-reduced-motion:reduce){.gk-dot,.gk-li.on .gk-ic{animation:none}.gk-fill,.gk-li{transition:none}}
+/* "Ekibimizde psikolog var" şeridi: ilk ekranda farkı gösterir, #farkimiz bandına götürür */
+.hb-psk{align-self:flex-start;display:flex;align-items:center;gap:16px;max-width:100%;box-sizing:border-box;padding:9px 20px 9px 10px;border-radius:40px;background:#FFFFFF1F;border:1.5px solid #FFFFFF59;color:#FFFFFF;text-decoration:none;transition:background .2s,transform .2s}
+.hb-psk:hover{background:#FFFFFF38;color:#FFFFFF;transform:translateY(-2px)}
+.hb-psk:focus-visible{outline:3px solid #FFD27A;outline-offset:3px;color:#FFFFFF}
+.hb-psk-seal{flex:none;position:relative;width:52px;height:52px;border-radius:50%;background:#FFD27A;color:#1F3A5F;font:600 16px 'Fredoka',sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px #0F2F2840}
+.hb-psk-seal::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px dashed #FFD27A;animation:hb-psk-spin 18s linear infinite}
+.hb-psk-t{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.hb-psk-t strong{font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px}
+.hb-psk-t span{font-size:14px;color:#E6F1EE}
+.hb-psk-go{flex:none}
+@keyframes hb-psk-spin{to{transform:rotate(360deg)}}
+@media (max-width:560px){.hb-psk-t span{display:none}.hb-psk{gap:14px}}
+@media (prefers-reduced-motion:reduce){.hb-psk-seal::before{animation:none}.hb-psk{transition:none}}
 </style>
 <section id="top" style="background: #2F6F62; color: #FFFFFF; overflow: hidden">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="h-kah" viewBox="0 0 120 120"><g stroke="#1B2B3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="50" cy="95" rx="42" ry="14" fill="#fff"/><ellipse cx="50" cy="94" rx="30" ry="9" fill="none" opacity=".28"/><rect x="26" y="48" width="48" height="42" rx="15" fill="#DDA063"/><rect x="33" y="55" width="34" height="28" rx="10" fill="#F6D9A8" stroke="none"/><circle cx="50" cy="69" r="8.5" fill="#E86F4F" stroke="none"/><circle cx="46" cy="65.5" r="2.2" fill="#fff" stroke="none" opacity=".75"/><path d="M86 44h22l-3 50H89z" fill="#fff"/><path d="M87.5 63h19l-2.2 29H90z" fill="#CCDCF1" stroke="none"/><path d="M99 26L94 62" stroke="#E86F4F" stroke-width="5" fill="none"/><polygon points="20.00,19.00 22.22,24.94 28.56,25.22 23.59,29.17 25.29,35.28 20.00,31.78 14.71,35.28 16.41,29.17 11.44,25.22 17.78,24.94" fill="#FFD27A" stroke-width="2.4"/></g></symbol><symbol id="h-atl" viewBox="0 0 120 120"><g stroke="#1B2B3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M24 98L66 46" stroke="#1B2B3A" stroke-width="18" fill="none"/><path d="M24 98L66 46" stroke="#DDA063" stroke-width="12" fill="none"/><path d="M66 46L78 31" stroke="#1B2B3A" stroke-width="20" fill="none"/><path d="M66 46L78 31" stroke="#C9D3DC" stroke-width="14" fill="none"/><path d="M78 31L92 14" stroke="#1B2B3A" stroke-width="18" fill="none"/><path d="M78 31L92 14" stroke="#E86F4F" stroke-width="12" fill="none"/><circle cx="90" cy="88" r="12" fill="#4F8FD6"/><circle cx="62" cy="102" r="9" fill="#FFD27A"/><circle cx="106" cy="62" r="8" fill="#5BAE8C"/></g></symbol><symbol id="h-yem" viewBox="0 0 120 120"><g stroke="#1B2B3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="60" cy="62" r="36" fill="#fff"/><circle cx="60" cy="62" r="26" fill="none" opacity=".28"/><circle cx="50" cy="58" r="10" fill="#5BAE8C"/><circle cx="70" cy="56" r="9" fill="#F5922F"/><circle cx="59" cy="73" r="8" fill="#E86F4F"/><g fill="#fff" stroke="none" opacity=".75"><circle cx="47" cy="55" r="2"/><circle cx="67" cy="53" r="2"/><circle cx="56" cy="70" r="2"/></g><path d="M8 22v22a6 6 0 0 0 12 0V22M14 22v20M14 50v56" fill="none" stroke-width="3.4"/><path d="M116 36c0 9-4 15-8 15s-8-6-8-15 4-14 8-14 8 5 8 14zM108 51v55" fill="#CCDCF1"/></g></symbol><symbol id="h-oyun" viewBox="0 0 120 120"><g stroke="#1B2B3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><clipPath id="h-cp-oyun"><circle cx="46" cy="62" r="34"/></clipPath><g clip-path="url(#h-cp-oyun)" stroke="none"><rect x="8" y="24" width="22" height="76" fill="#E86F4F"/><rect x="30" y="24" width="22" height="76" fill="#FFD27A"/><rect x="52" y="24" width="22" height="76" fill="#4F8FD6"/><rect x="74" y="24" width="14" height="76" fill="#fff"/></g><circle cx="46" cy="62" r="34" fill="none"/><path d="M24 42c5-8 12-12 20-13" stroke="#fff" stroke-width="4" opacity=".65" fill="none"/><rect x="82" y="80" width="30" height="30" rx="5" fill="#5BAE8C"/><polygon points="97.00,86.00 99.35,91.76 105.56,92.22 100.80,96.24 102.29,102.28 97.00,99.00 91.71,102.28 93.20,96.24 88.44,92.22 94.65,91.76" fill="#fff" stroke="none"/><rect x="87" y="48" width="26" height="26" rx="5" fill="#F3A6C0" transform="rotate(8 100 61)"/><circle cx="100" cy="61" r="5.5" fill="#fff" stroke="none"/></g></symbol><symbol id="h-cark" viewBox="0 0 120 120"><g stroke="#1B2B3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M60 66L60.0 24.0A42 42 0 0 1 96.4 45.0Z" fill="#E86F4F"/><path d="M60 66L96.4 45.0A42 42 0 0 1 96.4 87.0Z" fill="#FFD27A"/><path d="M60 66L96.4 87.0A42 42 0 0 1 60.0 108.0Z" fill="#5BAE8C"/><path d="M60 66L60.0 108.0A42 42 0 0 1 23.6 87.0Z" fill="#4F8FD6"/><path d="M60 66L23.6 87.0A42 42 0 0 1 23.6 45.0Z" fill="#F3A6C0"/><path d="M60 66L23.6 45.0A42 42 0 0 1 60.0 24.0Z" fill="#F5922F"/><circle cx="74.5" cy="40.9" r="2.8" fill="#fff" stroke="none" opacity=".85"/><circle cx="89.0" cy="66.0" r="2.8" fill="#fff" stroke="none" opacity=".85"/><circle cx="74.5" cy="91.1" r="2.8" fill="#fff" stroke="none" opacity=".85"/><circle cx="45.5" cy="91.1" r="2.8" fill="#fff" stroke="none" opacity=".85"/><circle cx="31.0" cy="66.0" r="2.8" fill="#fff" stroke="none" opacity=".85"/><circle cx="45.5" cy="40.9" r="2.8" fill="#fff" stroke="none" opacity=".85"/><circle cx="60" cy="66" r="9" fill="#fff"/><polygon points="49,8 71,8 60,29" fill="#1B2B3A"/></g></symbol><symbol id="h-elma" viewBox="0 0 120 120"><g stroke="#1B2B3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M60 38c-9-11-33-9-37 13-4 24 13 52 28 52 5 0 6-3 9-3s4 3 9 3c15 0 32-28 28-52-4-22-28-24-37-13z" fill="#E86F4F"/><path d="M60 38c0-11 4-19 12-24" fill="none" stroke-width="4"/><path d="M67 26c8-11 23-9 27-3-8 9-19 9-27 3z" fill="#5BAE8C"/><path d="M34 60q4-11 13-13" stroke="#fff" stroke-width="4" opacity=".7" fill="none"/></g></symbol></defs></svg>
@@ -259,6 +274,7 @@ a{color:#1F3A5F}a:hover{color:#0F223B}
 <a href="randevu.html" style="background: #FFD27A; color: #1B2B3A; text-decoration: none; font-weight: 700; padding: 14px 28px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Ücretsiz ön görüşme randevusu al</a>
 <a href="#hizmetler" style="border: 2px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 12px 26px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Neler yapıyoruz?</a>
 </div>
+<a class="hb-psk" href="#farkimiz"><span class="hb-psk-seal" aria-hidden="true">Psk.</span><span class="hb-psk-t"><strong>Ekibimizde psikolog var</strong><span>Akşam sohbet sorusu, gelişim mektubu, resim sohbeti</span></span><svg class="hb-psk-go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
 <div class="hb-photo">
 <div class="fan" id="fan" aria-label="Evimizden kareler">
@@ -319,6 +335,563 @@ a{color:#1F3A5F}a:hover{color:#0F223B}
 
 </div>
 </section>
+
+<!-- SADECE MASAL'DA · "Masal gecesi" bandı: ekibinde psikolog olan atölye evinin farkı -->
+<section id="farkimiz" class="fk" aria-labelledby="fk-h">
+<style>
+/* "Masal gecesi" bandı — ekibinde psikolog olan atölye evinin farkı.
+   Gökyüzü renkleri tema değişkenlerinden gelir; kâğıt kartlar bilerek sabit renktir (gece gökyüzünde "ışık alan kâğıt" gibi durur). */
+.fk{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:linear-gradient(180deg,var(--gece-1) 0%,var(--gece-2) 58%,var(--gece-3) 100%)}
+.fk *{box-sizing:border-box}
+.fk::before{content:"";position:absolute;left:0;right:0;top:0;height:24px;z-index:3;pointer-events:none;background:radial-gradient(circle at 50% 0,var(--vurgu) 0 23px,transparent 24px) 0 0/48px 24px repeat-x}
+.fk-sky{position:absolute;inset:0;z-index:0;pointer-events:none}
+.fk-sky::before,.fk-sky::after{content:"";position:absolute;inset:0;background-size:640px 420px;background-repeat:repeat}
+.fk-sky::before{background-image:url(assets/img/yildiz-1.svg)}
+.fk-sky::after{background-image:url(assets/img/yildiz-2.svg);background-position:230px 140px;animation:fk-tw 5.5s ease-in-out infinite alternate}
+@keyframes fk-tw{from{opacity:.15}to{opacity:1}}
+.fk-moon{position:absolute;z-index:1;top:60px;right:max(24px,calc(50% - 570px));width:128px;height:128px;pointer-events:none;filter:drop-shadow(0 0 26px #FFE29A80)}
+.fk-hills{position:absolute;left:0;right:0;bottom:-1px;z-index:1;width:100%;height:100px;pointer-events:none;display:block}
+.fk-h1{fill:var(--gece-1)}.fk-h2{fill:var(--zemin)}
+.fk-in{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:80px 24px 104px}
+.fk-hd{display:flex;align-items:center;gap:40px;max-width:960px;margin:0 0 42px}
+.fk-hd-t{display:flex;flex-direction:column;gap:14px;min-width:0}
+.fk-eb{display:flex;align-items:center;gap:8px;color:var(--sari);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+.fk-eb svg{flex:none}
+.fk h2{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(32px,4.4vw,52px);line-height:1.12;color:#fff}
+.fk-mark{position:relative;white-space:nowrap;color:var(--sari)}
+.fk-mark::after{content:"";position:absolute;left:-1%;right:-1%;bottom:-.16em;height:.26em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='10' viewBox='0 0 28 10'%3E%3Cpath d='M0 5Q7 0 14 5T28 5' fill='none' stroke='%23FFD27A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 50%/auto 100%}
+.fk-lead{margin:0;font-size:18px;color:#C9D8EA;max-width:44rem}
+.fk-seal{flex:none;position:relative;width:160px;height:160px;filter:drop-shadow(0 10px 22px #02081880)}
+.fk-ring{position:absolute;inset:0;width:100%;height:100%;animation:fk-spin 32s linear infinite}
+.fk-seal-c{position:absolute;inset:31px;border-radius:50%;background:#FFF7E8;box-shadow:inset 0 0 0 3px #fff;display:flex;align-items:center;justify-content:center}
+.fk-seal-c img{width:80%;height:auto;display:block;margin-top:3px}
+@keyframes fk-spin{to{transform:rotate(360deg)}}
+
+.fk-grid{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 24px;align-items:start}
+.fk-card{grid-column:span 2;position:relative;display:flex;flex-direction:column;gap:14px;padding:30px 24px 24px;border-radius:26px 26px 30px 24px;background:var(--p);color:#1B2B3A;box-shadow:inset 0 2px 0 #FFFFFF59,0 20px 36px #030A1873;transform:rotate(var(--e,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.fk-card::before{content:"";position:absolute;top:-11px;left:50%;width:86px;height:25px;margin-left:-43px;background:var(--t,#FFE6A0D9);transform:rotate(-2.5deg);box-shadow:0 2px 6px #0000002e;clip-path:polygon(1% 8%,99% 0,100% 92%,2% 100%,0 50%)}
+.fk-card:hover,.fk-card:focus-within{transform:rotate(0deg) translateY(-6px);box-shadow:inset 0 2px 0 #FFFFFF59,0 28px 46px #030A188C}
+.fk-card h3{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:24px;line-height:1.2;color:#1B2B3A}
+.fk-card p{margin:0;font-size:16px;line-height:1.55;color:#3D4F5C}
+.fk-tag{align-self:flex-start;font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--tc);border:2px dashed currentColor;border-radius:10px;padding:3px 11px;background:#FFFFFF59;transform:rotate(-2deg)}
+.fk-c4{grid-column:span 2}.fk-c5{grid-column:span 4}
+.fk-card p.fk-sm{font-size:14px;line-height:1.5}
+
+.fk-phone{margin-top:auto;border:5px solid #1B2B3A;border-radius:28px;overflow:hidden;background:#EFE6DA;box-shadow:0 10px 22px #0F2F2840}
+.fk-ph-bar{display:flex;align-items:center;gap:9px;background:#24584D;color:#fff;padding:8px 12px}
+.fk-ph-bar img{flex:none;width:34px;height:34px;object-fit:contain;background:#FFF7E8;border-radius:50%;padding:3px;display:block}
+.fk-ph-bar b{font-size:15px}
+.fk-ph-chat{padding:14px 12px 16px}
+.fk-bub{position:relative;background:#DCF8C6;border-radius:14px 14px 14px 4px;padding:11px 13px 24px;font-size:15px;line-height:1.45;color:#1B2B3A;box-shadow:0 1px 1px #0000001f}
+.fk-bub time{position:absolute;right:11px;bottom:5px;font-size:11px;color:#667781}
+.fk-bub time::after{content:" ✓✓";color:#53BDEB;letter-spacing:-1px}
+
+.fk-letter{margin-top:auto;position:relative;background:#fff;border-radius:6px 6px 12px 6px;padding:15px 16px 24px;transform:rotate(1.3deg);box-shadow:0 10px 22px #3C28003d}
+.fk-lt-h{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#7A4F00;margin-bottom:6px}
+.fk-lt-b{font-size:15px;line-height:26px;color:#1B2B3A;background:repeating-linear-gradient(transparent 0 25px,#EADCB8 25px 26px)}
+.fk-lt-n{margin-top:8px;font-family:'Caveat',cursive;font-weight:600;font-size:21px;line-height:1.15;color:#7A4F00}
+.fk-wax{position:absolute;right:12px;bottom:-16px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F0836F,#C9503C 70%);color:#fff;font:600 13px 'Fredoka',sans-serif;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg);box-shadow:0 3px 8px #781E0A66,inset 0 0 0 3px #FFFFFF2e}
+
+.fk-chat{margin-top:auto;display:flex;gap:14px;align-items:center;background:#fff;border-radius:20px;padding:14px;box-shadow:0 6px 18px #0F2F2824}
+.fk-draw{flex:none;width:96px;height:auto;display:block;border-radius:10px;background:#FFFDF6;box-shadow:0 0 0 3px #fff,0 3px 10px #1f3a5f33;transform:rotate(-3deg)}
+.fk-chat b{display:block;font-size:13px;color:#1F3A5F;margin-bottom:4px}
+.fk-chat span{display:block;font-size:14px;line-height:1.45;color:#1B2B3A}
+
+.fk-steps{margin-top:auto;display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;align-items:start;background:#fff;border-radius:20px;padding:18px 10px 14px;box-shadow:0 6px 18px #0F2F2824}
+.fk-st{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700;font-size:14px;text-align:center}
+.fk-sc{position:relative;width:54px;height:54px;border-radius:50%;background:#FBE1D8;display:flex;align-items:center;justify-content:center}
+.fk-sc b{position:absolute;top:-5px;right:-5px;width:20px;height:20px;border-radius:50%;background:#B4492E;color:#fff;font:600 12px/20px 'Fredoka',sans-serif;text-align:center}
+.fk-ar{align-self:start;margin-top:25px;height:6px;background:radial-gradient(circle,#B4492E 1.6px,transparent 2.2px) 0 50%/7px 6px repeat-x}
+
+.fk-wide{flex-direction:row;align-items:center;gap:28px;padding:30px 30px 26px 24px}
+.fk-photo{flex:0 0 36%;width:36%;max-width:270px;height:auto;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:16px;border:6px solid #fff;box-shadow:0 10px 24px #00000040;transform:rotate(-2deg)}
+.fk-body{display:flex;flex-direction:column;gap:12px;min-width:0}
+.fk-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:#3D4F5C}
+.fk-list li::marker{color:#24584D}
+
+.fk-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;margin-top:38px}
+.fk-note{margin:0;font-size:14px;color:#B7C8DD;max-width:38rem}
+.fk-cta{display:flex;flex-wrap:wrap;gap:10px}
+.fk-cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;box-sizing:border-box}
+.fk-cta .y{background:#FFD27A;color:#1B2B3A}.fk-cta .y:hover{background:#FFC24D;color:#1B2B3A}
+.fk-cta .o{border:2px solid #FFFFFFB3;color:#fff}.fk-cta .o:hover{background:#FFFFFF1F;color:#fff}
+.fk-cta a:focus-visible,.fk-nav button:focus-visible,.fk-grid:focus-visible{outline:3px solid #FFD27A;outline-offset:3px}
+.fk-nav{display:none}
+
+@media (max-width:1100px){
+.fk-in{padding:76px 24px 92px}
+.fk-hd{flex-direction:column;align-items:flex-start;gap:20px;margin-bottom:30px}
+.fk-seal{width:120px;height:120px}.fk-seal-c{inset:23px}
+.fk-moon{top:48px;width:84px;height:84px;right:24px}
+.fk-grid{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:24px;margin:0 -24px;padding:20px 24px 26px;align-items:flex-start;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fk-grid::-webkit-scrollbar{display:none}
+.fk-card,.fk-c4,.fk-c5{flex:0 0 min(84vw,360px);scroll-snap-align:start;transform:rotate(calc(var(--e,0deg) * .45))}
+.fk-card:hover,.fk-card:focus-within{transform:rotate(0deg)}
+.fk-c5{flex-basis:min(88vw,420px)}
+.fk-card p{font-size:15.5px}
+.fk-wide{flex-direction:column;align-items:stretch;gap:16px;padding:30px 26px 26px}
+.fk-photo{flex:none;width:100%;max-width:none;aspect-ratio:16/10;object-position:center 45%;transform:rotate(-1deg)}
+.fk.js .fk-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:2px}
+.fk-ar2{width:46px;height:46px;border-radius:50%;border:2px solid #FFFFFF73;background:#FFFFFF14;color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px}
+.fk-ar2:disabled{opacity:.35;cursor:default}
+.fk-dots{display:flex;gap:4px}
+.fk-dots button{width:28px;height:44px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.fk-dots button::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#FFFFFF66;transition:background .2s,transform .2s}
+.fk-dots button[aria-current]::after{background:#FFD27A;transform:scale(1.4)}
+.fk-ft{margin-top:26px}
+}
+@media (max-width:560px){
+.fk-lead{font-size:17px}
+.fk-hills{height:70px}
+}
+@media (prefers-reduced-motion:reduce){.fk-ring,.fk-sky::after{animation:none}.fk-card,.fk-dots button::after{transition:none}}
+</style>
+<div class="fk-sky" aria-hidden="true"></div>
+<svg class="fk-moon" viewBox="0 0 120 120" aria-hidden="true"><path d="M62 8A52 52 0 1 0 62 112A31 52 0 1 1 62 8Z" fill="#FFE29A"/><circle cx="30" cy="40" r="4" fill="#F5D27A" opacity=".6"/><circle cx="22" cy="68" r="3" fill="#F5D27A" opacity=".6"/><circle cx="36" cy="86" r="5" fill="#F5D27A" opacity=".6"/></svg>
+<svg class="fk-hills" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path class="fk-h1" d="M0 74C150 22 330 22 520 64S880 112 1080 60S1330 22 1440 54V140H0Z"/><path class="fk-h2" d="M0 106C220 72 420 76 640 106S1060 136 1250 98S1390 86 1440 98V140H0Z"/></svg>
+<div class="fk-in">
+<div class="fk-hd">
+<div class="fk-seal" aria-hidden="true">
+<svg class="fk-ring" viewBox="0 0 200 200"><defs><path id="fk-halka" d="M100 100m-77 0a77 77 0 1 1 154 0a77 77 0 1 1-154 0"/></defs><circle cx="100" cy="100" r="98" fill="#FFD27A"/><circle cx="100" cy="100" r="91" fill="none" stroke="#1F3A5F" stroke-width="1.6" stroke-dasharray="1.5 5.5" stroke-linecap="round"/><circle cx="100" cy="100" r="58" fill="none" stroke="#1F3A5F" stroke-width="1.6" stroke-dasharray="1.5 5.5" stroke-linecap="round"/><text font-family="Fredoka,sans-serif" font-weight="700" font-size="17" fill="#1F3A5F"><textPath href="#fk-halka" textLength="478" lengthAdjust="spacing">EKİBİMİZDE PSİKOLOG VAR • MASAL • </textPath></text></svg>
+<span class="fk-seal-c"><img src="assets/img/logo-isaret.png" alt="" width="240" height="161"></span>
+</div>
+<div class="fk-hd-t">
+<span class="fk-eb"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD27A" aria-hidden="true"><path d="M12 2l2.6 6.4L21 9.3l-4.9 4.3L17.5 20 12 16.7 6.5 20l1.4-6.4L3 9.3l6.4-.9z"/></svg>Sadece Masal'da</span>
+<h2 id="fk-h">Ekibinde <span class="fk-mark">psikolog</span> olan bir atölye evinin farkı</h2>
+<p class="fk-lead">Çocuğunuzun gününü yalnızca "yedi, uyudu, oynadı" diye anlatmıyoruz. Neler hissettiğini, neyi öğrendiğini ve evde onunla nasıl bağ kurabileceğinizi de sizinle paylaşıyoruz.</p>
+</div>
+</div>
+
+<div class="fk-grid" id="fk-grid" role="region" aria-label="Masal'ın farkları">
+
+<article class="fk-card" style="--p:#E3F2EC;--tc:#24584D;--e:-1.4deg">
+<span class="fk-tag">Her akşam</span>
+<h3>Akşam sohbet sorusu</h3>
+<p>"Bugün ne yaptın?" sorusuna "hiiç" cevabı bitti. Her akşam WhatsApp'tan, o gün çocuğunuzun yaşadıklarına göre hazırlanmış tek bir soru gönderiyoruz. Siz soruyorsunuz, o anlatıyor.</p>
+<div class="fk-phone" role="img" aria-label="Örnek WhatsApp mesajı: Bugün Elif uçurtmasını kırmızıya boyadı. Akşam ona &quot;Neden kırmızıyı seçtin?&quot; diye sorun.">
+<div class="fk-ph-bar" aria-hidden="true"><img src="assets/img/logo-isaret.png" alt="" width="34" height="34"><b>Masal</b></div>
+<div class="fk-ph-chat" aria-hidden="true"><div class="fk-bub">Bugün Elif uçurtmasını kırmızıya boyadı. Akşam ona <strong>"Neden kırmızıyı seçtin?"</strong> diye sorun.<time>18:30</time></div></div>
+</div>
+</article>
+
+<article class="fk-card" style="--p:#FFF3DA;--tc:#7A4F00;--e:1deg;--t:#C9E7DCD9">
+<span class="fk-tag">Her ay</span>
+<h3>Psikologdan gelişim mektubu</h3>
+<p>Ayda bir, psikoloğumuz çocuğunuzu bir sayfada anlatıyor: duyguları, arkadaşlıkları, hareket becerileri ve bu ay evde deneyebileceğiniz iki küçük öneri.</p>
+<div class="fk-letter" role="group" aria-label="Örnek mektup">
+<div class="fk-lt-h"><span>Gelişim Mektubu</span><span>Kasım</span></div>
+<div class="fk-lt-b">Bu ay Can <strong>sırasını beklemeyi</strong> öğreniyor; grup oyunlarında arkadaşına ilk kez topu kendisi verdi.</div>
+<div class="fk-lt-n"><strong>Evde deneyin:</strong> Sofrada herkesin sırayla günün en güzel anını anlatması.</div>
+<span class="fk-wax" aria-hidden="true">Psk.</span>
+</div>
+</article>
+
+<article class="fk-card" style="--p:#E6EEF8;--tc:#1F3A5F;--e:-.8deg;--t:#F3CDD6D9">
+<span class="fk-tag">Resim atölyelerinde</span>
+<h3>Psikologla resim sohbeti</h3>
+<p>Resim atölyelerimizin ardından psikoloğumuz çocuğunuzun resmine onunla birlikte bakıyor, resmi ona anlattırıyor. Ardından resimde ve anlatımında gözlemlediklerini sizinle paylaşıyor: neye ilgi duyduğu, neler hissettiği, ailesini ve arkadaşlarını nasıl gördüğü.</p>
+<div class="fk-chat" role="group" aria-label="Örnek paylaşım">
+<svg class="fk-draw" viewBox="0 0 110 84" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round" fill="none"><g stroke="#F5922F" stroke-width="2"><path d="M55 3v3M55 31v3M42 18h-3M71 18h-3M45.5 8.5l-2-2M64.5 8.5l2-2M45.5 27.5l-2 2M64.5 27.5l2 2"/></g><circle cx="55" cy="18.5" r="10" fill="#FFC24D" stroke="#F5922F" stroke-width="2"/><circle cx="15" cy="12" r="4.5" fill="#FFC24D" stroke="#F5922F" stroke-width="1.6"/><path d="M4 71Q20 67 36 71T70 70T106 71" stroke="#5BAE8C" stroke-width="3"/><g stroke-width="2.6"><g stroke="#E8735F"><circle cx="26" cy="38" r="5.2"/><path d="M26 43.5V58M26 58l-4 11M26 58l4 11"/></g><g stroke="#4F8FD6"><circle cx="55" cy="48" r="4.4"/><path d="M55 52.5V61M55 61l-3 8M55 61l3 8"/></g><g stroke="#5BAE8C"><circle cx="84" cy="38" r="5.2"/><path d="M84 43.5V58M84 58l-4 11M84 58l4 11"/></g></g><path d="M19 54L26 48L40 55L55 55L70 55L84 48L91 54" stroke="#7A4F00" stroke-width="2" opacity=".75"/></g></svg>
+<div><b>Psikoloğumuzdan</b><span>Deniz bu hafta ailesini bahçede, el ele çizdi ve en büyük güneşi kendi başının üstüne koydu. Resmini anlatırken en çok kardeşinden söz etti.</span></div>
+</div>
+<p class="fk-sm">Resim sohbeti bir tanı aracı değil; çocuğunuzu daha iyi tanımanın ve onunla konuşmanın keyifli bir yolu.</p>
+</article>
+
+<article class="fk-card fk-c4" style="--p:#FBE1D8;--tc:#B4492E;--e:1.2deg;--t:#FFE6A0D9">
+<span class="fk-tag">Hoş geldin hediyesi</span>
+<h3>Kendi kahramanını bas</h3>
+<p>Masal'a katılan her çocuk ilk gün kendi masal kahramanını çiziyor. Biz onu 3D yazıcımızda figüre dönüştürüyoruz; çocuğunuz da ilk atölyesinde kahramanını boyayıp eve götürüyor.</p>
+<div class="fk-steps" role="group" aria-label="Üç adım">
+<div class="fk-st"><span class="fk-sc"><b>1</b><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B4492E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></span>Çiziyor</div>
+<span class="fk-ar" aria-hidden="true"></span>
+<div class="fk-st"><span class="fk-sc"><b>2</b><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B4492E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="1.5"/><path d="M6 10v9h12v-9M10 15h4M12 10v3"/></svg></span>Basıyoruz</div>
+<span class="fk-ar" aria-hidden="true"></span>
+<div class="fk-st"><span class="fk-sc"><b>3</b><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B4492E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 4l2 2-9 9-3 1 1-3z"/><path d="M4 20c2 0 3-1 3-3 0-1.1.9-2 2-2"/></svg></span>Boyuyor</div>
+</div>
+</article>
+
+<article class="fk-card fk-c5 fk-wide" style="--p:#EDEBEB;--tc:#24584D;--e:-.7deg;--t:#CCDCF1D9">
+<img src="assets/img/surpriz-cark.jpg" alt="3D yazıcıda ürettiğimiz, içi renkli toplarla dolu yeşil-turuncu sürpriz çarkı" loading="lazy" width="600" height="800" class="fk-photo">
+<div class="fk-body">
+<span class="fk-tag">Her gün sonu</span>
+<h3>Sürpriz çarkı</h3>
+<p>Kendi 3D yazıcımızda ürettiğimiz çarkımızın içi renkli toplarla dolu. Çocuklar eve giderken çarkı çeviriyor; çıkan topun içinden bir sürpriz çıkıyor:</p>
+<ul class="fk-list">
+<li><strong>Küçük bir hediye</strong> · çıkartma, mini figür, boyama kartı</li>
+<li><strong>Evde ailece bir görev</strong> · "Annene bugün en çok neye güldüğünü anlat"</li>
+<li><strong>Özel bir not</strong> · öğretmeninden ona yazılmış küçük bir mesaj</li>
+</ul>
+</div>
+</article>
+
+</div>
+
+<div class="fk-nav" role="group" aria-label="Kart seçimi">
+<button type="button" class="fk-ar2" id="fk-pv" aria-label="Önceki kart">‹</button>
+<div class="fk-dots" id="fk-dots"><button type="button" aria-label="1. kart: Akşam sohbet sorusu"></button><button type="button" aria-label="2. kart: Gelişim mektubu"></button><button type="button" aria-label="3. kart: Resim sohbeti"></button><button type="button" aria-label="4. kart: Kendi kahramanını bas"></button><button type="button" aria-label="5. kart: Sürpriz çarkı"></button></div>
+<button type="button" class="fk-ar2" id="fk-nx" aria-label="Sonraki kart">›</button>
+</div>
+
+<div class="fk-ft">
+<p class="fk-note">Akşam sohbet sorusu, gelişim mektubu ve resim sohbeti tam gün ve yarım gün programımızdaki çocuklar için; paylaşımlar yalnızca o çocuğun velisine yapılır.</p>
+<div class="fk-cta"><a class="y" href="#ekip">Ekibimizle tanışın</a><a class="o" href="randevu.html">Ön görüşme için randevu alın</a></div>
+</div>
+</div>
+<script>
+(function () {
+  var g = document.getElementById('fk-grid'); if (!g) return;
+  var root = g.parentNode.parentNode, cards = g.children, dots = document.querySelectorAll('#fk-dots button'),
+      pv = document.getElementById('fk-pv'), nx = document.getElementById('fk-nx'),
+      dar = window.matchMedia('(max-width:1100px)'), az = window.matchMedia('(prefers-reduced-motion: reduce)'), raf = 0;
+  root.className += ' js';
+  var mod = function () {
+    if (dar.matches) { g.setAttribute('tabindex', '0'); g.setAttribute('aria-label', 'Masal\'ın farkları, yana kaydırarak gezebilirsiniz'); }
+    else { g.removeAttribute('tabindex'); g.setAttribute('aria-label', 'Masal\'ın farkları'); }
+  };
+  var konum = function () {
+    var en = 0, fark = 1e9, sol = g.getBoundingClientRect().left + 24;
+    for (var i = 0; i < cards.length; i++) { var d = Math.abs(cards[i].getBoundingClientRect().left - sol); if (d < fark) { fark = d; en = i; } }
+    return en;
+  };
+  var guncelle = function () {
+    raf = 0; var i = konum();
+    for (var k = 0; k < dots.length; k++) { if (k === i) dots[k].setAttribute('aria-current', 'true'); else dots[k].removeAttribute('aria-current'); }
+    pv.disabled = g.scrollLeft < 4; nx.disabled = g.scrollLeft + g.clientWidth >= g.scrollWidth - 4;
+  };
+  var git = function (i) {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    g.scrollTo({ left: cards[i].offsetLeft - 24, behavior: az.matches ? 'auto' : 'smooth' });
+  };
+  g.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(guncelle); }, { passive: true });
+  pv.addEventListener('click', function () { git(konum() - 1); });
+  nx.addEventListener('click', function () { git(konum() + 1); });
+  for (var d = 0; d < dots.length; d++) (function (n) { dots[n].addEventListener('click', function () { git(n); }); })(d);
+  if (dar.addEventListener) dar.addEventListener('change', mod); else if (dar.addListener) dar.addListener(mod);
+  mod(); guncelle();
+})();
+</script>
+</section>
+<!-- /SADECE MASAL'DA -->
+
+<!-- ETKİNLİKLER · "Bu ay Masal'da neler var?" — özel günlerle kendiliğinden yenilenir (veri: aşağıdaki betiğin başı) -->
+<div class="bm-wrap">
+<section id="etkinlikler" class="bm" aria-labelledby="bm-h">
+<style>
+.bm-wrap{max-width:1200px;margin:0 auto;padding:56px 24px 0}
+.bm-wrap *{box-sizing:border-box}
+.bm{position:relative;background:var(--krem);border:1.5px solid var(--krem-cizgi);border-radius:36px;padding:34px 36px 28px;display:flex;flex-direction:column;gap:24px;color:var(--yazi)}
+.bm [hidden]{display:none!important}
+.bm-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 28px}
+.bm-hd-t{display:flex;flex-direction:column;gap:10px;min-width:0;flex:1 1 360px}
+.bm-eb{color:var(--vurgu-y);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+.bm h2{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(30px,4vw,42px);line-height:1.15;color:var(--yazi)}
+.bm-lead{margin:0;font-size:17px;color:var(--yazi-2);max-width:40rem}
+.bm-nav{display:flex;align-items:center;gap:10px;flex:none}
+.bm-nb{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid var(--krem-cizgi2);background:var(--yuzey);color:var(--yazi);font:inherit;font-size:24px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0 0 3px;transition:background .2s,transform .15s}
+.bm-nb:hover:not(:disabled){background:var(--sari);color:#1B2B3A;transform:translateY(-1px)}
+.bm-nb:disabled{opacity:.35;cursor:default}
+.bm-nb:focus-visible,.bm-more:focus-visible,.bm-next:focus-visible{outline:3px solid var(--odak);outline-offset:3px}
+.bm-ay{min-width:9.2em;text-align:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;color:var(--yazi)}
+.bm-body{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:stretch}
+.bm-next{position:relative;appearance:none;border:0;padding:0;margin:0;font:inherit;text-align:center;cursor:pointer;display:flex;flex-direction:column;background:var(--yuzey);color:var(--yazi);border-radius:28px;overflow:hidden;box-shadow:0 14px 30px #1B2B3A26;transition:transform .2s}
+.bm-next:hover{transform:translateY(-3px) rotate(-.7deg)}
+.bm-next::before,.bm-next::after{content:"";position:absolute;top:8px;width:13px;height:13px;border-radius:50%;background:var(--krem);box-shadow:inset 0 2px 3px #0000002E;z-index:1}
+.bm-next::before{left:26%}.bm-next::after{right:26%}
+.bm-n-top{background:var(--mercan);color:#fff;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:13px;padding:14px 12px 10px}
+.bm-n-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:14px 16px 20px}
+.bm-n-no{font-family:'Fredoka',sans-serif;font-weight:700;font-size:84px;line-height:.95;color:var(--yazi)}
+.bm-n-no.uzun{font-size:50px;line-height:1.1}
+.bm-n-txt{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+.bm-n-ay{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--yazi-3)}
+.bm-n-ad{font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;line-height:1.2;color:var(--yazi)}
+.bm-liste-kap{display:flex;flex-direction:column;gap:12px;min-width:0}
+.bm-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+.bm-it{display:flex;gap:14px;align-items:flex-start;background:var(--yuzey);border-radius:24px;padding:16px 16px 16px 16px;min-width:0;animation:bm-in .35s ease both}
+.bm-it.bugun{box-shadow:0 0 0 3px var(--mercan)}
+.bm-list>.bm-it:last-child:nth-child(odd){grid-column:1/-1}
+.bm-bos{grid-column:1/-1;background:var(--yuzey);border-radius:24px;padding:22px;color:var(--yazi-2);font-size:16px}
+.bm-ic{flex:none;width:72px;height:72px;border-radius:20px;background:var(--tile,var(--p-sari-2));display:flex;align-items:center;justify-content:center}
+.bm-ic svg{width:60px;height:50px;display:block}
+.bm-tx{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.bm-r1{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}
+.bm-dt{font-size:14px;font-weight:700;color:var(--yazi-3)}
+.bm-ch{flex:none;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap;background:var(--p-nane-2);color:var(--yesil-koyu-y)}
+.bm-ch.bugun{background:var(--mercan);color:#fff}
+.bm-ch.yarin{background:var(--sari);color:#1B2B3A}
+.bm-ch.simdi{background:var(--vurgu);color:#fff}
+.bm-ch.uzak{background:var(--p-gri);color:var(--yazi-3)}
+.bm-it h3{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;line-height:1.2;color:var(--yazi);overflow-wrap:anywhere}
+.bm-it p{margin:0;color:var(--yazi-2);font-size:15px;line-height:1.45}
+.bm-meta{font-size:13.5px;font-weight:700;color:var(--yesil-koyu-y)}
+.bm-kay{font-size:13px;color:var(--yazi-3);font-style:italic}
+.bm-more{display:none;align-self:center;min-height:46px;padding:10px 22px;border-radius:999px;border:2px solid var(--vurgu);background:transparent;color:var(--vurgu-y);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.bm-more:hover{background:var(--vurgu);color:#fff}
+.bm-i-balon{--tile:var(--p-sari-2)}.bm-i-bayrak{--tile:var(--p-mavi-2)}.bm-i-misir{--tile:var(--p-mavi)}.bm-i-top{--tile:var(--p-nane)}.bm-i-kalp{--tile:var(--p-pembe)}.bm-i-kart{--tile:var(--p-sari)}
+.bm-i-kitap{--tile:var(--p-mavi-2)}.bm-i-yaprak{--tile:var(--p-nane-2)}.bm-i-pati{--tile:var(--p-pembe-2)}.bm-i-gulus{--tile:var(--p-sari)}.bm-i-ay{--tile:var(--p-mavi)}.bm-i-kumbara{--tile:var(--p-pembe-2)}.bm-i-damla{--tile:var(--p-mavi-2)}.bm-i-maske{--tile:var(--p-pembe)}.bm-i-elma{--tile:var(--p-pembe-2)}
+.bm-hafta{display:flex;flex-direction:column;gap:10px}
+.bm-hafta h3{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;color:var(--yazi)}
+#hafta-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.bm-wk{background:var(--yuzey);border-radius:16px;padding:10px 12px 12px;border-top:5px solid var(--wc);display:flex;flex-direction:column;gap:2px;min-width:0}
+.bm-wk>span:first-child{font-size:12.5px;font-weight:700;color:var(--yazi-3)}
+.bm-wk>span:last-child{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15.5px;line-height:1.2;color:var(--yazi)}
+.bm-wk.bugun{box-shadow:0 0 0 3px var(--mercan)}
+.bm-wk:nth-child(1){--wc:var(--w1)}.bm-wk:nth-child(2){--wc:var(--w2)}.bm-wk:nth-child(3){--wc:var(--w3)}.bm-wk:nth-child(4){--wc:var(--w4)}.bm-wk:nth-child(5){--wc:var(--w5)}.bm-wk:nth-child(6){--wc:var(--w6)}
+.bm-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;font-size:15px;color:var(--yazi-3)}
+.bm-ft a{font-weight:700;color:var(--vurgu-y)}
+.bm-ns{margin:0;color:var(--yazi-2)}
+@keyframes bm-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:1000px){
+  .bm-body{grid-template-columns:1fr}
+  .bm-next{flex-direction:row;align-items:stretch;text-align:left;border-radius:24px}
+  .bm-next::before,.bm-next::after{display:none}
+  .bm-n-top{writing-mode:vertical-rl;transform:rotate(180deg);padding:12px 10px;letter-spacing:.2em}
+  .bm-n-in{flex-direction:row;justify-content:flex-start;gap:16px;padding:14px 18px;text-align:left;flex-wrap:wrap}
+  .bm-n-no{font-size:56px}.bm-n-no.uzun{font-size:38px}
+  .bm-n-txt{align-items:flex-start;gap:4px;flex:1}
+  #hafta-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:700px){
+  .bm-wrap{padding-top:36px}
+  .bm{padding:24px 18px 22px;border-radius:28px;gap:20px}
+  .bm-list{grid-template-columns:1fr}
+    .bm-it{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:8px;padding:14px;align-items:center}
+  .bm-tx{display:contents}
+  .bm-ic{grid-row:1;grid-column:1;width:50px;height:50px;border-radius:15px}.bm-ic svg{width:42px;height:35px}
+  .bm-r1{grid-row:1;grid-column:2}
+  .bm-it h3,.bm-it p,.bm-meta,.bm-kay{grid-column:1/-1}
+  .bm-list:not(.acik) .bm-it:nth-child(n+3){display:none}
+  .bm-more[data-fazla]:not([data-fazla="0"]){display:inline-flex;align-items:center;justify-content:center}
+  #hafta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bm-ay{min-width:0;flex:1}
+  .bm-nav{width:100%;justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){.bm-it{animation:none}.bm-next,.bm-nb{transition:none}.bm-next:hover{transform:none}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="bms-balon" viewBox="0 0 120 100"><path d="M40 58 Q44 78 60 96 M62 50 Q60 74 60 96 M84 60 Q78 80 60 96" fill="none" stroke="#5C6B75" stroke-width="1.5"/><ellipse cx="40" cy="38" rx="15" ry="19" fill="#E8795A"/><ellipse cx="62" cy="30" rx="15" ry="19" fill="#FFC24D"/><ellipse cx="84" cy="40" rx="15" ry="19" fill="#2F6F62"/><ellipse cx="35" cy="31" rx="4" ry="6" fill="#fff" opacity=".45"/><ellipse cx="57" cy="23" rx="4" ry="6" fill="#fff" opacity=".45"/><ellipse cx="79" cy="33" rx="4" ry="6" fill="#fff" opacity=".45"/><polygon points="100,9 101.2,12.4 104.8,12.5 101.9,14.6 102.9,18 100,16 97.1,18 98.1,14.6 95.2,12.5 98.8,12.4" fill="#FFC24D"/><polygon points="18,14 18.9,16.7 21.8,16.8 19.5,18.5 20.4,21.2 18,19.6 15.6,21.2 16.5,18.5 14.2,16.8 17.1,16.7" fill="#E8795A"/></symbol>
+<symbol id="bms-bayrak" viewBox="0 0 120 100"><line x1="30" y1="8" x2="30" y2="96" stroke="#5C6B75" stroke-width="4" stroke-linecap="round"/><rect x="32" y="12" width="66" height="44" fill="#C8102E"/><circle cx="54" cy="34" r="12.5" fill="#fff"/><circle cx="57.5" cy="34" r="10" fill="#C8102E"/><polygon points="78.2,34 74,35.5 73.9,39.9 71.2,36.4 67,37.6 69.5,34 67,30.4 71.2,31.6 73.9,28.1 74,32.5" fill="#fff"/></symbol>
+<symbol id="bms-misir" viewBox="0 0 120 100"><circle cx="44" cy="30" r="10" fill="#FFF3DA"/><circle cx="58" cy="22" r="11" fill="#FFF3DA"/><circle cx="73" cy="28" r="10" fill="#FFF3DA"/><circle cx="52" cy="36" r="9" fill="#FFE6A8"/><circle cx="66" cy="36" r="9" fill="#FFE6A8"/><polygon points="36,38 84,38 78,94 42,94" fill="#fff"/><polygon points="36,38 46,38 49,94 42,94" fill="#C8102E"/><polygon points="55,38 65,38 64,94 56,94" fill="#C8102E"/><polygon points="74,38 84,38 78,94 71,94" fill="#C8102E"/><polygon points="100,14 101.9,19.4 107.6,19.5 103,23 104.7,28.5 100,25.2 95.3,28.5 97,23 92.4,19.5 98.1,19.4" fill="#FFC24D"/></symbol>
+<symbol id="bms-top" viewBox="0 0 120 100"><path d="M8 86 Q60 74 112 86 L112 96 L8 96 Z" fill="#2F6F62"/><circle cx="60" cy="50" r="26" fill="#fff" stroke="#1B2B3A" stroke-width="3"/><polygon points="60,40 69.5,47 66,58 54,58 50.5,47" fill="#1B2B3A"/><path d="M60 40 L60 25 M69.5 47 L84 42 M66 58 L75 71 M54 58 L45 71 M50.5 47 L36 42" stroke="#1B2B3A" stroke-width="2.5" fill="none"/><circle cx="96" cy="20" r="9" fill="#FFC24D"/></symbol>
+<symbol id="bms-kalp" viewBox="0 0 120 100"><path d="M60 22 c-4-7-15-6-15 2 0 7 15 15 15 15 s15-8 15-15 c0-8-11-9-15-2z" fill="#E8795A"/><path d="M30 70 L48 66 M48 66 L72 66 M72 66 L90 70" stroke="#5C6B75" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="30" cy="54" r="8" fill="#F2C9A5"/><rect x="22" y="63" width="16" height="26" rx="7" fill="#2F6F62"/><circle cx="60" cy="52" r="9" fill="#D9A47C"/><rect x="51" y="62" width="18" height="28" rx="8" fill="#FFC24D"/><circle cx="90" cy="54" r="8" fill="#F2C9A5"/><rect x="82" y="63" width="16" height="26" rx="7" fill="#1F3A5F"/></symbol>
+<symbol id="bms-kart" viewBox="0 0 120 100"><rect x="18" y="26" width="64" height="48" rx="4" fill="#fff" stroke="#1F3A5F" stroke-width="3"/><path d="M18 30 L50 54 L82 30" fill="none" stroke="#1F3A5F" stroke-width="3" stroke-linejoin="round"/><path d="M50 62 c-2.5-4.5-9-4-9 1 0 4.5 9 9 9 9 s9-4.5 9-9 c0-5-6.5-5.5-9-1z" fill="#E8795A"/><g transform="rotate(-35 92 52)"><rect x="86" y="20" width="12" height="52" fill="#FFC24D"/><rect x="86" y="20" width="12" height="7" fill="#E8795A"/><polygon points="86,72 98,72 92,84" fill="#F2C9A5"/><polygon points="90,79 94,79 92,84" fill="#1B2B3A"/></g></symbol>
+<symbol id="bms-kitap" viewBox="0 0 120 100"><path d="M60 30 C48 22 30 22 14 28 V80 C30 74 48 74 60 82 Z" fill="#fff" stroke="#1F3A5F" stroke-width="3" stroke-linejoin="round"/><path d="M60 30 C72 22 90 22 106 28 V80 C90 74 72 74 60 82 Z" fill="#FFF3DA" stroke="#1F3A5F" stroke-width="3" stroke-linejoin="round"/><path d="M60 30 V82" stroke="#1F3A5F" stroke-width="3"/><path d="M24 40 C32 38 42 38 50 41 M24 50 C32 48 42 48 50 51 M24 60 C32 58 42 58 50 61" stroke="#E8795A" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M70 41 C78 38 88 38 96 40 M70 51 C78 48 88 48 96 50" stroke="#2F6F62" stroke-width="2.5" stroke-linecap="round" fill="none"/><polygon points="98,8 99.9,13.4 105.6,13.5 101,17 102.7,22.5 98,19.2 93.3,22.5 95,17 90.4,13.5 96.1,13.4" fill="#FFC24D"/></symbol>
+<symbol id="bms-yaprak" viewBox="0 0 120 100"><path d="M22 88 Q60 74 98 88 L98 98 L22 98 Z" fill="#8A5A3C"/><path d="M60 86 V50" stroke="#2F6F62" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M60 58 C42 58 30 46 28 30 C46 30 58 40 60 58 Z" fill="#6FB58F"/><path d="M60 48 C76 48 88 36 90 20 C74 20 62 30 60 48 Z" fill="#2F6F62"/><circle cx="98" cy="18" r="8" fill="#FFC24D"/></symbol>
+<symbol id="bms-pati" viewBox="0 0 120 100"><ellipse cx="60" cy="68" rx="24" ry="19" fill="#9A6A47"/><ellipse cx="30" cy="46" rx="9" ry="12" fill="#9A6A47" transform="rotate(-22 30 46)"/><ellipse cx="49" cy="30" rx="9" ry="12.5" fill="#9A6A47" transform="rotate(-7 49 30)"/><ellipse cx="71" cy="30" rx="9" ry="12.5" fill="#9A6A47" transform="rotate(7 71 30)"/><ellipse cx="90" cy="46" rx="9" ry="12" fill="#9A6A47" transform="rotate(22 90 46)"/><ellipse cx="52" cy="64" rx="7" ry="4.5" fill="#fff" opacity=".28" transform="rotate(-20 52 64)"/></symbol>
+<symbol id="bms-gulus" viewBox="0 0 120 100"><circle cx="60" cy="52" r="34" fill="#FFC24D" stroke="#1B2B3A" stroke-width="3"/><circle cx="48" cy="44" r="4.5" fill="#1B2B3A"/><circle cx="72" cy="44" r="4.5" fill="#1B2B3A"/><path d="M42 60 Q60 80 78 60" stroke="#1B2B3A" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="37" cy="58" rx="6" ry="4" fill="#E8795A" opacity=".5"/><ellipse cx="83" cy="58" rx="6" ry="4" fill="#E8795A" opacity=".5"/></symbol>
+<symbol id="bms-ay" viewBox="0 0 120 100"><path d="M74 14 A38 38 0 1 0 100 76 A31 31 0 1 1 74 14 Z" fill="#FFD27A" stroke="#1F3A5F" stroke-width="3" stroke-linejoin="round"/><polygon points="96,20 97.9,25.4 103.6,25.5 99,29 100.7,34.5 96,31.2 91.3,34.5 93,29 88.4,25.5 94.1,25.4" fill="#1F3A5F"/><polygon points="106,52 107.2,55.4 110.8,55.5 107.9,57.6 108.9,61 106,59 103.1,61 104.1,57.6 101.2,55.5 104.8,55.4" fill="#E8795A"/><polygon points="22,18 23.2,21.4 26.8,21.5 23.9,23.6 24.9,27 22,25 19.1,27 20.1,23.6 17.2,21.5 20.8,21.4" fill="#1F3A5F"/></symbol>
+<symbol id="bms-kumbara" viewBox="0 0 120 100"><circle cx="62" cy="14" r="10" fill="#FFC24D" stroke="#1B2B3A" stroke-width="3"/><path d="M62 9 V19 M58 12.5 H66" stroke="#1B2B3A" stroke-width="2.5" stroke-linecap="round" fill="none"/><ellipse cx="58" cy="60" rx="35" ry="26" fill="#F3A7B6" stroke="#1B2B3A" stroke-width="3"/><ellipse cx="96" cy="62" rx="9" ry="11" fill="#F7BECA" stroke="#1B2B3A" stroke-width="3"/><circle cx="93" cy="60" r="1.8" fill="#1B2B3A"/><circle cx="99" cy="60" r="1.8" fill="#1B2B3A"/><path d="M34 42 L38 28 L50 38 Z" fill="#F3A7B6" stroke="#1B2B3A" stroke-width="3" stroke-linejoin="round"/><circle cx="78" cy="52" r="3" fill="#1B2B3A"/><path d="M50 37 Q62 33 74 37" stroke="#1B2B3A" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="40" y="82" width="10" height="13" rx="3" fill="#F3A7B6" stroke="#1B2B3A" stroke-width="3"/><rect x="68" y="82" width="10" height="13" rx="3" fill="#F3A7B6" stroke="#1B2B3A" stroke-width="3"/></symbol>
+<symbol id="bms-damla" viewBox="0 0 120 100"><path d="M58 8 C58 8 30 42 30 62 A28 28 0 0 0 86 62 C86 42 58 8 58 8 Z" fill="#8EC5F0" stroke="#1F3A5F" stroke-width="3" stroke-linejoin="round"/><path d="M44 62 A14 14 0 0 0 56 76" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"/><path d="M96 70 c0-5 6-10 6-10 s6 5 6 10 a6 6 0 0 1-12 0z" fill="#8EC5F0" stroke="#1F3A5F" stroke-width="2.5"/></symbol>
+<symbol id="bms-maske" viewBox="0 0 120 100"><path d="M10 26 Q34 16 54 26 V50 Q54 76 32 82 Q10 76 10 50 Z" fill="#FFC24D" stroke="#1B2B3A" stroke-width="3" stroke-linejoin="round"/><path d="M19 42 q5-5 10 0 M35 42 q5-5 10 0" stroke="#1B2B3A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M19 56 Q32 70 45 56" stroke="#1B2B3A" stroke-width="3.5" fill="none" stroke-linecap="round"/><g transform="translate(40 8)"><path d="M10 26 Q34 16 54 26 V50 Q54 76 32 82 Q10 76 10 50 Z" fill="#8EC5F0" stroke="#1B2B3A" stroke-width="3" stroke-linejoin="round"/><path d="M19 44 q5 5 10 0 M35 44 q5 5 10 0" stroke="#1B2B3A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M19 66 Q32 54 45 66" stroke="#1B2B3A" stroke-width="3.5" fill="none" stroke-linecap="round"/></g></symbol>
+<symbol id="bms-elma" viewBox="0 0 120 100"><path d="M60 34 C42 26 22 38 26 62 C29 82 46 94 60 88 C74 94 91 82 94 62 C98 38 78 26 60 34 Z" fill="#E8735F" stroke="#1B2B3A" stroke-width="3" stroke-linejoin="round"/><path d="M60 34 C60 24 62 18 68 12" stroke="#1B2B3A" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M66 22 C76 12 88 14 90 20 C82 28 72 28 66 22 Z" fill="#2F6F62" stroke="#1B2B3A" stroke-width="3" stroke-linejoin="round"/><ellipse cx="40" cy="54" rx="5" ry="10" fill="#fff" opacity=".35" transform="rotate(18 40 54)"/></symbol>
+</defs>
+</svg>
+<div class="bm-hd">
+<div class="bm-hd-t">
+<span class="bm-eb">Etkinlik takvimi</span>
+<h2 id="bm-h">Bu ay Masal'da neler var?</h2>
+<p class="bm-lead">Özel günleri atölyemize taşıyoruz: bayramlar, farkındalık günleri ve Masal'a özel buluşmalar.</p>
+</div>
+<div class="bm-nav" role="group" aria-label="Ay seçimi">
+<button type="button" class="bm-nb" id="bm-prev" aria-label="Önceki ay">‹</button>
+<span class="bm-ay" id="bm-ay" aria-live="polite">Bu ay</span>
+<button type="button" class="bm-nb" id="bm-nextay" aria-label="Sonraki ay">›</button>
+</div>
+</div>
+
+<div class="bm-body">
+<button type="button" class="bm-next" id="bm-sira" hidden></button>
+<div class="bm-liste-kap">
+<ol class="bm-list" id="bm-list"></ol>
+<button type="button" class="bm-more" id="bm-more" data-fazla="0" aria-controls="bm-list" aria-expanded="false">Tüm ayı göster</button>
+</div>
+</div>
+
+<div class="bm-hafta">
+<h3>Her hafta</h3>
+<div id="hafta-grid">
+<div class="bm-wk"><span>Pazartesi</span><span>3D Figür Boyama</span></div>
+<div class="bm-wk"><span>Salı</span><span>Sulu Boya Atölyesi</span></div>
+<div class="bm-wk"><span>Çarşamba</span><span>Sağlıklı Atıştırmalık Günü</span></div>
+<div class="bm-wk"><span>Perşembe</span><span>Kozalak Boyama / Uçurtma Yapımı</span></div>
+<div class="bm-wk"><span>Cuma</span><span>Masal Saati</span></div>
+<div class="bm-wk"><span>Cumartesi</span><span>Açık Hava Spor Buluşması</span></div>
+</div>
+<div class="cal-box" id="cal-box" hidden>
+<button type="button" class="cal-btn" id="cal-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg>Haftalık programı takvime ekle</button>
+<label class="cal-chk"><input type="checkbox" id="cal-hat"> Önceki akşam hatırlat</label>
+<p class="cal-note" id="cal-note" aria-live="polite"></p>
+</div>
+</div>
+
+<div class="bm-ft"><span>Program değişikliklerini WhatsApp ve <a href="https://www.instagram.com/masalcocukatolye/" target="_blank" rel="noopener">Instagram</a> üzerinden duyuruyoruz.</span><a href="randevu.html">Tanışmak için randevu alın →</a></div>
+<noscript><p class="bm-ns">Takvimi görmek için tarayıcınızda JavaScript açık olmalı. Güncel program için bize WhatsApp'tan yazabilirsiniz.</p></noscript>
+<script>
+(function () {
+  /* ═════════ BU DOSYADA YALNIZCA İKİ LİSTE ELLE DÜZENLENİR ═════════ */
+
+  /* 1) MASAL'IN KENDİ ETKİNLİKLERİ — duyurdukça yeni satır ekleyin (geçmiş tarihleri silmeniz gerekmez).
+        t: 'YYYY-AA-GG'   ad: başlık   metin: bir iki cümle   not: kısa not (saat, "ücretsiz" vb.)
+        ic: balon | bayrak | misir | top | kalp | kart | kitap | yaprak | pati | gulus | ay | kumbara | damla | maske | elma
+        spor: true  → kayan bantta "SPOR" etiketiyle görünür.
+     Örnek:
+     { t: '2026-12-18', ad: 'Film Gecesi', metin: 'Işıkları kısıyor, yaşlarına uygun bir film izliyoruz.', not: 'Patlamış mısır bizden', ic: 'misir' }, */
+  var MASAL_ETKINLIK = [
+  ];
+
+  /* 2) ÖZEL GÜNLER — her yıl kendiliğinden tekrar eder; sitede hiçbir şeyi yenilemeniz gerekmez.
+        a: ay (1-12)   g: gün   |   n + w: "ayın n. haftasının w. günü" (w: 0 Pazar … 6 Cumartesi)
+        b: aralık bitiş günü (örn. 12–18 Aralık)   sabit: 1 → tarih kaymaz, hafta sonuna denk gelirse o yıl listede olmaz.
+        Hafta sonuna denk gelen günler otomatik olarak önceki Cuma'ya alınır ve kartta "Pazar'a denk geliyor · Cuma günü kutluyoruz" notu çıkar.
+        Bir günü kaldırmak için satırı silin ya da başına // koyun. */
+  var OZEL = [
+    { a: 1,  g: 21, ad: 'Dünya Sarılma Günü', ic: 'kalp', metin: 'Sarılmak isteyen sarılır, istemeyen el sallar: sınırlarımızı tanıyor, sevgiyi kartlarla da gösteriyoruz.', not: 'Duygu ve kart atölyesi' },
+    { a: 2,  g: 21, ad: 'Uluslararası Anadil Günü', ic: 'kitap', metin: 'Bildiğimiz tekerleme, şarkı ve masalları birbirimize öğretiyor, dilimizle oynuyoruz.', not: 'Masal saati' },
+    { a: 3,  g: 21, ad: 'Dünya Down Sendromu Günü', ic: 'kalp', metin: 'Herkes farklı, herkes özel! Renkli çoraplarımızı giyip farklılıklarımızı birlikte kutluyoruz.', not: 'Renkli çorap günü' },
+    { a: 3,  g: 22, ad: 'Dünya Su Günü', ic: 'damla', metin: 'Suyun yolculuğunu keşfediyor, sulu boyayla su resimleri yapıyoruz.', not: 'Sulu boya atölyesi' },
+    { a: 3,  g: 27, ad: 'Dünya Tiyatro Günü', ic: 'maske', metin: 'Kuklalar ve maskelerle küçük bir gösteri hazırlıyor, hep birlikte sahneye çıkıyoruz.', not: 'Sahne ve oyun' },
+    { a: 4,  g: 2,  ad: 'Dünya Otizm Farkındalık Günü', ic: 'kalp', metin: 'Herkes farklı oynar, farklı öğrenir. Birbirimizi dinlemeyi ve saygıyı konuşuyor, ortak bir resim yapıyoruz.', not: 'Ortak resim' },
+    { a: 4,  g: 2,  ad: 'Uluslararası Çocuk Kitapları Günü', ic: 'kitap', metin: 'En sevdiğimiz kitabı arkadaşlarımıza tanıtıyor, kendi kitap ayracımızı tasarlıyoruz.', not: 'Kitap ayracı tasarlama' },
+    { a: 4,  g: 22, ad: 'Dünya Yer Günü', ic: 'yaprak', metin: 'Bir tohum ekiyor, doğayı korumanın küçük yollarını konuşuyoruz.', not: 'Tohum ekme' },
+    { a: 4,  g: 23, ad: '23 Nisan Ulusal Egemenlik ve Çocuk Bayramı', ic: 'bayrak', metin: 'Bayram coşkusunu atölyemize taşıyoruz: bayrak boyuyor, şarkılar söylüyor, çocuk haklarını konuşuyoruz.', not: 'Bayram haftasında atölyede' },
+    { a: 5,  n: 1, w: 0, ad: 'Dünya Gülme Günü', ic: 'gulus', metin: 'Kahkaha oyunları oynuyor, gülünce nasıl hissettiğimizi birlikte konuşuyoruz.', not: 'Kahkaha oyunları' },
+    { a: 5,  n: 2, w: 0, ad: 'Anneler Günü', ic: 'kart', metin: 'Annelerimiz ve bizi seven herkes için kart ve küçük hediyeler hazırlıyoruz.', not: 'Kart atölyesi' },
+    { a: 5,  g: 19, ad: "Atatürk'ü Anma, Gençlik ve Spor Bayramı", ic: 'top', metin: 'Bayrak taşıyıp koşuyor, takım oyunlarıyla bayramı sporla kutluyoruz.', not: 'Bayram haftasında açık hava oyunları' },
+    { a: 6,  g: 5,  ad: 'Dünya Çevre Günü', ic: 'yaprak', metin: 'Geri dönüşüm kutularından oyuncaklar yapıyor, doğaya nasıl iyi davranırız diye konuşuyoruz.', not: 'Yap ve süsle atölyesi' },
+    { a: 6,  n: 3, w: 0, ad: 'Babalar Günü', ic: 'kart', metin: 'Babalarımız ve bizi seven herkes için kart ve küçük hediyeler hazırlıyoruz.', not: 'Kart atölyesi' },
+    { a: 7,  g: 30, ad: 'Dünya Arkadaşlık Günü', ic: 'kalp', metin: 'Arkadaşlarımıza kartlar hazırlıyor, iyi bir arkadaş olmanın yollarını konuşuyoruz.', not: 'Arkadaşlık kartı' },
+    { a: 9,  g: 21, ad: 'Uluslararası Barış Günü', ic: 'kalp', metin: 'Barış güvercinleri yapıp pencereye asıyor, "Barış bizim için ne demek?" diye konuşuyoruz.', not: 'Yap ve süsle atölyesi' },
+    { a: 10, n: 1, w: 5, ad: 'Dünya Gülümseme Günü', ic: 'gulus', metin: 'Birbirimize gülümseme kartları yapıyor, bir arkadaşımızı güldürmenin yollarını arıyoruz.', not: 'Kart atölyesi' },
+    { a: 10, g: 4,  ad: 'Dünya Hayvanları Koruma Günü', ic: 'pati', metin: 'Hayvan dostlarımızı tanıyor, onlara nasıl iyi davranabileceğimizi konuşup resim yapıyoruz.', not: 'Resim atölyesi' },
+    { a: 10, g: 10, ad: 'Dünya Ruh Sağlığı Günü', ic: 'gulus', metin: 'Psikologlarımızla "Bugün nasıl hissediyorum?" oyunu: duygu yüzleri çiziyor, duygularımıza ad veriyoruz.', not: 'Duygu atölyesi · Psikologlarla' },
+    { a: 10, g: 16, ad: 'Dünya Gıda Günü', ic: 'elma', metin: 'Renkli ve sağlıklı bir tabak hazırlıyor, sebze ve meyveleri tanıyoruz.', not: 'Sağlıklı atıştırmalık günü' },
+    { a: 10, g: 29, ad: 'Cumhuriyet Bayramı', ic: 'bayrak', metin: 'Bayrak boyuyor, Cumhuriyet şarkıları söylüyor, bayramı hep birlikte kutluyoruz.', not: 'Bayram öncesi atölyede' },
+    { a: 11, g: 10, sabit: 1, ad: "Atatürk'ü Anma Günü", ic: 'bayrak', metin: "Saat 09:05'te saygı duruşunda bulunuyor, ardından Atatürk'ün çocukluğundan hikâyeler dinleyip resim yapıyoruz.", not: '09:05 · Saygı duruşu ve resim' },
+    { a: 11, g: 13, ad: 'Dünya Nezaket Günü', ic: 'kalp', metin: 'Bir "iyilik kutusu" hazırlıyor, birbirimize yapabileceğimiz küçük iyilikleri yazıyoruz.', not: 'Kart atölyesi' },
+    { a: 11, g: 20, ad: 'Dünya Çocuk Hakları Günü', ic: 'kalp', metin: 'Çocuk haklarını masallarla anlatıyor, "En sevdiğim hakkım" resim atölyesi yapıyoruz. Velilerimizle de kısa bir sohbet buluşması.', not: 'Çocuklar ve veliler için' },
+    { a: 11, g: 24, ad: 'Öğretmenler Günü', ic: 'kart', metin: 'Çocuklarımız okul öğretmenleri için kendi elleriyle teşekkür kartları hazırlıyor.', not: 'Kart atölyesi' },
+    { a: 12, g: 3,  ad: 'Dünya Engelliler Günü', ic: 'kalp', metin: 'Herkes farklı, herkes özel. "Hepimiz birlikte oynarız" resmimizi ortak bir panoda birleştiriyoruz.', not: 'Ortak resim panosu' },
+    { a: 12, g: 10, ad: 'İnsan Hakları Günü', ic: 'kalp', metin: 'Herkesin eşit ve değerli olduğunu konuşuyor, "Herkese saygı" panomuzu hazırlıyoruz.', not: 'Resim atölyesi' },
+    { a: 12, g: 12, b: 18, ad: 'Tutum, Yatırım ve Türk Malları Haftası', ic: 'kumbara', metin: 'Kumbaramızı kendimiz yapıyor, biriktirmeyi ve israf etmemeyi oyunlarla öğreniyoruz.', not: 'Kumbara atölyesi' },
+    { a: 12, g: 21, ad: 'Yılın en uzun gecesi', ic: 'ay', metin: 'Işıkları kısıp yastıklara uzanıyor, kış gündönümüne özel masallar dinliyoruz.', not: 'Masal saati' },
+    { a: 12, g: 31, ad: 'Yeni Yıl Kutlaması', ic: 'balon', metin: '"Mutlu Yıllar" kartlarımızı hazırlıyor, yeni yıl dileklerimizi yazıp birlikte kutluyoruz.', not: 'Mutlu Yıllar kartı' }
+  ];
+
+  /* ═════════ BUNDAN SONRASI MOTOR — değiştirmeniz gerekmez ═════════ */
+  var AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  var AYTA = ["Ocak'ta", "Şubat'ta", "Mart'ta", "Nisan'da", "Mayıs'ta", "Haziran'da", "Temmuz'da", "Ağustos'ta", "Eylül'de", "Ekim'de", "Kasım'da", "Aralık'ta"];
+  var GUNLER = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+  var GUNEK = ["Pazar'a", "Pazartesi'ye", "Salı'ya", "Çarşamba'ya", "Perşembe'ye", "Cuma'ya", "Cumartesi'ye"];
+  var IKONLAR = 'balon bayrak misir top kalp kart kitap yaprak pati gulus ay kumbara damla maske elma'.split(' ');
+
+  var izm = new Date(Date.now() + 3 * 36e5);                                        // İzmir saati (UTC+3, yaz saati yok)
+  var BUGUN = new Date(izm.getUTCFullYear(), izm.getUTCMonth(), izm.getUTCDate());
+  var BUGUN_GUN = izm.getUTCDay();
+  var gunFark = function (a, b) { return Math.round((b - a) / 864e5); };
+  var tarih = function (s) { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+  var fmt = function (d) { return d.getDate() + ' ' + AYLAR[d.getMonth()]; };
+  var esc = function (t) { var e = document.createElement('span'); e.textContent = t; return e.innerHTML; };
+  var nHafta = function (Y, a, n, w) { var d = new Date(Y, a - 1, 1); return new Date(Y, a - 1, 1 + ((w - d.getDay() + 7) % 7) + (n - 1) * 7); };
+
+  var tum = [];
+  [BUGUN.getFullYear() - 1, BUGUN.getFullYear(), BUGUN.getFullYear() + 1].forEach(function (Y) {
+    OZEL.forEach(function (o) {
+      var d = o.n ? nHafta(Y, o.a, o.n, o.w) : new Date(Y, o.a - 1, o.g), b = o.b ? new Date(Y, o.a - 1, o.b) : null, gercek = null, w = d.getDay();
+      if (!b && (w === 0 || w === 6)) {
+        if (o.sabit) return;
+        gercek = d; d = new Date(Y, d.getMonth(), d.getDate() - (w === 0 ? 2 : 1));
+      }
+      tum.push({ d: d, b: b, g: gercek, ad: o.ad, ic: o.ic, metin: o.metin, not: o.not, masal: false });
+    });
+  });
+  MASAL_ETKINLIK.forEach(function (e) {
+    tum.push({ d: tarih(e.t), b: null, g: null, ad: e.ad, ic: e.ic || (e.spor ? 'top' : 'balon'), metin: e.metin || '', not: e.not || '', spor: !!e.spor, masal: true });
+  });
+  tum.sort(function (x, y) { return (x.d - y.d) || ((y.masal ? 1 : 0) - (x.masal ? 1 : 0)); });
+
+  var bitis = function (o) { return o.b || o.d; };
+  var gelecek = function (o) { return bitis(o) >= BUGUN; };
+  var etiket = function (o) {
+    if (o.b) return o.d.getMonth() === o.b.getMonth() ? o.d.getDate() + '–' + o.b.getDate() + ' ' + AYLAR[o.d.getMonth()] : fmt(o.d) + ' – ' + fmt(o.b);
+    return fmt(o.d) + ' ' + GUNLER[o.d.getDay()];
+  };
+  var durum = function (o) {
+    var f = gunFark(BUGUN, o.d);
+    if (o.b && BUGUN >= o.d && BUGUN <= o.b) return { k: 'simdi', t: 'Bu hafta' };
+    if (f === 0) return { k: 'bugun', t: 'Bugün' };
+    if (f === 1) return { k: 'yarin', t: 'Yarın' };
+    if (f <= 31) return { k: 'yakin', t: f + ' gün kaldı' };
+    return { k: 'uzak', t: Math.max(2, Math.round(f / 30)) + ' ay sonra' };
+  };
+  var ayListe = function (y, m) { return tum.filter(function (o) { return o.d.getFullYear() === y && o.d.getMonth() === m && gelecek(o); }); };
+
+  /* kayan bant ve diğer bölümler için açık arayüz */
+  window.MASAL_TAKVIM = {
+    bugun: function () { return tum.filter(function (o) { return o.d <= BUGUN && BUGUN <= bitis(o); }); },
+    yaklasan: function (n) { return tum.filter(function (o) { return o.d > BUGUN; }).slice(0, n); },
+    etiket: etiket
+  };
+
+  var elList = document.getElementById('bm-list');
+  if (!elList) return;
+  var elAy = document.getElementById('bm-ay'), elH = document.getElementById('bm-h'), elOnce = document.getElementById('bm-prev'),
+      elSonra = document.getElementById('bm-nextay'), elSira = document.getElementById('bm-sira'), elMore = document.getElementById('bm-more');
+  var cy = BUGUN.getFullYear(), cm = BUGUN.getMonth(), ay0 = cy * 12 + cm, vi = ay0;
+  var sira = tum.filter(gelecek)[0];
+  var ikon = function (ic) { return IKONLAR.indexOf(ic) < 0 ? 'balon' : ic; };
+
+  /* bu ayda hiç yaklaşan gün kalmadıysa ilk dolu aya geç */
+  for (var k = 0; k < 6; k++) { if (ayListe(Math.floor((ay0 + k) / 12), (ay0 + k) % 12).length) { vi = ay0 + k; break; } }
+
+  var ciz = function () {
+    var y = Math.floor(vi / 12), m = vi % 12, L = ayListe(y, m).filter(function (o) { return !(vi === ay0 && o === sira); });   // öne çıkan gün solda; listede tekrarlanmaz
+    elAy.textContent = AYLAR[m] + ' ' + y;
+    elH.textContent = vi === ay0 ? "Bu ay Masal'da neler var?" : AYTA[m] + " Masal'da neler var?";
+    elOnce.disabled = vi <= ay0; elSonra.disabled = vi >= ay0 + 11;
+    elList.classList.remove('acik');
+    elList.innerHTML = L.length ? L.map(function (o) {
+      var du = durum(o);
+      return '<li class="bm-it bm-i-' + ikon(o.ic) + (du.k === 'bugun' ? ' bugun' : '') + '">' +
+        '<div class="bm-ic"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#bms-' + ikon(o.ic) + '"/></svg></div>' +
+        '<div class="bm-tx"><div class="bm-r1"><span class="bm-dt">' + esc(etiket(o)) + '</span><span class="bm-ch ' + du.k + '">' + esc(du.t) + '</span></div>' +
+        '<h3>' + esc(o.ad) + '</h3>' + (o.metin ? '<p>' + esc(o.metin) + '</p>' : '') +
+        (o.not ? '<span class="bm-meta">' + esc(o.not) + '</span>' : '') +
+        (o.g ? '<span class="bm-kay">' + esc(fmt(o.g) + ' ' + GUNEK[o.g.getDay()] + ' denk geliyor · Cuma günü kutluyoruz') + '</span>' : '') +
+        '</div></li>';
+    }).join('') : '<li class="bm-bos">' + (vi === ay0 && sira && sira.d.getFullYear() * 12 + sira.d.getMonth() === ay0 ? 'Bu ayın kalan tek özel günü solda. Sonraki ayın takvimine göz atabilirsiniz.' : 'Bu ay için özel gün eklenmedi; haftalık programımız her zamanki gibi sürüyor. Güncel duyuruları WhatsApp ve Instagram üzerinden paylaşıyoruz.') + '</li>';
+    var fazla = Math.max(0, L.length - 2);
+    elMore.setAttribute('data-fazla', fazla); elMore.textContent = 'Tüm ayı göster (' + L.length + ')'; elMore.setAttribute('aria-expanded', 'false');
+  };
+
+  if (sira) {
+    var ds = durum(sira);
+    elSira.innerHTML = '<span class="bm-n-top">' + (ds.k === 'bugun' ? 'Bugün' : ds.k === 'simdi' ? 'Şu an' : 'Sıradaki') + '</span>' +
+      '<span class="bm-n-in"><b class="bm-n-no' + (sira.b ? ' uzun' : '') + '">' + (sira.b ? sira.d.getDate() + '–' + sira.b.getDate() : sira.d.getDate()) + '</b>' +
+      '<span class="bm-n-txt"><span class="bm-n-ay">' + AYLAR[sira.d.getMonth()] + (sira.b ? '' : ' · ' + GUNLER[sira.d.getDay()]) + '</span>' +
+      '<span class="bm-n-ad">' + esc(sira.ad) + '</span><span class="bm-ch ' + ds.k + '">' + esc(ds.t) + '</span></span></span>';
+    elSira.setAttribute('aria-label', 'Sıradaki özel gün: ' + sira.ad + ', ' + etiket(sira) + ', ' + ds.t + '. Takvimde göster.');
+    elSira.hidden = false;
+    elSira.addEventListener('click', function () { vi = Math.max(ay0, sira.d.getFullYear() * 12 + sira.d.getMonth()); ciz(); });
+  } else { elSira.hidden = true; elSira.parentNode.style.gridTemplateColumns = '1fr'; }
+
+  elOnce.addEventListener('click', function () { if (vi > ay0) { vi--; ciz(); } });
+  elSonra.addEventListener('click', function () { if (vi < ay0 + 11) { vi++; ciz(); } });
+  elMore.addEventListener('click', function () {
+    var a = elList.classList.toggle('acik');
+    elMore.setAttribute('aria-expanded', a ? 'true' : 'false');
+    elMore.textContent = a ? 'Daha az göster' : 'Tüm ayı göster (' + elList.children.length + ')';
+  });
+  ciz();
+
+  var grid = document.getElementById('hafta-grid');
+  if (grid && BUGUN_GUN >= 1 && BUGUN_GUN <= 6 && grid.children[BUGUN_GUN - 1]) {
+    grid.children[BUGUN_GUN - 1].classList.add('bugun'); grid.children[BUGUN_GUN - 1].setAttribute('aria-current', 'date');
+  }
+})();
+</script>
+</section>
+</div>
+<!-- /ETKİNLİKLER -->
 
 <!-- TANITIM FİLMİ -->
 <section id="tanitim" style="background: #1F3A5F; color: #FFFFFF; overflow: hidden; position: relative">
@@ -1303,144 +1876,6 @@ background:radial-gradient(circle at 50% 33%,#ffffff6e 0 28%,transparent 29%),ra
 </div>
 </div>
 
-<!-- ETKİNLİKLER -->
-<section id="etkinlikler" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 36px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 40rem">
-<span style="color: #2F6F62; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px">Etkinlik Takvimi · Kasım 2026</span>
-<h2 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: clamp(32px, 4vw, 44px); line-height: 1.15">Bu ay Masal'da neler var?</h2>
-</div>
-<a href="randevu.html" style="font-weight: 700">Tanışmak için randevu alın →</a>
-</div>
-
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 24px">Her hafta</h3>
-<div id="hafta-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
-<div style="background: #FFFFFF; border-radius: 18px; padding: 16px 18px; border-top: 6px solid #2F6F62; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 700; color: #4A5D6B">Pazartesi</span><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.25">3D Figür Boyama</span></div>
-<div style="background: #FFFFFF; border-radius: 18px; padding: 16px 18px; border-top: 6px solid #1F3A5F; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 700; color: #4A5D6B">Salı</span><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.25">Sulu Boya Atölyesi</span></div>
-<div style="background: #FFFFFF; border-radius: 18px; padding: 16px 18px; border-top: 6px solid #FFC24D; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 700; color: #4A5D6B">Çarşamba</span><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.25">Sağlıklı Atıştırmalık Günü</span></div>
-<div style="background: #FFFFFF; border-radius: 18px; padding: 16px 18px; border-top: 6px solid #E8795A; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 700; color: #4A5D6B">Perşembe</span><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.25">Kozalak Boyama / Uçurtma Yapımı</span></div>
-<div style="background: #FFFFFF; border-radius: 18px; padding: 16px 18px; border-top: 6px solid #7A2A3D; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 700; color: #4A5D6B">Cuma</span><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.25">Masal Saati</span></div>
-<div style="background: #FFFFFF; border-radius: 18px; padding: 16px 18px; border-top: 6px solid #24584D; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 700; color: #4A5D6B">Cumartesi</span><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.25">Açık Hava Spor Buluşması</span></div>
-</div>
-<div class="cal-box" id="cal-box" hidden>
-<button type="button" class="cal-btn" id="cal-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg>Haftalık programı takvime ekle</button>
-<label class="cal-chk"><input type="checkbox" id="cal-hat"> Önceki akşam hatırlat</label>
-<p class="cal-note" id="cal-note" aria-live="polite"></p>
-</div>
-</div>
-
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 24px">Bu ayın öne çıkanları</h3>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
-<article style="background: #FFFFFF; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column">
-<div style="background: #FFF3DA; height: 170px; display: flex; align-items: center; justify-content: center; position: relative">
-<svg width="150" height="125" viewBox="0 0 120 100" role="img" aria-label="Balonlar">
-<path d="M40 58 Q44 78 60 96 M62 50 Q60 74 60 96 M84 60 Q78 80 60 96" fill="none" stroke="#5C6B75" stroke-width="1.5"></path>
-<ellipse cx="40" cy="38" rx="15" ry="19" fill="#E8795A"></ellipse>
-<ellipse cx="62" cy="30" rx="15" ry="19" fill="#FFC24D"></ellipse>
-<ellipse cx="84" cy="40" rx="15" ry="19" fill="#2F6F62"></ellipse>
-<ellipse cx="35" cy="31" rx="4" ry="6" fill="#FFFFFF" opacity=".45"></ellipse>
-<ellipse cx="57" cy="23" rx="4" ry="6" fill="#FFFFFF" opacity=".45"></ellipse>
-<ellipse cx="79" cy="33" rx="4" ry="6" fill="#FFFFFF" opacity=".45"></ellipse>
-<polygon points="100.0,9.0 101.2,12.4 104.8,12.5 101.9,14.6 102.9,18.0 100.0,16.0 97.1,18.0 98.1,14.6 95.2,12.5 98.8,12.4" fill="#FFC24D"></polygon>
-<polygon points="18.0,14.0 18.9,16.7 21.8,16.8 19.5,18.5 20.4,21.2 18.0,19.6 15.6,21.2 16.5,18.5 14.2,16.8 17.1,16.7" fill="#E8795A"></polygon>
-</svg>
-<span style="position: absolute; top: 14px; left: 14px; background: #FFFFFF; color: #1B2B3A; font-weight: 700; font-size: 14px; padding: 5px 12px; border-radius: 999px">7 Kasım Cumartesi</span>
-</div>
-<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto">
-<h4 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 22px">Açılış ve Tanışma Günü</h4>
-<p style="margin: 0; color: #3D4F5C; font-size: 16px">Kapılarımızı açıyoruz! Evimizi gezin, ekibimizle tanışın; çocuklar bu arada atölyemizde ilk eserlerini yapsın.</p>
-<span style="margin-top: auto; font-size: 14px; font-weight: 700; color: #24584D">11:00–15:00 · Tüm ailelere açık</span>
-</div>
-</article>
-<article style="background: #FFFFFF; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column">
-<div style="background: #EEF1F4; height: 170px; display: flex; align-items: center; justify-content: center; position: relative">
-<svg width="150" height="125" viewBox="0 0 120 100" role="img" aria-label="Türk bayrağı">
-<line x1="30" y1="8" x2="30" y2="96" stroke="#5C6B75" stroke-width="4" stroke-linecap="round"></line>
-<rect x="32" y="12" width="66" height="44" fill="#C8102E"></rect>
-<circle cx="54" cy="34" r="12.5" fill="#FFFFFF"></circle>
-<circle cx="57.5" cy="34" r="10" fill="#C8102E"></circle>
-<polygon points="78.2,34.0 74.0,35.5 73.9,39.9 71.2,36.4 67.0,37.6 69.5,34.0 67.0,30.4 71.2,31.6 73.9,28.1 74.0,32.5" fill="#FFFFFF"></polygon>
-</svg>
-<span style="position: absolute; top: 14px; left: 14px; background: #FFFFFF; color: #1B2B3A; font-weight: 700; font-size: 14px; padding: 5px 12px; border-radius: 999px">10 Kasım Salı</span>
-</div>
-<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto">
-<h4 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 22px">Atatürk'ü Anıyoruz</h4>
-<p style="margin: 0; color: #3D4F5C; font-size: 16px">Saat 09:05'te saygı duruşunda bulunuyor, ardından Atatürk'ün çocukluğundan hikâyeler dinleyip resim yapıyoruz.</p>
-<span style="margin-top: auto; font-size: 14px; font-weight: 700; color: #24584D">09:05 · Saygı duruşu ve resim atölyesi</span>
-</div>
-</article>
-<article style="background: #FFFFFF; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column">
-<div style="background: #CCDCF1; height: 170px; display: flex; align-items: center; justify-content: center; position: relative">
-<svg width="150" height="125" viewBox="0 0 120 100" role="img" aria-label="Patlamış mısır kovası">
-<circle cx="44" cy="30" r="10" fill="#FFF3DA"></circle><circle cx="58" cy="22" r="11" fill="#FFF3DA"></circle><circle cx="73" cy="28" r="10" fill="#FFF3DA"></circle><circle cx="52" cy="36" r="9" fill="#FFE6A8"></circle><circle cx="66" cy="36" r="9" fill="#FFE6A8"></circle>
-<polygon points="36,38 84,38 78,94 42,94" fill="#FFFFFF"></polygon>
-<polygon points="36,38 46,38 49,94 42,94" fill="#C8102E"></polygon><polygon points="55,38 65,38 64,94 56,94" fill="#C8102E"></polygon><polygon points="74,38 84,38 78,94 71,94" fill="#C8102E"></polygon>
-<polygon points="100.0,14.0 101.9,19.4 107.6,19.5 103.0,23.0 104.7,28.5 100.0,25.2 95.3,28.5 97.0,23.0 92.4,19.5 98.1,19.4" fill="#FFC24D"></polygon>
-</svg>
-<span style="position: absolute; top: 14px; left: 14px; background: #FFFFFF; color: #1B2B3A; font-weight: 700; font-size: 14px; padding: 5px 12px; border-radius: 999px">13 ve 27 Kasım Cuma</span>
-</div>
-<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto">
-<h4 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 22px">Film Gecesi</h4>
-<p style="margin: 0; color: #3D4F5C; font-size: 16px">Işıkları kısıyor, yaşlarına uygun bir film izliyoruz. Yanında patlamış mısır ve ev yapımı atıştırmalıklar.</p>
-<span style="margin-top: auto; font-size: 14px; font-weight: 700; color: #24584D">Öğleden sonra · Patlamış mısır bizden</span>
-</div>
-</article>
-<article style="background: #FFFFFF; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column">
-<div style="background: #CFE6DE; height: 170px; display: flex; align-items: center; justify-content: center; position: relative">
-<svg width="150" height="125" viewBox="0 0 120 100" role="img" aria-label="Top ve çimen">
-<path d="M8 86 Q60 74 112 86 L112 96 L8 96 Z" fill="#2F6F62"></path>
-<circle cx="60" cy="50" r="26" fill="#FFFFFF" stroke="#1B2B3A" stroke-width="3"></circle>
-<polygon points="60,40 69.5,47 66,58 54,58 50.5,47" fill="#1B2B3A"></polygon>
-<path d="M60 40 L60 25 M69.5 47 L84 42 M66 58 L75 71 M54 58 L45 71 M50.5 47 L36 42" stroke="#1B2B3A" stroke-width="2.5"></path>
-<circle cx="96" cy="20" r="9" fill="#FFC24D"></circle>
-</svg>
-<span style="position: absolute; top: 14px; left: 14px; background: #FFFFFF; color: #1B2B3A; font-weight: 700; font-size: 14px; padding: 5px 12px; border-radius: 999px">14 ve 28 Kasım Cumartesi</span>
-</div>
-<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto">
-<h4 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 22px">Açık Hava Spor Buluşması</h4>
-<p style="margin: 0; color: #3D4F5C; font-size: 16px">Parkta takım oyunları ve küçük yarışmalar. Masal'ın çocukları bir veya iki arkadaşını getirebilir.</p>
-<span style="margin-top: auto; font-size: 14px; font-weight: 700; color: #24584D">Ücretsiz · Veliler katılabilir</span>
-</div>
-</article>
-<article style="background: #FFFFFF; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column">
-<div style="background: #F3CDD6; height: 170px; display: flex; align-items: center; justify-content: center; position: relative">
-<svg width="150" height="125" viewBox="0 0 120 100" role="img" aria-label="El ele tutuşan çocuklar">
-<path d="M60 22 c-4-7-15-6-15 2 0 7 15 15 15 15 s15-8 15-15 c0-8-11-9-15-2z" fill="#E8795A"></path>
-<path d="M30 70 L48 66 M48 66 L72 66 M72 66 L90 70" stroke="#5C6B75" stroke-width="3" stroke-linecap="round"></path>
-<circle cx="30" cy="54" r="8" fill="#F2C9A5"></circle><rect x="22" y="63" width="16" height="26" rx="7" fill="#2F6F62"></rect>
-<circle cx="60" cy="52" r="9" fill="#D9A47C"></circle><rect x="51" y="62" width="18" height="28" rx="8" fill="#FFC24D"></rect>
-<circle cx="90" cy="54" r="8" fill="#F2C9A5"></circle><rect x="82" y="63" width="16" height="26" rx="7" fill="#1F3A5F"></rect>
-</svg>
-<span style="position: absolute; top: 14px; left: 14px; background: #FFFFFF; color: #1B2B3A; font-weight: 700; font-size: 14px; padding: 5px 12px; border-radius: 999px">20 Kasım Cuma</span>
-</div>
-<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto">
-<h4 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 22px">Dünya Çocuk Hakları Günü</h4>
-<p style="margin: 0; color: #3D4F5C; font-size: 16px">Çocuk haklarını masallarla anlatıyor, "En sevdiğim hakkım" resim atölyesi yapıyoruz. Velilerimizle de kısa bir sohbet buluşması.</p>
-<span style="margin-top: auto; font-size: 14px; font-weight: 700; color: #24584D">Çocuklar ve veliler için</span>
-</div>
-</article>
-<article style="background: #FFFFFF; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column">
-<div style="background: #FFDFA3; height: 170px; display: flex; align-items: center; justify-content: center; position: relative">
-<svg width="150" height="125" viewBox="0 0 120 100" role="img" aria-label="Kart ve kalem">
-<rect x="18" y="26" width="64" height="48" rx="4" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="3"></rect>
-<path d="M18 30 L50 54 L82 30" fill="none" stroke="#1F3A5F" stroke-width="3" stroke-linejoin="round"></path>
-<path d="M50 62 c-2.5-4.5-9-4-9 1 0 4.5 9 9 9 9 s9-4.5 9-9 c0-5-6.5-5.5-9-1z" fill="#E8795A"></path>
-<g transform="rotate(-35 92 52)"><rect x="86" y="20" width="12" height="52" fill="#FFC24D"></rect><rect x="86" y="20" width="12" height="7" fill="#E8795A"></rect><polygon points="86,72 98,72 92,84" fill="#F2C9A5"></polygon><polygon points="90,79 94,79 92,84" fill="#1B2B3A"></polygon></g>
-</svg>
-<span style="position: absolute; top: 14px; left: 14px; background: #FFFFFF; color: #1B2B3A; font-weight: 700; font-size: 14px; padding: 5px 12px; border-radius: 999px">24 Kasım Salı</span>
-</div>
-<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto">
-<h4 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 22px">Öğretmenler Günü</h4>
-<p style="margin: 0; color: #3D4F5C; font-size: 16px">Çocuklarımız okul öğretmenleri için kendi elleriyle teşekkür kartları hazırlıyor.</p>
-<span style="margin-top: auto; font-size: 14px; font-weight: 700; color: #24584D">Kart atölyesi</span>
-</div>
-</article>
-</div>
-</div>
-<p style="margin: 0; color: #4A5D6B; font-size: 15px">Program değişikliklerini WhatsApp ve <a href="https://www.instagram.com/masalcocukatolye/" target="_blank" rel="noopener">Instagram</a> üzerinden duyuruyoruz.</p>
-</section>
 <style>
 .cal-box[hidden]{display:none}
 .cal-box{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:#fff;border-radius:18px;padding:14px 18px;border:2px dashed #2F6F6266}
@@ -1541,97 +1976,6 @@ window.MASAL_BITIS = window.MASAL_BITIS || null;
   box.hidden = false;
 })();
 </script>
-
-<!-- SADECE MASAL'DA -->
-<section id="farkimiz" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-direction: column; gap: 32px">
-<style>
-#farkimiz .fk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
-#farkimiz .fk-card{border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
-#farkimiz .fk-no{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
-#farkimiz h3{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:25px;line-height:1.2}
-#farkimiz p{margin:0;color:#3D4F5C}
-#farkimiz .fk-demo{margin-top:auto;background:#FFFFFF;border-radius:20px;padding:16px;box-shadow:0 6px 18px #0F2F2814}
-#farkimiz .fk-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:14px;font-weight:700;color:#1B2B3A}
-#farkimiz .fk-steps svg{display:block;margin:0 auto 6px}
-#farkimiz .fk-grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
-@media (max-width:900px){#farkimiz .fk-grid2{grid-template-columns:1fr}}
-#farkimiz .fk-wide{flex-direction:row;align-items:center;gap:28px;padding:20px 28px 20px 20px}
-@media (max-width:640px){#farkimiz .fk-wide{flex-direction:column;align-items:stretch;padding:20px}}
-#farkimiz .fk-photo{flex:0 0 42%;width:42%;max-width:300px;aspect-ratio:3/4;object-fit:cover;border-radius:22px;display:block}
-@media (max-width:640px){#farkimiz .fk-photo{flex:none;width:100%;max-width:none;aspect-ratio:1/1;object-position:center 45%}}
-#farkimiz .fk-body{display:flex;flex-direction:column;gap:12px;min-width:0}
-#farkimiz .fk-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:#3D4F5C}
-</style>
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 46rem">
-<span style="color: #2F6F62; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px">Sadece Masal'da</span>
-<h2 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: clamp(32px, 4vw, 44px); line-height: 1.15">Ekibinde psikolog olan bir atölye evinin farkı</h2>
-<p style="margin: 0; font-size: 18px; color: #3D4F5C">Çocuğunuzun gününü yalnızca "yedi, uyudu, oynadı" diye anlatmıyoruz. Neler hissettiğini, neyi öğrendiğini ve evde onunla nasıl bağ kurabileceğinizi de sizinle paylaşıyoruz.</p>
-</div>
-<div class="fk-grid">
-
-<article class="fk-card" style="background:#E3F2EC">
-<span class="fk-no" style="color:#24584D">Her akşam</span>
-<h3>Akşam sohbet sorusu</h3>
-<p>"Bugün ne yaptın?" sorusuna "hiiç" cevabı bitti. Her akşam WhatsApp'tan, o gün çocuğunuzun yaşadıklarına göre hazırlanmış tek bir soru gönderiyoruz. Siz soruyorsunuz, o anlatıyor.</p>
-<div class="fk-demo" aria-label="Örnek mesaj">
-<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><img src="assets/img/logo-isaret.png" alt="" width="42" height="28" style="display:block"><span style="font-weight:700;font-size:14px">Masal · 18:30</span></div>
-<div style="background:#DCF8C6;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:15px;color:#1B2B3A">Bugün Elif uçurtmasını kırmızıya boyadı. Akşam ona <strong>"Neden kırmızıyı seçtin?"</strong> diye sorun.</div>
-</div>
-</article>
-
-<article class="fk-card" style="background:#FFF3DA">
-<span class="fk-no" style="color:#7A4F00">Her ay</span>
-<h3>Psikologdan gelişim mektubu</h3>
-<p>Ayda bir, psikoloğumuz çocuğunuzu bir sayfada anlatıyor: duyguları, arkadaşlıkları, hareket becerileri ve bu ay evde deneyebileceğiniz iki küçük öneri.</p>
-<div class="fk-demo" aria-label="Örnek mektup">
-<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#7A4F00;margin-bottom:8px"><span>Gelişim Mektubu</span><span>Kasım</span></div>
-<div style="font-size:15px;color:#1B2B3A;line-height:1.5">Bu ay Can <strong>sırasını beklemeyi</strong> öğreniyor; grup oyunlarında arkadaşına ilk kez topu kendisi verdi.</div>
-<div style="margin-top:10px;font-size:14px;color:#3D4F5C"><strong style="color:#7A4F00">Evde deneyin:</strong> Sofrada herkesin sırayla günün en güzel anını anlatması.</div>
-</div>
-</article>
-
-<article class="fk-card" style="background:#FBE1D8">
-<span class="fk-no" style="color:#B4492E">Hoş geldin hediyesi</span>
-<h3>Kendi kahramanını bas</h3>
-<p>Masal'a katılan her çocuk ilk gün kendi masal kahramanını çiziyor. Biz onu 3D yazıcımızda figüre dönüştürüyoruz; çocuğunuz da ilk atölyesinde kahramanını boyayıp eve götürüyor.</p>
-<div class="fk-demo fk-steps" aria-label="Üç adım">
-<div><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#B4492E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"></path></svg>Çiziyor</div>
-<div><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#B4492E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="1.5"></rect><path d="M6 10v9h12v-9M10 15h4M12 10v3"></path></svg>Basıyoruz</div>
-<div><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#B4492E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 4l2 2-9 9-3 1 1-3z"></path><path d="M4 20c2 0 3-1 3-3 0-1.1.9-2 2-2"></path></svg>Boyuyor</div>
-</div>
-</article>
-
-</div>
-<div class="fk-grid2">
-
-<article class="fk-card fk-wide" style="background:#EDEBEB">
-<img src="assets/img/surpriz-cark.jpg" alt="3D yazıcıda ürettiğimiz, içi renkli toplarla dolu yeşil-turuncu sürpriz çarkı" loading="lazy" class="fk-photo">
-<div class="fk-body">
-<span class="fk-no" style="color:#24584D">Her gün sonu</span>
-<h3>Sürpriz çarkı</h3>
-<p>Kendi 3D yazıcımızda ürettiğimiz çarkımızın içi renkli toplarla dolu. Çocuklar eve giderken çarkı çeviriyor; çıkan topun içinden bir sürpriz çıkıyor:</p>
-<ul class="fk-list">
-<li><strong>Küçük bir hediye</strong> · çıkartma, mini figür, boyama kartı</li>
-<li><strong>Evde ailece bir görev</strong> · "Annene bugün en çok neye güldüğünü anlat"</li>
-<li><strong>Özel bir not</strong> · öğretmeninden ona yazılmış küçük bir mesaj</li>
-</ul>
-</div>
-</article>
-
-<article class="fk-card" style="background:#E6EEF8">
-<span class="fk-no" style="color:#1F3A5F">Resim atölyelerinde</span>
-<h3>Psikologla resim sohbeti</h3>
-<p>Resim atölyelerimizin ardından psikoloğumuz çocuğunuzun resmine onunla birlikte bakıyor, resmi ona anlattırıyor. Ardından resimde ve anlatımında gözlemlediklerini sizinle paylaşıyor: neye ilgi duyduğu, neler hissettiği, ailesini ve arkadaşlarını nasıl gördüğü.</p>
-<div class="fk-demo" aria-label="Örnek paylaşım">
-<div style="font-size:13px;font-weight:700;color:#1F3A5F;margin-bottom:8px">Psikoloğumuzdan</div>
-<div style="font-size:15px;color:#1B2B3A;line-height:1.5">Deniz bu hafta ailesini bahçede, el ele çizdi ve en büyük güneşi kendi başının üstüne koydu. Resmini anlatırken en çok kardeşinden söz etti.</div>
-</div>
-<p style="font-size:14px">Resim sohbeti bir tanı aracı değil; çocuğunuzu daha iyi tanımanın ve onunla konuşmanın keyifli bir yolu.</p>
-</article>
-
-</div>
-<p style="margin:0;font-size:14px;color:#4A5D6B">Akşam sohbet sorusu, gelişim mektubu ve resim sohbeti tam gün ve yarım gün programımızdaki çocuklar için; paylaşımlar yalnızca o çocuğun velisine yapılır.</p>
-</section>
 
 <!-- GALERİ -->
 <section id="galeri" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-direction: column; gap: 32px">
@@ -2467,29 +2811,20 @@ window.MASAL_BITIS = window.MASAL_BITIS || null;
 </script>
 <script>
 (function () {
-  // KAYAN BANT: atölye programı ve etkinlik tarihleri burada; menü, üstteki "Bu haftanın menüsü" kartının verisinden (window.MASAL_MENU) otomatik gelir.
+  // KAYAN BANT: atölye programı burada; etkinlikler "Bu ay Masal'da neler var?" takviminden (window.MASAL_TAKVIM), menü üstteki "Bu haftanın menüsü" kartının verisinden (window.MASAL_MENU) otomatik gelir.
   var ATOLYE = { 1: '3D figür boyama', 2: 'Sulu boya atölyesi', 3: 'Sağlıklı atıştırmalık günü', 4: 'Kozalak boyama ya da uçurtma yapımı', 5: 'Masal saati', 6: 'Açık hava spor buluşması' };
-  var ETKINLIK = [
-    { t: '2026-11-07', ad: 'Açılış ve Tanışma Günü', not: '11:00–15:00' },
-    { t: '2026-11-10', ad: "Atatürk'ü Anıyoruz", not: '09:05 saygı duruşu' },
-    { t: '2026-11-13', ad: 'Film Gecesi', not: 'Patlamış mısır bizden' },
-    { t: '2026-11-14', ad: 'Açık Hava Spor Buluşması', not: 'Parkta takım oyunları', spor: true },
-    { t: '2026-11-20', ad: 'Dünya Çocuk Hakları Günü', not: 'Resim atölyesi' },
-    { t: '2026-11-24', ad: 'Öğretmenler Günü', not: 'Kart atölyesi' },
-    { t: '2026-11-27', ad: 'Film Gecesi', not: 'Patlamış mısır bizden' },
-    { t: '2026-11-28', ad: 'Açık Hava Spor Buluşması', not: 'Parkta takım oyunları', spor: true }
-  ];
   var AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
   var GUNLER = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
-  var d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  var izm = new Date(Date.now() + 3 * 36e5), d0 = new Date(izm.getUTCFullYear(), izm.getUTCMonth(), izm.getUTCDate());   // İzmir günü
   var tarih = function (s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
   var fmt = function (d) { return d.getDate() + ' ' + AYLAR[d.getMonth()]; };
   var esc = function (t) { var e = document.createElement('span'); e.textContent = t; return e.innerHTML; };
   var it = [], gun = d0.getDay();
   var add = function (k, txt, href) { it.push('<li class="tk-it"><b>' + k + '</b>' + (href ? '<a href="' + href + '">' + esc(txt) + '</a>' : '<span>' + esc(txt) + '</span>')); };
   document.getElementById('tk-tarih').textContent = '· ' + fmt(d0) + ' ' + GUNLER[gun];
-  var bugunEtk = ETKINLIK.filter(function (e) { return tarih(e.t).getTime() === d0.getTime(); });
-  bugunEtk.forEach(function (e) { add(e.spor ? 'SPOR' : 'BUGÜN', e.ad + ' · ' + e.not, '#etkinlikler'); });
+  var T = window.MASAL_TAKVIM || { bugun: function () { return []; }, yaklasan: function () { return []; }, etiket: function () { return ''; } };   // veri: "Bu ay Masal'da neler var?" bölümündeki betik
+  var bugunEtk = T.bugun();
+  bugunEtk.forEach(function (e) { add(e.spor ? 'SPOR' : (e.b ? 'BU HAFTA' : 'BUGÜN'), e.ad + (e.not ? ' · ' + e.not : ''), '#etkinlikler'); });
   if (gun === 0) add('PAZAR', 'Bugün kapalıyız, yarın görüşmek üzere!');
   else if (gun >= 1 && gun <= 5) add('ATÖLYE', ATOLYE[gun], '#atolyeler');
   else if (!bugunEtk.length) add('ATÖLYE', 'Hafta sonu atölyesi', '#atolyeler');
@@ -2500,12 +2835,10 @@ window.MASAL_BITIS = window.MASAL_BITIS || null;
       add('KAHVALTI', g.k, '#menu'); add('ÖĞLE YEMEĞİ', g.o, '#menu'); add('İKİNDİ', g.i, '#menu'); }
   });
   if (!bulundu && M) add('MENÜ', 'Bu haftanın menüsü sitemizde', '#menu');
-  var sonraki = ETKINLIK.filter(function (e) { return tarih(e.t) > d0; });
+  var sonraki = T.yaklasan(40);
   var spor = sonraki.filter(function (e) { return e.spor; })[0];
-  if (spor && !bugunEtk.some(function (e) { return e.spor; })) add('SPOR', fmt(tarih(spor.t)) + ' ' + GUNLER[tarih(spor.t).getDay()] + ' · ' + spor.ad, '#etkinlikler');
-  sonraki.filter(function (e) { return !e.spor; }).slice(0, 3).forEach(function (e) {
-    var d = tarih(e.t); add('YAKINDA', fmt(d) + ' ' + GUNLER[d.getDay()] + ' · ' + e.ad, '#etkinlikler');
-  });
+  if (spor && !bugunEtk.some(function (e) { return e.spor; })) add('SPOR', T.etiket(spor) + ' · ' + spor.ad, '#etkinlikler');
+  sonraki.filter(function (e) { return !e.spor; }).slice(0, 3).forEach(function (e) { add('YAKINDA', T.etiket(e) + ' · ' + e.ad, '#etkinlikler'); });
   add('ÖN KAYIT', 'Ücretsiz ön görüşme için online randevu alın', 'randevu.html');
   var list = document.getElementById('tk-list'), track = document.getElementById('tk-track');
   list.innerHTML = it.join('');

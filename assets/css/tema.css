@@ -1,0 +1,30 @@
+/* Masal Çocuk Atölye Evi — renk teması (aydınlık / karanlık)
+   Renkler artık sayfalarda doğrudan yazılmıyor, buradaki değişkenlerden geliyor.
+   Karanlık tema: <html data-tema="koyu">; aydınlık: <html data-tema="acik">. Seçimi assets/js/tema.js yönetir. */
+:root{
+  color-scheme:light;
+  --zemin:#F3F7F6;--yuzey:#FFFFFF;--yuzey-2:#F7FAF9;--cizgi:#DCE6E3;--cizgi-2:#C9D3D0;
+  --yazi:#1B2B3A;--yazi-2:#3D4F5C;--yazi-3:#4A5D6B;--yazi-4:#6B7B86;
+  --vurgu:#2F6F62;--vurgu-koyu:#24584D;--vurgu-y:#2F6F62;--yesil-koyu-y:#24584D;
+  --lacivert:#1F3A5F;--lacivert-y:#1F3A5F;--sari:#FFD27A;--sari-2:#FFC24D;--mercan:#E8735F;
+  --kahve-y:#7A4F00;--mercan-y:#B4492E;--bordo-y:#7A2A3D;
+  --krem:#FFF7E8;--krem-cizgi:#F3E2C4;--krem-cizgi2:#E3D3B3;
+  --p-nane:#CFE6DE;--p-nane-2:#E3F2EC;--p-sari:#FFDFA3;--p-sari-2:#FFF3DA;--p-mavi:#CCDCF1;--p-mavi-2:#E6EEF8;--p-pembe:#F3CDD6;--p-pembe-2:#FBE1D8;--p-gri:#EDEBEB;
+  --w1:#2F6F62;--w2:#1F3A5F;--w3:#FFC24D;--w4:#E8795A;--w5:#7A2A3D;--w6:#24584D;
+  --odak:#1F3A5F;
+  --gece-1:#14284A;--gece-2:#1F3A5F;--gece-3:#2A4C78;
+}
+:root[data-tema="koyu"]{
+  color-scheme:dark;
+  --zemin:#0E1923;--yuzey:#16242F;--yuzey-2:#1C2E3B;--cizgi:#2A3F4E;--cizgi-2:#35495A;
+  --yazi:#EAF1F4;--yazi-2:#C9D6DE;--yazi-3:#A9BBC7;--yazi-4:#8497A4;
+  --vurgu:#2F6F62;--vurgu-koyu:#3C8A78;--vurgu-y:#7FD1BC;--yesil-koyu-y:#8EDCC8;
+  --lacivert:#1F3A5F;--lacivert-y:#A9C6EE;--sari:#FFD27A;--sari-2:#FFC24D;--mercan:#E8735F;
+  --kahve-y:#F2C46E;--mercan-y:#FF9F88;--bordo-y:#F4A9BA;
+  --krem:#1D2A2B;--krem-cizgi:#2F403F;--krem-cizgi2:#3B4F4D;
+  --p-nane:#1F3C37;--p-nane-2:#1A302D;--p-sari:#4A3B1B;--p-sari-2:#3A2F19;--p-mavi:#22374F;--p-mavi-2:#1B2D42;--p-pembe:#4A2A34;--p-pembe-2:#3D2A27;--p-gri:#25313A;
+  --w1:#3FA08C;--w2:#4F7FC0;--w3:#FFC24D;--w4:#E8795A;--w5:#C45A78;--w6:#5BAE8C;
+  --odak:#9DC2F2;
+  --gece-1:#0A1426;--gece-2:#122443;--gece-3:#1A3560;
+}
+html,body{background:var(--zemin)}
