@@ -1667,6 +1667,55 @@ window.MASAL_BITIS = window.MASAL_BITIS || null;
 </div>
 </section>
 
+<!-- NEDEN SEANS? (kısa bilgilendirme; maddeler açılır-kapanır) -->
+<style>
+/* ---- Neden seans? ---- */
+.ns *{box-sizing:border-box}
+.ns-in{background:#E5F2EE;border-radius:32px;padding:36px 40px;display:grid;grid-template-columns:minmax(0,6.5fr) minmax(0,5.5fr);gap:40px;align-items:start}
+.ns-l{display:flex;flex-direction:column;gap:16px}
+.ns-eye{color:#2F6F62;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+.ns-h{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(30px,3.6vw,40px);line-height:1.15;color:#1B2B3A}
+.ns-lead{margin:0;font-size:18px;color:#2D3F4C}
+.ns-cta{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:4px}
+.ns-b1,.ns-b2{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;text-align:center}
+.ns-b1{background:#2F6F62;color:#fff}
+.ns-b1:hover{background:#285E53}
+.ns-b2{border:2px solid #2F6F62;color:#24584D;background:transparent}
+.ns-b2:hover{background:#ffffffaa}
+.ns-b1:focus-visible,.ns-b2:focus-visible,.ns-d summary:focus-visible{outline:3px solid #1F3A5F;outline-offset:2px}
+.ns-note{margin:0;font-size:13.5px;line-height:1.5;color:#3D4F5C}
+.ns-r{display:flex;flex-direction:column;gap:10px}
+.ns-d{background:#fff;border-radius:18px;padding:0 20px}
+.ns-d summary{display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 0;cursor:pointer;list-style:none;font-weight:700;font-size:17px;line-height:1.3;color:#1B2B3A;border-radius:12px}
+.ns-d summary::-webkit-details-marker{display:none}
+.ns-d summary::after{content:"+";margin-left:auto;flex:none;width:28px;height:28px;border-radius:50%;background:#E5F2EE;color:#24584D;font-size:20px;font-weight:800;line-height:27px;text-align:center}
+.ns-d[open] summary::after{content:"\2013";line-height:26px}
+.ns-ic{flex:none}
+.ns-d p{margin:0 0 16px 44px;font-size:16px;color:#3D4F5C}
+@media (max-width:899px){.ns-in{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:24px 18px;border-radius:28px}.ns-l{display:contents}.ns-eye{order:1}.ns-h{order:2}.ns-lead{order:3;font-size:17px}.ns-r{order:4;gap:8px;margin:2px 0}.ns-cta{order:5}.ns-note{order:6;font-size:13px}.ns-b1,.ns-b2{flex:1 1 220px}.ns-d summary{min-height:56px}}
+@media (max-width:899px){#neden-seans{padding-bottom:56px!important}}
+@media (max-width:480px){.ns-d{padding:0 16px}.ns-d summary{font-size:16px;gap:12px}.ns-d p{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.ns *{transition:none!important}}
+</style>
+<section id="neden-seans" class="ns" aria-labelledby="ns-h" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 72px">
+<div class="ns-in">
+<div class="ns-l">
+<span class="ns-eye">Bilgilendirme</span>
+<h2 class="ns-h" id="ns-h">Çocuğunuza neden seans almalısınız?</h2>
+<p class="ns-lead">Seans, çocuğun kendini güvenle ifade edebildiği; sizin de onu daha iyi anlayabildiğiniz bir alan.</p>
+<div class="ns-cta"><a class="ns-b1" href="randevu.html">Ücretsiz ön görüşme randevusu al</a><a class="ns-b2" href="https://wa.me/905533412912?text=Merhaba%2C%20seanslar%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan sorun</a></div>
+<p class="ns-note">Genel bilgilendirmedir; çocuğunuza özel bir değerlendirme yerine geçmez. Güvenlikle ilgili acil bir endişeniz varsa lütfen 112'yi arayın.</p>
+</div>
+<div class="ns-r">
+<details class="ns-d"><summary><svg class="ns-ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#24584D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 007 0M9 9.5h.01M15 9.5h.01"/></svg><span>Çocuklar duygularını oyunla anlatır</span></summary><p>Küçük çocuklar yaşadıklarını her zaman sözle anlatamaz; oyun onların doğal dilidir. Seansta oyunla ve çocuğa uygun diğer yöntemlerle duygularını güvenle ifade etmelerine alan açıyoruz. Ergenlerle ise yaşlarına uygun, konuşmaya dayalı görüşmeler yapıyoruz.</p></details>
+<details class="ns-d"><summary><svg class="ns-ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#24584D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Zorlandığı bir konuda zamanında destek</span></summary><p>Okula ya da yeni bir ortama uyum, öfke ve kaygı, kardeş doğumu, taşınma ya da ailedeki değişiklikler gibi konularda alınan destek, hem çocuğun hem de sizin yükünüzü hafifletebilir. Bunlardan birini yaşıyor olmak, çocuğunuzda bir sorun olduğu anlamına gelmez.</p></details>
+<details class="ns-d"><summary><svg class="ns-ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#24584D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><span>Bir sorun olmasa da iyi gelir</span></summary><p>Seans yalnızca zorlanan çocuklar için değildir. Çocuğunuzu daha iyi anlamak, güçlü yanlarını görmek ve evde ona nasıl eşlik edebileceğinizi konuşmak için de başvurabilirsiniz.</p></details>
+<details class="ns-d"><summary><svg class="ns-ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#24584D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17.5" cy="9.5" r="2.3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15.5 14.4c3.2-.5 5.5 1.5 5.5 5.1"/></svg><span>Aile de sürecin içinde</span></summary><p>Çocuğunuzla yaptığımız çalışmanın yanı sıra düzenli aile görüşmeleri ve ebeveyn desteği de sunuyoruz. Çocuğun günü büyük ölçüde ailesiyle geçtiği için, evde yapılabilecekleri de birlikte konuşuyoruz.</p></details>
+<details class="ns-d"><summary><svg class="ns-ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#24584D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h4v-4h4v-4h4V6h4"/></svg><span>Başlamak için acele gerekmiyor</span></summary><p>Önce ücretsiz bir ön görüşmeyle tanışıyoruz; bu görüşme yalnızca veliyle yapılır ve online da olabilir. Seansların çocuğunuza uygun olup olmadığına birlikte karar veriyoruz. Seanslar 45 dakika sürer ve yüz yüze yapılır.</p></details>
+</div>
+</div>
+</section>
+
 <!-- HİZMETLER -->
 <section id="hizmetler" style="background: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">

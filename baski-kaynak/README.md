@@ -10,6 +10,8 @@ Sitede indirilebilen PDF'ler bu klasördeki betiklerle üretildi. Üretilen `*.h
 | `pasaport-baski.pdf` | A4 yatay, 4 yüz; kısa kenardan çevirmeli çift taraflı baskı, ortadan katla ve zımbala (`masal-atolye-pasaportu-ev-yazicisi.pdf`) |
 | `cikartma.pdf` | A4 çıkartma sayfası: 8 haftalık (38 mm), 9 özel gün + 3 sürpriz (28 mm), Masal Ustası rozeti (50 mm), 3 ödül yıldızı (`masal-cikartma-sayfasi.pdf`) |
 
+- Pasaport **dönemliktir**: her dönem yeni bir pasaport verilir; dönemin tüm atölye çıkartmalarını tamamlayan çocuk Masal Ustası olur ve bir hediye alır (hediye ve dönem uzunluğu yazılmaz; "Dönem" alanı boş bırakılır).
+
 - Atölye listesi, renkler ve etiketler `gen.py` içindeki `WEEK` ve `SPEC` listelerinde.
 
 ## 2. Masal'a İlk Gün Seti (`ilk_gun.py`)
