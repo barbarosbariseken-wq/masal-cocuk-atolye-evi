@@ -33,7 +33,7 @@ def h1():
         o.append(G(f'<path d="M-9 0Q-4.5 -7 0 0Q4.5 -7 9 0" fill="none" stroke="{OL}" stroke-width="2.2" stroke-linecap="round"/>',x,y,0,s,'a-flap',f'--d:{d}s'))
     for x,y,r,d in [(430,60,7,0),(640,38,6,-1.2),(850,92,8,-2),(1010,104,7,-.6),(1370,64,6,-2.4)]:
         o.append(G(sparkle(0,0,r,'#fff'),x,y,0,1,'a-tw',f'--d:{d}s;--t:3s'))
-    return dict(H=H,body=''.join(o),par='xMidYMax slice',lo='linear-gradient(180deg,rgba(207,232,245,0) 0,#CFE8F5 70px),radial-gradient(120% 80svh at 50% 10svh,#BFE3F3 0%,#DCEFF8 60%)',mt=0,mb=0)
+    return dict(H=H,body=''.join(o),par='xMidYMax slice',lo='linear-gradient(180deg,rgba(207,232,245,0) 0,#CFE8F5 70px),radial-gradient(120% 80svh at 50% 10svh,#BFE3F3 0%,#DCEFF8 60%)',mt=0,mb=0,cb=30)
 
 # ================================================================ HİKÂYE 2 · BOYA DAMLALARI  (bir gün -> atölyeler)
 def h2():
@@ -237,7 +237,7 @@ def r1():
             c=pal[k%len(pal)]; k+=1
             tri=f'<polygon points="{-16:.1f},{-16*sl:.1f} {16:.1f},{16*sl:.1f} 0,{40}" fill="{c}"/><polygon points="{-16:.1f},{-16*sl:.1f} {16:.1f},{16*sl:.1f} 0,{40}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="3 4"/>'
             o.append(G(tri,x,y,0,1,'a-sw',f'--d:{-rng.uniform(0,4):.1f}s;--t:{rng.uniform(3.4,5):.1f}s'))
-    return dict(H=H,body=''.join(o),par='xMidYMin slice',lo=None,mt=0,mb=-.4)
+    return dict(H=H,body=''.join(o),par='xMidYMin slice',lo=None,mt=.1,mb=-.4)
 
 # ================================================================ RANDEVU 2 · TEPELER VE BALONLAR  (sayfanın altı)
 def r2():

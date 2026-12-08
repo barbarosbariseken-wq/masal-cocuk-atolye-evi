@@ -21,7 +21,7 @@ def s6():
         o.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>')
     brush=(f'<path d="M0 0C-14 -9 -28 -3 -36 2C-28 9 -14 11 0 8Z" fill="#F4A3B8"/><rect x="0" y="-8" width="28" height="17" rx="2.5" fill="#B8C4C9"/><rect x="5" y="-8" width="3" height="17" fill="#fff" opacity=".4"/><rect x="28" y="-5.5" width="118" height="12" rx="6" fill="#E8735A"/><rect x="34" y="-3.5" width="100" height="3" rx="1.5" fill="#fff" opacity=".35"/>')
     o.append(G(brush,1356,66,-18,1,'a-fl','--t:5s'))
-    return dict(H=H,body=''.join(o),par='xMidYMax slice',lo=None,mt=0,mb=-.78)
+    return dict(H=H,body=''.join(o),par='xMidYMax slice',lo=None,mt=.25,mb=-.78)
 
 # ---------------------------------------------------------------- S7  POLAROİD ÇAMAŞIR İPİ
 def s7():
@@ -47,7 +47,7 @@ def s7():
               f'<path d="M-14 56Q-8 51 -2 56T10 56" fill="none" stroke="#B9CBC5" stroke-width="2" stroke-linecap="round"/>'
               f'<rect x="-5" y="-6" width="10" height="20" rx="2" fill="#E3B27A" stroke="#B98A52" stroke-width="1.2"/><path d="M-5 4H5" stroke="#B98A52" stroke-width="1.2"/>')
         o.append(G(card,x,y,rot,1,'a-sw',f'--d:-{rng.uniform(0,4):.1f}s;--t:{rng.uniform(3.6,5.4):.1f}s'))
-    return dict(H=H,body=''.join(o),par='xMidYMin slice',lo=None,mt=0,mb=0)
+    return dict(H=H,body=''.join(o),par='xMidYMin slice',lo=None,mt=.26,mb=.25)
 
 # ---------------------------------------------------------------- S8  KONUŞMA / DÜŞÜNCE BALONLARI
 def s8():
@@ -72,7 +72,7 @@ def s8():
     o.append(bub(990,58,88,60,'#7CC9B2',smile,-.7))
     o.append(bub(1200,38,76,56,'#FFC857',t('!',OL,36),-2.6,True))
     o.append(bub(1330,70,66,46,'#A99BE0',star(0,1,13,'#fff',6),-1.9))
-    return dict(H=H,body=''.join(o),par='xMidYMax slice',lo=None,mt=-.86,mb=0)
+    return dict(H=H,body=''.join(o),par='xMidYMax slice',lo=None,mt=-.5,mb=.3,cb=24)
 
 # ---------------------------------------------------------------- S9  DENİZ  (zemin -> beyaz)
 def s9():
@@ -128,4 +128,4 @@ def s10():
         train.append(wheel(x+ (0),84,r))
     smoke=''.join(G('<circle r="9" fill="#EAF0F3" stroke="#D3DEE3" stroke-width="2"/>',127,4,0,1,'a-sm',f'--d:{d}s') for d in (0,-1.5,-3))
     o.append(G(f'<g class="a-chug">{"".join(train)}</g>'+smoke,780,T-31,0,1.3))
-    return dict(H=H,body=''.join(o),par='xMidYMax slice',lo='var(--bg-f3f7f6)',mt=-.5,mb=-.3)
+    return dict(H=H,body=''.join(o),par='xMidYMax slice',lo='var(--bg-f3f7f6)',mt=-.34,mb=-.3)

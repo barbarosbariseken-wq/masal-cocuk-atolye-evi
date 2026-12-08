@@ -50,7 +50,7 @@ def s1():
     top=lambda x:46-(x-720)*0.0384
     pops=''.join(popcorn(x,top(x)-24+dy,s,r,d) for x,dy,s,r,d in [(150,0,1.05,-12,-.5),(262,-14,.8,14,-1.6),(372,6,.95,-6,-2.6),(1020,2,.9,10,-.9),(1130,-10,1.0,-14,-2),(1250,0,.85,8,-3.2),(1340,-14,.7,-8,-1.2)])
     clap=''
-    return dict(H=H,body=pops+strip,par='xMidYMid slice',lo=None,mt=0,mb=-.5)
+    return dict(H=H,body=pops+strip,par='xMidYMid slice',lo=None,mt=.22,mb=-.5)
 
 # ---------------------------------------------------------------- S2  MASAL ŞATOSU  (lacivert -> zemin)
 def s2():
@@ -108,7 +108,7 @@ def s3():
     # küçük bulutlar
     for x,y,s,d in [(110,50,.7,0),(520,70,.6,-5),(980,60,.75,-3),(1340,74,.6,-7)]:
         o.append(G('<g fill="#DCE9F7"><circle cx="-14" cy="4" r="9"/><circle cx="0" cy="-3" r="12"/><circle cx="15" cy="3" r="9"/><rect x="-14" y="2" width="29" height="11" rx="2"/></g>',x,y,0,s*1.2,'a-dr',f'--d:{d}s;--t:{13+abs(d)}s'))
-    return dict(H=H,body=''.join(o),par='xMidYMax slice',lo=None,mt=-.64,mb=0)
+    return dict(H=H,body=''.join(o),par='xMidYMax slice',lo=None,mt=-.53,mb=.3)
 
 # ---------------------------------------------------------------- S4  TIRTIL VE ASMA
 def s4():
@@ -142,7 +142,7 @@ def s4():
           f'<circle cx="{hxx+2}" cy="{hyy-3}" r="3.8" fill="#fff"/><circle cx="{hxx+10}" cy="{hyy-3}" r="3.4" fill="#fff"/><circle cx="{hxx+3}" cy="{hyy-2.6}" r="1.7" fill="{OL}"/><circle cx="{hxx+11}" cy="{hyy-2.6}" r="1.6" fill="{OL}"/>'
           f'<path d="M{hxx+1} {hyy+4}Q{hxx+6} {hyy+10} {hxx+12} {hyy+4}" fill="none" stroke="#5E9A34" stroke-width="1.9" stroke-linecap="round"/><circle cx="{hxx-3}" cy="{hyy+3}" r="2.6" fill="#F4A3B8" opacity=".75"/>')
     o.append(f'<g class="a-cr" style="--t:8s;--d:-1s">{cat}</g>')
-    return dict(H=H,body=''.join(o),par='xMidYMax slice',lo=None,mt=-.86,mb=0)
+    return dict(H=H,body=''.join(o),par='xMidYMax slice',lo=None,mt=-.58,mb=.12)
 
 # ---------------------------------------------------------------- S5  BOYA KALEMLERİ
 def s5():
@@ -158,4 +158,4 @@ def s5():
             f'<rect x="{-w/2+4}" y="{-h+16}" width="4.2" height="{h-16}" fill="#fff" opacity=".28"/><rect x="{w/2-6}" y="{-h+16}" width="6" height="{h-16}" fill="#000" opacity=".1"/>')
         o.append(G(cr,x,H,rot,1,'',''))
         x+=rng.randint(31,37); i+=1
-    return dict(H=H,body=''.join(o),par='xMidYMax slice',lo=None,mt=-.8,mb=0)
+    return dict(H=H,body=''.join(o),par='xMidYMax slice',lo=None,mt=-.8,mb=.5)

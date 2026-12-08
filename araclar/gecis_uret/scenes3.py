@@ -22,7 +22,7 @@ def s11():
     o.append(f'<g fill="url(#gc-bl)">{blanket}</g>{stitch}')
     defs='<linearGradient id="gc-bl" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="190"><stop offset="0" stop-color="#9B93D8"/><stop offset=".55" stop-color="#5C6BAA"/><stop offset="1" stop-color="#1F3A5F"/></linearGradient>'
     lo='linear-gradient(180deg,var(--bg-f3f7f6) 0%,#FCE9DD 26%,#F7C3A8 48%,#CE92A8 70%,#1F3A5F 100%)'
-    return dict(H=H,body=''.join(o),defs=defs,par='xMidYMax slice',lo=lo,mt=-.42,mb=0)
+    return dict(H=H,body=''.join(o),defs=defs,par='xMidYMax slice',lo=lo,mt=-.38,mb=0)
 
 # ---------------------------------------------------------------- S12  PİKNİK  (lacivert -> zemin)
 def s12():
@@ -59,7 +59,7 @@ def s12():
         o.append(f'<path d="M{x} {by}V{by-h}" stroke="#3C8A78" stroke-width="2.6" stroke-linecap="round"/>'+G(pet+'<circle r="3.2" fill="#FFC857"/>',x,by-h))
     defs='<pattern id="gc-ging" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#fff"/><rect width="12" height="24" fill="#E8735A" opacity=".55"/><rect width="24" height="12" fill="#E8735A" opacity=".55"/></pattern>'
     lo='linear-gradient(180deg,#1F3A5F 0%,#45709F 34%,#8DBBDF 64%,#D8E9F6 100%)'
-    return dict(H=H,body=''.join(o),defs=defs,par='xMidYMax slice',lo=lo,mt=-.3,mb=0)
+    return dict(H=H,body=''.join(o),defs=defs,par='xMidYMax slice',lo=lo,mt=-.2,mb=0)
 
 # ---------------------------------------------------------------- S13  ALFABE BLOKLARI
 def s13():
@@ -83,7 +83,7 @@ def s13():
     o.append(G(f'<g class="a-spin" style="animation-duration:9s">{ball}</g>',510,H-27,0,1))
     o.append(block(412,H-4-40,40,'#7CC9B2','A',-14,'#fff'))
     o.append(block(960,H-4-40,40,'#F29B4B','B',10,'#fff'))
-    return dict(H=H,body=''.join(o),par='xMidYMax slice',lo=None,mt=.14,mb=-.86)
+    return dict(H=H,body=''.join(o),par='xMidYMax slice',lo=None,mt=.42,mb=-.5,cb=12)
 
 # ---------------------------------------------------------------- S14  ÇAYIR  (zemin -> beyaz)
 def s14():
@@ -160,6 +160,6 @@ def s15():
          f'<path d="M14 -2C34 -2 40 -18 30 -30" fill="none" stroke="{FT}" stroke-width="7" stroke-linecap="round"/>'
          f'<g class="a-tw" style="--t:4s"><ellipse cx="-5" cy="-39" rx="2.6" ry="3.6" fill="#FFD27A"/><ellipse cx="5" cy="-39" rx="2.6" ry="3.6" fill="#FFD27A"/></g>')
     o.append(G(cat,cx,cy,0,1.05))
-    return dict(H=H,body=''.join(o),par='xMidYMax slice',lo='var(--bg-ffffff)',mt=-.5,mb=0)
+    return dict(H=H,body=''.join(o),par='xMidYMax slice',lo='var(--bg-ffffff)',mt=-.4,mb=0)
 
 ALL=[s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15]

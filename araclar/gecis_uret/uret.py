@@ -1,6 +1,7 @@
 """Bölüm geçişlerini (index.html, hikaye.html ve randevu.html içindeki <!--gc:...--> blokları) ve assets/css/gecis.css dosyasını yeniden üretir.
 Kullanım (site klasöründe):  python3 araclar/gecis_uret/uret.py
-Betik tekrar çalıştırılabilir: eski blokları silip yenilerini aynı yerlere koyar. Sahneler scenes1.py, scenes2.py, scenes3.py içinde."""
+Betik tekrar çalıştırılabilir: eski blokları silip yenilerini aynı yerlere koyar. Sahneler scenes1.py, scenes2.py, scenes3.py (ana sayfa) ve scenes_diger.py (hikaye, randevu) içinde.
+Sayfalardaki gecis.css ve gecis.js bağlantılarına içerik özetinden bir sürüm numarası (?v=...) eklenir; dosya değişince numara da değişir, ziyaretçide eski önbellek kalmaz."""
 import re, sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -11,9 +12,11 @@ ROOT=str(HERE.parents[1])+'/'
 NAMES=['film','sato','ucurtma','tirtil','kalem','elizi','polaroid','balon','deniz','tren','gunes','piknik','blok','cayir','mahalle']
 CSS='''/* Bölüm geçişleri: her sınır kendi küçük sahnesini taşır (film şeridi, şato, uçurtma, tırtıl, boya kalemi, el izi,
    polaroid ipi, konuşma balonu, deniz, tren, uyuyan güneş, piknik, alfabe blokları, çayır, mahalle).
-   Sahneler araclar/gecis_uret/uret.py ile üretilir; renkler tema değişkenlerinden gelir, karanlık temada da uyar. */
-.gc{--H:clamp(calc(var(--h)*.74px),calc(100vw*var(--r)),calc(var(--h)*1.5px));position:relative;z-index:2;display:block;width:100%;height:var(--H);margin-top:calc(min(var(--H),var(--h)*1px)*var(--mt,0));margin-bottom:calc(min(var(--H),var(--h)*1px)*var(--mb,0));overflow:hidden;pointer-events:none;background:var(--lo,transparent);contain:paint}
-.gc>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+   Sahneler araclar/gecis_uret/uret.py ile üretilir; renkler tema değişkenlerinden gelir, karanlık temada da uyar.
+   Kırpma: çizim bandın üstüne taşabilir (popcorn, bayrak, el parmakları kesilmez); yanlardan ve alttan bant kutusunda kesilir (zemine oturan çizimler için).
+   Alt kenara taşması gereken, havada duran çizimler (balon, blok, bulut) için satır içi --cb (px) değeri alttan da pay açar. */
+.gc{--H:max(calc(var(--h)*.74px),calc(100vw*var(--r)));position:relative;z-index:2;display:block;width:100%;height:var(--H);margin-top:calc(min(var(--H),var(--h)*1px)*var(--mt,0));margin-bottom:calc(min(var(--H),var(--h)*1px)*var(--mb,0));overflow:hidden;overflow-x:clip;overflow-y:visible;clip-path:inset(-200px 0 calc(var(--cb,0)*-1px) 0);pointer-events:none;background:var(--lo,transparent)}
+.gc>svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 .a-fl,.a-tw,.a-sw,.a-bob,.a-flap,.a-dr,.a-fx,.a-sm,.a-cr,.a-roll,.a-wv,.a-pop,.a-spin,.a-jump,.a-flag,.a-chug{transform-box:fill-box}
 .gc .zm{fill:var(--bg-f3f7f6)}.gc .wh,.gc .cw{fill:var(--bg-ffffff)}.gc .sea1{fill:#9CC4E8}.gc .sea2{fill:#BFE2D3}.gc .gr1{fill:#C6E5D6}.gc .gr2{fill:#A9D6BF}
 :root[data-tema="koyu"] .gc .sea1{fill:#27476B}:root[data-tema="koyu"] .gc .sea2{fill:#24473F}:root[data-tema="koyu"] .gc .gr1{fill:#1F3B35}:root[data-tema="koyu"] .gc .gr2{fill:#17302A}
@@ -66,6 +69,20 @@ JS='''/* Ekranda olmayan geçiş sahnelerinin animasyonlarını durdurur (pil ve
 })();
 '''
 open(ROOT+'assets/js/gecis.js','w',encoding='utf-8').write(JS)
+import hashlib
+V_CSS=hashlib.md5(CSS.encode('utf-8')).hexdigest()[:8]
+V_JS=hashlib.md5(JS.encode('utf-8')).hexdigest()[:8]
+def surum(h):
+    h=re.sub(r'assets/css/gecis\.css(\?v=[0-9a-f]+)?"',f'assets/css/gecis.css?v={V_CSS}"',h)
+    return re.sub(r'assets/js/gecis\.js(\?v=[0-9a-f]+)?"',f'assets/js/gecis.js?v={V_JS}"',h)
+
+def bant_html(name,d):
+    """Bir sahnenin <div class="gc"> HTML'ini üretir (satır içi stil: yükseklik, oran, kenar boşlukları, zemin, alt pay)."""
+    st=f"--h:{d['H']};--r:{d['H']/1440:.4f};--mt:{d.get('mt',0)};--mb:{d.get('mb',0)}"
+    if d.get('cb'): st+=f";--cb:{d['cb']}"
+    if d.get('lo'): st+=f";--lo:{d['lo']}"
+    svg=f'<svg viewBox="0 0 1440 {d["H"]}" preserveAspectRatio="{d["par"]}" aria-hidden="true" focusable="false"><defs>{d.get("defs","")}</defs>{d["body"]}</svg>'
+    return f'<!--gc:{name}--><div class="gc gc-{name}" style="{st}" aria-hidden="true">{svg}</div><!--/gc-->\n'
 ANCH=['<!-- TANITIM FİLMİ -->','<!-- HAKKIMIZDA -->','<section id="ekip"','<section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px">','<!-- ATÖLYELER -->','<section id="ani-defteri"','<!-- GALERİ -->','<!-- NEDEN SEANS?','<!-- HİZMETLER -->','<!-- DÜZENLİ SEANS -->','<section id="gun"','<section id="ozel"','<!-- SSS -->','<!-- İLETİŞİM -->','<footer style="background: #17302A']
 p=ROOT+'index.html'
 s=open(p,encoding='utf-8').read()
@@ -76,13 +93,10 @@ if 'gecis.css' not in s:
 if 'assets/js/gecis.js' not in s:
     s=s.replace('<link rel="stylesheet" href="assets/css/gecis.css">','<link rel="stylesheet" href="assets/css/gecis.css">\n<script src="assets/js/gecis.js" defer></script>',1)
 for fn,name,anchor in zip(ALL,NAMES,ANCH):
-    d=fn()
-    st=f"--h:{d['H']};--r:{d['H']/1440:.4f};--mt:{d.get('mt',0)};--mb:{d.get('mb',0)}"
-    if d.get('lo'): st+=f";--lo:{d['lo']}"
-    svg=f'<svg viewBox="0 0 1440 {d["H"]}" preserveAspectRatio="{d["par"]}" aria-hidden="true" focusable="false"><defs>{d.get("defs","")}</defs>{d["body"]}</svg>'
-    html=f'<!--gc:{name}--><div class="gc gc-{name}" style="{st}" aria-hidden="true">{svg}</div><!--/gc-->\n'
+    html=bant_html(name,fn())
     assert s.count(anchor)==1,(name,s.count(anchor))
     s=s.replace(anchor,html+anchor,1)
+s=surum(s)
 open(p,'w',encoding='utf-8').write(s)
 print('index.html',len(s)//1024,'KB')
 
@@ -102,12 +116,9 @@ for sayfa,liste in EKSAYFA.items():
     if 'assets/css/gecis.css' not in s:
         s=s.replace('</head>','<link rel="stylesheet" href="assets/css/gecis.css">\n<script src="assets/js/gecis.js" defer></script>\n</head>',1)
     for name,fn,anchor,where in liste:
-        d=fn()
-        st=f"--h:{d['H']};--r:{d['H']/1440:.4f};--mt:{d.get('mt',0)};--mb:{d.get('mb',0)}"
-        if d.get('lo'): st+=f";--lo:{d['lo']}"
-        svg=f'<svg viewBox="0 0 1440 {d["H"]}" preserveAspectRatio="{d["par"]}" aria-hidden="true" focusable="false"><defs>{d.get("defs","")}</defs>{d["body"]}</svg>'
-        html=f'<!--gc:{name}--><div class="gc gc-{name}" style="{st}" aria-hidden="true">{svg}</div><!--/gc-->\n'
+        html=bant_html(name,fn())
         assert s.count(anchor)==1,(sayfa,name,s.count(anchor))
         s=s.replace(anchor,(html+anchor) if where=='before' else (anchor+html),1)
+    s=surum(s)
     open(p,'w',encoding='utf-8').write(s)
     print(sayfa,len(s)//1024,'KB')
