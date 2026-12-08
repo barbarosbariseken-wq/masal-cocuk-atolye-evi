@@ -24,7 +24,7 @@ Sitede indirilebilen PDF'ler bu klasördeki betiklerle üretildi. Üretilen `*.h
 
 - Hikâye metinleri `ilk_gun.py` içindeki `STORY` listesinde, büyükler için notlar `story_back()` içinde. **Metinleri değiştirdikten sonra yeniden üretin ve `assets/ilk-gun/` altına kopyalayın.**
 - Program kartları `CARD_ROUTINE` ve `CARD_SPECIAL` listelerinden gelir; atölye kartları `gen.py`'deki `WEEK` ile aynıdır.
-- Önizleme görselleri (`assets/ilk-gun/*.webp`): PDF sayfalarından `pdftoppm -r 120` ile alınıp WebP'ye çevrildi.
+- Önizleme görselleri (`assets/ilk-gun/*.webp`): PDF sayfasından `pdftoppm -r 120 -f N -l N -png` ile alınır, PIL `LANCZOS` ile dosyanın mevcut boyutuna küçültülür, `WEBP` kalite 84, yöntem 6 ile kaydedilir (eski PDF'lerle denendi: dört görsel de bayt bayt aynı çıktı). Sayfalar ve boyutlar: `hikaye-kapak.webp` ← `masal-da-ilk-gunum.pdf` sayfa 1 (520×737); `hikaye-ic.webp` ← aynı PDF sayfa 5 (520×737); `program-serit.webp` ← `masal-da-gunum-program-kartlari.pdf` sayfa 1 (640×452); `program-kartlar.webp` ← aynı PDF sayfa 2 (520×736). `assets/pasaport/kapak.webp` pasaport PDF'sinin 1. sayfasına karşılık gelir; bu sayfada Fredoka'nın ş/ğ/İ harfleri geçmediği için yazı tipi düzeltmesinde yeniden üretilmedi.
 
 ## Yeniden üretmek
 
@@ -38,4 +38,5 @@ NODE_PATH=<...> node render.js ilkgun                                       # ya
 
 - İkonlar: pasaport için `icons.svg.html` (sitedeki Atölyeler bölümüyle aynı çizimler), İlk Gün için `ilk_gun.py` içindeki `IG_SYMBOLS`.
 - Yazı tipleri `fonts/static/`: Fredoka ve Nunito Sans, SIL Open Font License 1.1 (Google Fonts değişken yazı tiplerinden `fontTools.varLib.instancer` ile üretilmiş statik ağırlıklar).
+- **Fredoka'ya ş Ş ğ Ğ İ eklendi:** Google'ın Fredoka'sında bu harflerin hazır glifi yok; PDF'te "harf + ayrı işaret" olarak çıkıp çengel kayıyordu. `fonts/static/Fredoka-*.ttf` dosyaları `python3 araclar/fredoka_tr.py` ile yamalıdır (tekrar çalıştırmak güvenlidir). Statik yazı tiplerini Google'dan yeniden üretirseniz yamayı yeniden uygulayın, sonra PDF'leri ve önizlemeleri yeniden üretin.
 - Marka logosu `logo.jpg`.

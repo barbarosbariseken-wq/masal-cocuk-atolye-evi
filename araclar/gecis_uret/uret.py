@@ -1,4 +1,4 @@
-"""Ana sayfadaki bölüm geçişlerini (index.html içindeki <!--gc:...--> blokları) ve assets/css/gecis.css dosyasını yeniden üretir.
+"""Bölüm geçişlerini (index.html, hikaye.html ve randevu.html içindeki <!--gc:...--> blokları) ve assets/css/gecis.css dosyasını yeniden üretir.
 Kullanım (site klasöründe):  python3 araclar/gecis_uret/uret.py
 Betik tekrar çalıştırılabilir: eski blokları silip yenilerini aynı yerlere koyar. Sahneler scenes1.py, scenes2.py, scenes3.py içinde."""
 import re, sys
@@ -12,11 +12,11 @@ NAMES=['film','sato','ucurtma','tirtil','kalem','elizi','polaroid','balon','deni
 CSS='''/* Bölüm geçişleri: her sınır kendi küçük sahnesini taşır (film şeridi, şato, uçurtma, tırtıl, boya kalemi, el izi,
    polaroid ipi, konuşma balonu, deniz, tren, uyuyan güneş, piknik, alfabe blokları, çayır, mahalle).
    Sahneler araclar/gecis_uret/uret.py ile üretilir; renkler tema değişkenlerinden gelir, karanlık temada da uyar. */
-.gc{--H:clamp(calc(var(--h)*.74px),calc(100vw*var(--r)),calc(var(--h)*1.08px));position:relative;z-index:2;display:block;width:100%;height:var(--H);margin-top:calc(min(var(--H),var(--h)*1px)*var(--mt,0));margin-bottom:calc(min(var(--H),var(--h)*1px)*var(--mb,0));overflow:hidden;pointer-events:none;background:var(--lo,transparent);contain:paint}
+.gc{--H:clamp(calc(var(--h)*.74px),calc(100vw*var(--r)),calc(var(--h)*1.5px));position:relative;z-index:2;display:block;width:100%;height:var(--H);margin-top:calc(min(var(--H),var(--h)*1px)*var(--mt,0));margin-bottom:calc(min(var(--H),var(--h)*1px)*var(--mb,0));overflow:hidden;pointer-events:none;background:var(--lo,transparent);contain:paint}
 .gc>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .a-fl,.a-tw,.a-sw,.a-bob,.a-flap,.a-dr,.a-fx,.a-sm,.a-cr,.a-roll,.a-wv,.a-pop,.a-spin,.a-jump,.a-flag,.a-chug{transform-box:fill-box}
-.gc .zm{fill:var(--bg-f3f7f6)}.gc .wh,.gc .cw{fill:var(--bg-ffffff)}.gc .sea1{fill:#9CC4E8}.gc .sea2{fill:#BFE2D3}.gc .gr1{fill:#C6E5D6}
-:root[data-tema="koyu"] .gc .sea1{fill:#27476B}:root[data-tema="koyu"] .gc .sea2{fill:#24473F}:root[data-tema="koyu"] .gc .gr1{fill:#1F3B35}
+.gc .zm{fill:var(--bg-f3f7f6)}.gc .wh,.gc .cw{fill:var(--bg-ffffff)}.gc .sea1{fill:#9CC4E8}.gc .sea2{fill:#BFE2D3}.gc .gr1{fill:#C6E5D6}.gc .gr2{fill:#A9D6BF}
+:root[data-tema="koyu"] .gc .sea1{fill:#27476B}:root[data-tema="koyu"] .gc .sea2{fill:#24473F}:root[data-tema="koyu"] .gc .gr1{fill:#1F3B35}:root[data-tema="koyu"] .gc .gr2{fill:#17302A}
 .a-fl{animation:gc-fl var(--t,6s) ease-in-out var(--d,0s) infinite alternate}
 .a-tw{transform-origin:center;animation:gc-tw var(--t,3.6s) ease-in-out var(--d,0s) infinite alternate}
 .a-sw{transform-origin:50% 0;animation:gc-sw var(--t,5s) ease-in-out var(--d,0s) infinite alternate}
@@ -50,6 +50,7 @@ CSS='''/* Bölüm geçişleri: her sınır kendi küçük sahnesini taşır (fil
 @keyframes gc-flag{from{rotate:-8deg}to{rotate:8deg}}
 @keyframes gc-chug{from{translate:0 0}to{translate:0 -1.6px}}
 @media (prefers-reduced-motion:reduce){.gc *{animation:none!important}}
+.gc-h-damla::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;z-index:1;background:linear-gradient(90deg,#8DB580 0 41.7%,#7BA86F 41.7% 100%)}
 .gc.gc-off *{animation-play-state:paused!important}
 '''
 open(ROOT+'assets/css/gecis.css','w',encoding='utf-8').write(CSS)
@@ -84,3 +85,29 @@ for fn,name,anchor in zip(ALL,NAMES,ANCH):
     s=s.replace(anchor,html+anchor,1)
 open(p,'w',encoding='utf-8').write(s)
 print('index.html',len(s)//1024,'KB')
+
+# ---- ek sayfalar: hikaye.html (8 bant) ve randevu.html (2 sahne) ----
+import scenes_diger as D
+EKSAYFA={
+ 'hikaye.html':[('h-gokkusagi',D.h1,'<!-- 2 · BİR GÜN -->','before'),('h-damla',D.h2,'<!-- 3 · ATÖLYELER -->','before'),
+  ('h-kule',D.h3,'<!-- 4 · KONUŞAN KULE -->','before'),('h-ucak',D.h4,'<!-- 5 · FARKIMIZ -->','before'),
+  ('h-toplar',D.h5,'<!-- 6 · SÜRPRİZ ÇARKI -->','before'),('h-ayi',D.h6,'<!-- 7 · TERAPİ -->','before'),
+  ('h-bebek',D.h7,'<!-- 8 · EKİP -->','before'),('h-perde',D.h8,'<!-- 9 · FİLM + RANDEVU -->','before')],
+ 'randevu.html':[('r-bayrak',D.r1,'<main class="wrap"','before'),('r-balon',D.r2,'</main>\n','after')],
+}
+for sayfa,liste in EKSAYFA.items():
+    p=ROOT+sayfa
+    s=open(p,encoding='utf-8').read()
+    s=re.sub(r'<!--gc:[^>]*-->.*?<!--/gc-->\n?','',s,flags=re.S)
+    if 'assets/css/gecis.css' not in s:
+        s=s.replace('</head>','<link rel="stylesheet" href="assets/css/gecis.css">\n<script src="assets/js/gecis.js" defer></script>\n</head>',1)
+    for name,fn,anchor,where in liste:
+        d=fn()
+        st=f"--h:{d['H']};--r:{d['H']/1440:.4f};--mt:{d.get('mt',0)};--mb:{d.get('mb',0)}"
+        if d.get('lo'): st+=f";--lo:{d['lo']}"
+        svg=f'<svg viewBox="0 0 1440 {d["H"]}" preserveAspectRatio="{d["par"]}" aria-hidden="true" focusable="false"><defs>{d.get("defs","")}</defs>{d["body"]}</svg>'
+        html=f'<!--gc:{name}--><div class="gc gc-{name}" style="{st}" aria-hidden="true">{svg}</div><!--/gc-->\n'
+        assert s.count(anchor)==1,(sayfa,name,s.count(anchor))
+        s=s.replace(anchor,(html+anchor) if where=='before' else (anchor+html),1)
+    open(p,'w',encoding='utf-8').write(s)
+    print(sayfa,len(s)//1024,'KB')

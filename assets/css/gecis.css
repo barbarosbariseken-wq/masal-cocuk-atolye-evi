@@ -1,11 +1,11 @@
 /* Bölüm geçişleri: her sınır kendi küçük sahnesini taşır (film şeridi, şato, uçurtma, tırtıl, boya kalemi, el izi,
    polaroid ipi, konuşma balonu, deniz, tren, uyuyan güneş, piknik, alfabe blokları, çayır, mahalle).
    Sahneler araclar/gecis_uret/uret.py ile üretilir; renkler tema değişkenlerinden gelir, karanlık temada da uyar. */
-.gc{--H:clamp(calc(var(--h)*.74px),calc(100vw*var(--r)),calc(var(--h)*1.08px));position:relative;z-index:2;display:block;width:100%;height:var(--H);margin-top:calc(min(var(--H),var(--h)*1px)*var(--mt,0));margin-bottom:calc(min(var(--H),var(--h)*1px)*var(--mb,0));overflow:hidden;pointer-events:none;background:var(--lo,transparent);contain:paint}
+.gc{--H:clamp(calc(var(--h)*.74px),calc(100vw*var(--r)),calc(var(--h)*1.5px));position:relative;z-index:2;display:block;width:100%;height:var(--H);margin-top:calc(min(var(--H),var(--h)*1px)*var(--mt,0));margin-bottom:calc(min(var(--H),var(--h)*1px)*var(--mb,0));overflow:hidden;pointer-events:none;background:var(--lo,transparent);contain:paint}
 .gc>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .a-fl,.a-tw,.a-sw,.a-bob,.a-flap,.a-dr,.a-fx,.a-sm,.a-cr,.a-roll,.a-wv,.a-pop,.a-spin,.a-jump,.a-flag,.a-chug{transform-box:fill-box}
-.gc .zm{fill:var(--bg-f3f7f6)}.gc .wh,.gc .cw{fill:var(--bg-ffffff)}.gc .sea1{fill:#9CC4E8}.gc .sea2{fill:#BFE2D3}.gc .gr1{fill:#C6E5D6}
-:root[data-tema="koyu"] .gc .sea1{fill:#27476B}:root[data-tema="koyu"] .gc .sea2{fill:#24473F}:root[data-tema="koyu"] .gc .gr1{fill:#1F3B35}
+.gc .zm{fill:var(--bg-f3f7f6)}.gc .wh,.gc .cw{fill:var(--bg-ffffff)}.gc .sea1{fill:#9CC4E8}.gc .sea2{fill:#BFE2D3}.gc .gr1{fill:#C6E5D6}.gc .gr2{fill:#A9D6BF}
+:root[data-tema="koyu"] .gc .sea1{fill:#27476B}:root[data-tema="koyu"] .gc .sea2{fill:#24473F}:root[data-tema="koyu"] .gc .gr1{fill:#1F3B35}:root[data-tema="koyu"] .gc .gr2{fill:#17302A}
 .a-fl{animation:gc-fl var(--t,6s) ease-in-out var(--d,0s) infinite alternate}
 .a-tw{transform-origin:center;animation:gc-tw var(--t,3.6s) ease-in-out var(--d,0s) infinite alternate}
 .a-sw{transform-origin:50% 0;animation:gc-sw var(--t,5s) ease-in-out var(--d,0s) infinite alternate}
@@ -39,4 +39,5 @@
 @keyframes gc-flag{from{rotate:-8deg}to{rotate:8deg}}
 @keyframes gc-chug{from{translate:0 0}to{translate:0 -1.6px}}
 @media (prefers-reduced-motion:reduce){.gc *{animation:none!important}}
+.gc-h-damla::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;z-index:1;background:linear-gradient(90deg,#8DB580 0 41.7%,#7BA86F 41.7% 100%)}
 .gc.gc-off *{animation-play-state:paused!important}
