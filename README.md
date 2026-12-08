@@ -10,6 +10,8 @@ Bornova, İzmir'deki Masal Çocuk Atölye Evi'nin web sitesi.
 - `assets/css/tema.css` — renk değişkenleri (aydınlık ve karanlık tema)
 - `assets/js/tema.js` — tema seçimi (cihaz tercihi + üst menüdeki ay/güneş düğmesi)
 - `araclar/tema_donustur.py` — sabit renkleri tema değişkenlerine çeviren yardımcı betik
+- `assets/css/gecis.css` — bölümler arasındaki küçük sahnelerin (geçişlerin) stili ve animasyonları; dosya `araclar/gecis_uret/uret.py` ile üretilir, elle düzenlemeyin
+- `araclar/gecis_uret/` — geçiş sahnelerinin kaynağı (`scenes1-3.py`) ve üretici betik (`uret.py`)
 - `hikaye.html` — "Masal'da Bir Gün" kaydırmalı hikâye sayfası; ana sayfadan bağlantısı yok, tema desteği de yok (karanlık temada da aydınlık görünür)
 - `favicon.png`, `apple-touch-icon.png` — sekme simgesi
 
@@ -23,7 +25,8 @@ Bornova, İzmir'deki Masal Çocuk Atölye Evi'nin web sitesi.
 - **Günün akışı sayacı (üst pano, sol):** adımlar, saatler ve metinler aynı betikteki `ADIM`, `AD`, `ALT`, `HEDEF` sabitlerinde (10:00 ve 13:30 sınırları yaklaşıktır). Açılış tarihi belliyse `window.MASAL_ACILIS = "YYYY-AA-GG";` yazın: sayaç açılışa geri sayar ve "Takvime ekle" kutusu açılır (açılıştan önce sayaç "kapılarımız açılıyor" der).
 - **Konuşan Kule köşe teaser'ı:** `<!-- KONUŞAN KULE · sol alt köşede ... -->` bloğu (CSS, işaretleme ve betik bir arada). Ürün çıkınca metni/bağlantıyı güncelleyin ya da bloğu silin.
 - **Neden seans? bölümü:** `id="neden-seans"`. Genel bilgilendirme metnidir; tanı koyma ya da sonuç vaadi içermemesine dikkat edin.
-- **Atölye fotoğrafları:** `assets/img/atolyeler/<atölye-kodu>.webp` (kart oranı 720×870).
+- **Atölye fotoğrafları:** `assets/img/atolyeler/<atölye-kodu>.webp` (kart oranı 720×870). Şu an dört kart (3D Figür Boyama, Çelenk, Yüz Boyama, Ren Geyiği çantası) `assets/img/yeniyil-2027/` içindeki gerçek etkinlik fotoğraflarını kullanıyor; eski ürün görselleri `atolyeler/` içinde duruyor, geri dönmek için kartın `<img src>` yolunu değiştirmeniz yeter. Aynı fotoğraflar "Evimizden kareler" duvarında da var (`STORIES` listesi).
+- **Bölüm geçişleri (küçük sahneler):** her bölümün arasında farklı bir çizim var (film şeridi, şato, uçurtmalar, tırtıl, boya kalemleri, el izleri, polaroid ipi, konuşma balonları, deniz, tren, uyuyan güneş, piknik, alfabe blokları, çayır, mahalle). `index.html` içinde `<!--gc:ad-->…<!--/gc-->` işaretleriyle sarılıdır. Bir sahneyi değiştirmek için `araclar/gecis_uret/scenes*.py` içindeki ilgili `sN()` fonksiyonunu düzenleyip site klasöründe `python3 araclar/gecis_uret/uret.py` çalıştırın (eski blokları silip yenilerini yazar, tekrar çalıştırmak güvenlidir). Bir sahneyi kaldırmak için ilgili `<!--gc:ad-->…<!--/gc-->` bloğunu silmeniz yeter (betiği sonradan çalıştırırsanız geri gelir). Renkler tema değişkenlerinden geldiği için karanlık temada da uyar; hareketi azaltma tercihi olan ziyaretçilerde animasyonlar durur.
 - **Atölye Pasaportu ve İlk Gün Seti PDF'leri:** kaynak ve üretim adımları `baski-kaynak/README.md` içinde.
 
 ## Yayın
