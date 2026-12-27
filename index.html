@@ -660,7 +660,8 @@ document.documentElement.classList.toggle('on-kayit', !!window.MASAL_ON_KAYIT);
 #hafta-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .bm-wk{background:var(--yuzey);border-radius:16px;padding:10px 12px 12px;border-top:5px solid var(--wc);display:flex;flex-direction:column;gap:2px;min-width:0}
 .bm-wk>span:first-child{font-size:12.5px;font-weight:700;color:var(--yazi-3)}
-.bm-wk>span:last-child{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15.5px;line-height:1.2;color:var(--yazi)}
+.bm-wk>em{margin-top:auto;padding-top:8px;font-style:normal;font-weight:700;font-size:14.5px;line-height:1.3;color:var(--yazi-3)}
+.bm-wk>span:nth-child(2){font-family:'Fredoka',sans-serif;font-weight:600;font-size:15.5px;line-height:1.2;color:var(--yazi)}
 .bm-wk.bugun{box-shadow:0 0 0 3px var(--mercan)}
 .bm-wk:nth-child(1){--wc:var(--w1)}.bm-wk:nth-child(2){--wc:var(--w2)}.bm-wk:nth-child(3){--wc:var(--w3)}.bm-wk:nth-child(4){--wc:var(--w4)}.bm-wk:nth-child(5){--wc:var(--w5)}.bm-wk:nth-child(6){--wc:var(--w6)}
 .bm-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;font-size:15px;color:var(--yazi-3)}
@@ -717,7 +718,7 @@ document.documentElement.classList.toggle('on-kayit', !!window.MASAL_ON_KAYIT);
 <div class="bm-hd-t">
 <span class="bm-eb" data-acik>Etkinlik takvimi</span><span class="bm-eb" data-on-kayit>Haziran 2027'den itibaren</span>
 <h2 id="bm-h">Bu ay Masal'da neler var?</h2>
-<p class="bm-lead" data-on-kayit>Açılışla birlikte her güne ayrı bir atölye. Bayramları ve özel günleri de atölyemize taşıyacağız.</p>
+<p class="bm-lead" data-on-kayit>Açılışla birlikte her gün bir atölye, yanında da spor, müzik, dans ya da oyun. Bayramları ve özel günleri de atölyemize taşıyacağız.</p>
 <p class="bm-lead" data-acik>Özel günleri atölyemize taşıyoruz: bayramlar, farkındalık günleri ve Masal'a özel buluşmalar.</p>
 </div>
 <div class="bm-nav" role="group" aria-label="Ay seçimi">
@@ -738,11 +739,11 @@ document.documentElement.classList.toggle('on-kayit', !!window.MASAL_ON_KAYIT);
 <div class="bm-hafta">
 <h3>Her hafta</h3>
 <div id="hafta-grid">
-<div class="bm-wk"><span>Pazartesi</span><span>3D Figür Boyama</span></div>
-<div class="bm-wk"><span>Salı</span><span>Sulu Boya Atölyesi</span></div>
-<div class="bm-wk"><span>Çarşamba</span><span>Sağlıklı Atıştırmalık Günü</span></div>
-<div class="bm-wk"><span>Perşembe</span><span>Kozalak Boyama / Uçurtma Yapımı</span></div>
-<div class="bm-wk"><span>Cuma</span><span>Masal Saati</span></div>
+<div class="bm-wk"><span>Pazartesi</span><span>3D Figür Boyama</span><em>+ Spor ve top oyunları</em></div>
+<div class="bm-wk"><span>Salı</span><span>Sulu Boya Atölyesi</span><em>+ Müzik ve şarkı saati</em></div>
+<div class="bm-wk"><span>Çarşamba</span><span>Sağlıklı Atıştırmalık Günü</span><em>+ İngilizce oyun saati</em></div>
+<div class="bm-wk"><span>Perşembe</span><span>Kozalak Boyama / Uçurtma Yapımı</span><em>+ Dans ve ritim</em></div>
+<div class="bm-wk"><span>Cuma</span><span>Masal Saati</span><em>+ Yoga ve drama</em></div>
 <div class="bm-wk"><span>Cumartesi</span><span>Açık Hava Spor Buluşması</span></div>
 </div>
 <div class="cal-box" id="cal-box" hidden>
@@ -1012,6 +1013,47 @@ document.documentElement.classList.toggle('on-kayit', !!window.MASAL_ON_KAYIT);
 <p style="margin: 0">Günlerimiz kahvaltıyla başlıyor; atölyeler, grup oyunları, ev yapımı sağlıklı atıştırmalıklar, film geceleri ve cumartesi açık hava buluşmalarıyla devam ediyor.</p>
 <p style="margin: 0">Masal'ı kurmadan önce de Bornova Belediyesi iş birliğiyle, Altındağ Atatürk Kültür Merkezi STK Yerleşkesi'nde çocuklar için atölyeler ve şenlikler düzenledik. Şimdi bu deneyimi, kameralarla izlenen, bahçeli, güvenli ve sıcak bir eve taşıyoruz.</p>
 <p style="margin: 0"><a href="tanitim/" style="font-weight: 700; color: var(--fg-2f6f62)">Seanslarımızı ve referanslarımızı tanıtım sayfamızda görün →</a></p>
+</div>
+</section>
+<!-- GELİŞİM ALANLARI -->
+<section id="gelisim" class="gl" aria-labelledby="gl-h">
+<style>
+.gl{max-width:1200px;margin:0 auto;padding:0 24px 72px}
+.gl-ust{max-width:44rem;margin:0 0 32px;display:flex;flex-direction:column;gap:12px}
+.gl-e{color:var(--fg-2f6f62);font-weight:700;letter-spacing:.08em;font-size:14px}
+.gl h2{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(32px,4vw,44px);line-height:1.15}
+.gl-ust p{margin:0;font-size:18px;color:var(--fg-3d4f5c)}
+.gl-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gl-k{border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.gl-k.f{background:var(--bg-cfe6de)}.gl-k.b{background:var(--bg-ccdcf1)}.gl-k.d{background:var(--bg-f3cdd6)}
+.gl-i{width:76px;height:76px;padding:12px;box-sizing:border-box;border-radius:22px;background:#fff}
+.gl-k h3{margin:4px 0 0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:26px;line-height:1.2}
+.gl-k p{margin:0;color:var(--fg-2d3f4c)}
+.gl-k ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.gl-k li{background:var(--bg-ffffff);border-radius:16px;padding:10px 16px;display:flex;flex-direction:column}
+.gl-k li b{font-size:16px}.gl-k li span{font-size:15px;color:var(--fg-3d4f5c)}
+@media (max-width:860px){.gl-g{grid-template-columns:1fr}.gl{padding-bottom:40px}}
+</style>
+<div class="gl-ust"><span class="gl-e">ÖNCELİĞİMİZ</span><h2 id="gl-h">Çocuğunuz üç alanda birlikte gelişsin</h2><p>Masal yalnızca atölye demek değil. Spor yapıyor, şarkı söylüyor, dans ediyor, merak ettiğimizi deniyoruz. Her haftayı çocukların bedenini, zihnini ve duygularını birlikte destekleyecek şekilde planlıyoruz.</p></div>
+<div class="gl-g">
+<article class="gl-k f">
+<svg class="gl-i" viewBox="0 0 72 72" aria-hidden="true"><circle cx="42" cy="13" r="8" fill="#F6D9A8"/><path d="M40 23c-7 3-10 9-12 17M40 24l12 9 9-4M38 25L25 27l-6 9M31 39l12 8-3 15M29 40l-6 12-13 2" fill="none" stroke="#24584D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="56" r="7" fill="#E8735F"/></svg>
+<h3>Fiziksel gelişim</h3>
+<p>Koşarken, zıplarken, atıp tutarken denge ve koordinasyon; keserken, boyarken el becerisi üzerinde çalışıyoruz.</p>
+<ul><li><b>Spor ve top oyunları</b><span>engel parkuru, minik maçlar, hedefe atış</span></li><li><b>Yoga</b><span>hayvan duruşları, balon nefesi</span></li><li><b>Dans ve hareket</b><span>müzik durunca donma oyunu</span></li><li><b>El becerisi</b><span>kesme, yapıştırma, oyun hamuru</span></li></ul>
+</article>
+<article class="gl-k b">
+<svg class="gl-i" viewBox="0 0 72 72" aria-hidden="true"><path d="M36 8c13 0 22 9 22 21 0 8-4 12-8 17v6H22v-6c-4-5-8-9-8-17C14 17 23 8 36 8z" fill="#FFD27A"/><rect x="24" y="54" width="24" height="5" rx="2.500" fill="#1F3A5F"/><rect x="28" y="61" width="16" height="5" rx="2.500" fill="#1F3A5F"/><path d="M29 22h7v-3a3 3 0 0 1 6 0v3h5v7h-3a3 3 0 0 0 0 6h3v6H29z" fill="#fff" stroke="#1F3A5F" stroke-width="2.500" stroke-linejoin="round"/></svg>
+<h3>Bilişsel gelişim</h3>
+<p>Merak etmelerine, soru sormalarına, dikkatlerini toplamalarına ve kendi çözümlerini bulmalarına alan açıyoruz.</p>
+<ul><li><b>Robotik kodlama</b><span>robotu oklarla hedefe götürme</span></li><li><b>İngilizce oyun saati</b><span>renkler, hayvanlar, kısa şarkılar</span></li><li><b>Zekâ oyunları</b><span>yapboz, eşleştirme, hafıza kartları</span></li><li><b>Keşif ve deney</b><span>tohum ekme, yüzen ve batan nesneler</span></li></ul>
+</article>
+<article class="gl-k d">
+<svg class="gl-i" viewBox="0 0 72 72" aria-hidden="true"><path d="M36 63S8 47 8 26A14 14 0 0 1 36 19a14 14 0 0 1 28 7c0 21-28 37-28 37z" fill="#E8918F"/><circle cx="27" cy="31" r="3" fill="#1B2B3A"/><circle cx="45" cy="31" r="3" fill="#1B2B3A"/><path d="M26 40q10 9 20 0" fill="none" stroke="#1B2B3A" stroke-width="3.500" stroke-linecap="round"/></svg>
+<h3>Duyuşsal gelişim</h3>
+<p>Duygularını tanıyıp anlatmalarını, paylaşmayı, sıra beklemeyi ve kendilerine güvenmeyi oyunla destekliyoruz.</p>
+<ul><li><b>Müzik ve şarkı</b><span>hep birlikte şarkılar, ritim aletleri</span></li><li><b>Drama</b><span>kukla gösterisi, masal canlandırma</span></li><li><b>Duygu oyunları</b><span>duygu kartları, "bugün nasılım?" köşesi</span></li><li><b>Birlikte oyun</b><span>sıra bekleme, paylaşma, takım olma</span></li></ul>
+</article>
 </div>
 </section>
 <!-- FOTOĞRAFLI GEÇİŞLER: fotoğrafın bir yanı zemine karışır, üst ve alt kenarı dalgalıdır -->
