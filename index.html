@@ -1200,8 +1200,15 @@ document.documentElement.classList.toggle('on-kayit', !!window.MASAL_ON_KAYIT);
 <svg class="fg-w alt" viewBox="0 0 1440 76" preserveAspectRatio="none" aria-hidden="true"><path class="z" d="M0 76H1440V44C1200 78 980 20 720 16S240 60 0 34Z"/></svg>
 <div class="fg-in"><div class="fg-tx"><h2><span style="--c:#E8918F66">Küçük grup, yakın ilgi</span></h2><p>Atölyelerimizi 10 kişilik küçük gruplarla yapıyoruz; her çocuğa zaman kalıyor.</p></div></div>
 </section>
+<style>
+.st-f{border-radius:24px;overflow:hidden;min-height:280px;position:relative}.st-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hz-ust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:40px;align-items:center}
+.hz-ust img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:28px}
+@media (max-width:760px){.st-f{min-height:0;aspect-ratio:5/4}.st-f img{object-position:50% 80%}.hz-ust{grid-template-columns:1fr;gap:24px}}
+</style>
 <section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div class="st-f"><img src="assets/img/stok/ogretmen.webp" alt="Bir öğretmen, karşısında oturan üç çocukla parmak oyunu oynuyor" width="501" height="660" loading="lazy" decoding="async" style="object-position:50% 85%"></div>
 <div style="background: var(--bg-ffffff); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--fg-2f6f62)"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path></svg>
 <h3 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 22px">Güvenli ortam</h3>
@@ -2153,9 +2160,12 @@ window.MASAL_BITIS = window.MASAL_BITIS || null;
 <!-- HİZMETLER -->
 <section id="hizmetler" style="background: var(--bg-ffffff)">
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+<div class="hz-ust">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 40rem">
 <span style="color: var(--fg-2f6f62); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px">Hizmetler</span>
 <h2 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: clamp(32px, 4vw, 44px); line-height: 1.15">Bireysel destekten grup oyunlarına</h2>
+</div>
+<img src="assets/img/stok/masal-kitabi.webp" alt="Bir çocuk ve bir yetişkin birlikte resimli kitap okuyor" width="1100" height="733" loading="lazy" decoding="async">
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
 <article style="background: var(--bg-cfe6de); border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
