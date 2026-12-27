@@ -8,3 +8,5 @@
 - `masal-instagram-anlatimli-v1.mp4` — Instagram/reklam videosu: ElevenLabs kadın anlatımı, altta kısık şarkı, alt yazılı, 54 sn. Önemli yazılar ve alt yazılar Reels reklam güvenli alanında (üst %14 ve alt %35 boş).
 - `instagram-video-uret.py`, `instagram-yardimci.py`, `instagram-ses-altyazi.py` — Bu videonun görüntü, ses ve alt yazı betikleri.
 - `masal-instagram-anlatimli-altyazisiz.mp4` — Aynı Instagram videosu, alt yazısız (paylaşılacak sürüm).
+
+- `masal-film/` — 2027 tanıtım filmi (2 dk 6 sn, "Bir varmış, bir yokmuş"). Sitedeki `assets/video/masal-film.mp4`. `metin.json` anlatım metni, `anlatim-zuhal.mp3` ElevenLabs sesi, `sure.json` cümle zamanları; `lib.js` + `sahne.js` + `kurgu.js` sahneleri çizer, `cek.js` kareleri çeker, `muzik.py` + `ses.py` jingle, efekt ve sesi karıştırır. Eski film: `masal-tanitim-v1.mp4`.
